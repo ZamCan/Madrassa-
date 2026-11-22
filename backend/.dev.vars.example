@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local `wrangler dev` only. Never commit real values.
+# Generate AUTH_SECRET with: openssl rand -hex 48
+TURSO_DATABASE_URL=libsql://madrassa-db-zamcan.aws-eu-west-1.turso.io
+TURSO_AUTH_TOKEN=replace-with-a-least-privilege-turso-token
+AUTH_SECRET=replace-with-at-least-32-random-characters
+SMS_PROVIDER_MODE=test
+AUTH_SESSION_TTL_SECONDS=43200
+KELTAP_WEBHOOK_SECRET=replace-with-a-random-webhook-secret
+BREVO_WEBHOOK_SECRET=replace-with-a-random-webhook-secret

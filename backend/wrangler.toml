@@ -1,0 +1,21 @@
+name = "edunoor-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[vars]
+TURSO_DATABASE_URL = "libsql://madrassa-db-zamcan.aws-eu-west-1.turso.io"
+SMS_PROVIDER_MODE = "test"
+AUTH_SESSION_TTL_SECONDS = "43200"
+
+# Secrets are intentionally absent. Set them with:
+#   wrangler secret put TURSO_AUTH_TOKEN
+#   wrangler secret put AUTH_SECRET
+#   wrangler secret put KELTAP_WEBHOOK_SECRET
+#   wrangler secret put BREVO_WEBHOOK_SECRET
+#
+# Keep SMS_PROVIDER_MODE=test until Keltap's API contract and delivery
+# webhooks are verified. Live SMS must never silently charge a wallet.
