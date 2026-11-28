@@ -280,13 +280,7 @@ public class SoloLearningActivity extends Activity {
                 )
         );
 
-        headerWords.addView(
-                subtitle,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
+
 
         header.addView(
                 headerWords,
@@ -408,13 +402,7 @@ public class SoloLearningActivity extends Activity {
                 introTextParams
         );
 
-        content.addView(
-                intro,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
+
 
         LinearLayout tools = new LinearLayout(this);
         tools.setOrientation(LinearLayout.HORIZONTAL);
@@ -472,7 +460,7 @@ public class SoloLearningActivity extends Activity {
         content.addView(
                 sectionTitle(
                         getString(R.string.solo_learning_areas),
-                        getString(R.string.solo_learning_areas_subtitle)
+                        null
                 ),
                 new LinearLayout.LayoutParams(
                         -1,
@@ -489,7 +477,7 @@ public class SoloLearningActivity extends Activity {
             LinearLayout card =
                     EduNoorCard.create(
                             this,
-                            category.symbol + "  " + category.title,
+                            category.symbol,
                             category.title,
                             category.desc,
                             "›"
@@ -556,13 +544,7 @@ public class SoloLearningActivity extends Activity {
 
         progressSectionParams.topMargin = dp(18);
 
-        content.addView(
-                sectionTitle(
-                        getString(R.string.solo_progress_title),
-                        getString(R.string.solo_progress_subtitle)
-                ),
-                progressSectionParams
-        );
+
 
         LinearLayout progressState =
                 EduNoorStateView.create(
@@ -571,13 +553,7 @@ public class SoloLearningActivity extends Activity {
                         getString(R.string.solo_progress_unavailable_message)
                 );
 
-        content.addView(
-                progressState,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
+
 
         /*
          * STATE FOUNDATION
@@ -601,10 +577,7 @@ public class SoloLearningActivity extends Activity {
 
         stateParams.topMargin = dp(14);
 
-        content.addView(
-                state,
-                stateParams
-        );
+
 
         scroll.addView(content);
 
