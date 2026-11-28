@@ -28,6 +28,7 @@ import java.util.List;
  */
 public final class MushafReaderActivity extends Activity {
     private int surah = 1;
+    private ScrollView readerScroll;
     private List<QuranCorpusValidator.Verse> corpus;
     private LinearLayout body;
     private TextView title;
@@ -78,6 +79,8 @@ public final class MushafReaderActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         ScrollView scroll = new ScrollView(this);
+        readerScroll = scroll;
+        surah = Math.max(1, Math.min(114, getPreferences(MODE_PRIVATE).getInt("surah",1)));
         scroll.setBackgroundColor(0xffe8decb);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -91,6 +94,9 @@ public final class MushafReaderActivity extends Activity {
         nav.addView(title,new LinearLayout.LayoutParams(0,dp(48),1));
         nav.addView(next,new LinearLayout.LayoutParams(dp(48),dp(48)));
         root.addView(nav);
+        title.setOnClickListener(v -> chooseSurah());
+        title.setContentDescription("Choose Surah");
+        title.setFocusable(true);
         body=new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(18),dp(28),dp(18),dp(32));
@@ -104,7 +110,35 @@ public final class MushafReaderActivity extends Activity {
         next.setOnClickListener(v->{ if(surah<114){surah++;render();scroll.smoothScrollTo(0,0);} });
         render();
     }
+    private void chooseSurah() {
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        android.widget.EditText query = new android.widget.EditText(this);
+        query.setSingleLine(true);
+        query.setHint("Surah / سورة");
+        panel.addView(query);
+        android.widget.ListView list = new android.widget.ListView(this);
+        panel.addView(list, new LinearLayout.LayoutParams(-1, dp(320)));
+        java.util.ArrayList<String> names = new java.util.ArrayList<>();
+        for (int i=1;i<=114;i++) names.add(i+" · "+QuranKnowledgeCatalog.surahName(i));
+        android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<>(this,android.R.layout.simple_list_item_1,names);
+        list.setAdapter(adapter);
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this).setView(panel).setNegativeButton(android.R.string.cancel,null).create();
+        query.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
+            public void onTextChanged(CharSequence s,int start,int before,int count) { adapter.getFilter().filter(s); }
+            public void afterTextChanged(android.text.Editable e) {}
+        });
+        list.setOnItemClickListener((parent,view,pos,id)->{
+            String selected=adapter.getItem(pos);
+            if(selected==null)return;
+            surah=Integer.parseInt(selected.substring(0,selected.indexOf(' ')));
+            dialog.dismiss(); render(); readerScroll.smoothScrollTo(0,0);
+        });
+        dialog.show();
+    }
     private void render() {
+        getPreferences(MODE_PRIVATE).edit().putInt("surah",surah).apply();
         body.removeAllViews();
         title.setText(QuranKnowledgeCatalog.surahName(surah)+"  ·  "+surah+"/114");
         if(corpus==null) {
