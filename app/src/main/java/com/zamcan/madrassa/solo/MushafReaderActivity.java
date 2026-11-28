@@ -31,6 +31,8 @@ public final class MushafReaderActivity extends Activity {
     private ScrollView readerScroll;
     private final java.util.Map<String,String> translations = new java.util.HashMap<>();
     private String language;
+    private android.widget.EditText activeSearch;
+    private static final int VOICE_SEARCH=730;
     private boolean alwaysTranslate;
     private List<QuranCorpusValidator.Verse> corpus;
     private LinearLayout body;
@@ -127,6 +129,17 @@ public final class MushafReaderActivity extends Activity {
         query.setSingleLine(true);
         query.setHint("Surah / سورة");
         panel.addView(query);
+        TextView voice=text("🎙",24,0xff70533b);
+        voice.setContentDescription("Voice search");
+        voice.setMinHeight(dp(48));
+        android.content.Intent speech=new android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        speech.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        speech.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE,LanguageManager.getLanguage(this));
+        voice.setOnClickListener(v->{
+            try { activeSearch=query; startActivityForResult(speech,VOICE_SEARCH); }
+            catch(android.content.ActivityNotFoundException e){ activeSearch=null; android.widget.Toast.makeText(this,"Voice search unavailable; type a Surah name.",android.widget.Toast.LENGTH_SHORT).show(); }
+        });
+        panel.addView(voice);
         android.widget.ListView list = new android.widget.ListView(this);
         panel.addView(list, new LinearLayout.LayoutParams(-1, dp(320)));
         java.util.ArrayList<String> names = new java.util.ArrayList<>();
@@ -145,7 +158,15 @@ public final class MushafReaderActivity extends Activity {
             surah=Integer.parseInt(selected.substring(0,selected.indexOf(' ')));
             dialog.dismiss(); render(); readerScroll.smoothScrollTo(0,0);
         });
+        dialog.setOnDismissListener(d->activeSearch=null);
         dialog.show();
+    }
+    @Override protected void onActivityResult(int request,int result,android.content.Intent data){
+        super.onActivityResult(request,result,data);
+        if(request==VOICE_SEARCH && result==RESULT_OK && data!=null && activeSearch!=null){
+            java.util.ArrayList<String> words=data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+            if(words!=null && !words.isEmpty()) activeSearch.setText(words.get(0));
+        }
     }
     private void loadTranslations() {
         translations.clear();
