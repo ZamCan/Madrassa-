@@ -29,6 +29,9 @@ import java.util.List;
 public final class MushafReaderActivity extends Activity {
     private int surah = 1;
     private ScrollView readerScroll;
+    private final java.util.Map<String,String> translations = new java.util.HashMap<>();
+    private String language;
+    private boolean alwaysTranslate;
     private List<QuranCorpusValidator.Verse> corpus;
     private LinearLayout body;
     private TextView title;
@@ -80,6 +83,9 @@ public final class MushafReaderActivity extends Activity {
         super.onCreate(state);
         ScrollView scroll = new ScrollView(this);
         readerScroll = scroll;
+        language=getPreferences(MODE_PRIVATE).getString("translationLanguage","sw");
+        alwaysTranslate=getPreferences(MODE_PRIVATE).getBoolean("alwaysTranslate",false);
+        loadTranslations();
         surah = Math.max(1, Math.min(114, getPreferences(MODE_PRIVATE).getInt("surah",1)));
         scroll.setBackgroundColor(0xffe8decb);
         LinearLayout root = new LinearLayout(this);
@@ -94,6 +100,10 @@ public final class MushafReaderActivity extends Activity {
         nav.addView(title,new LinearLayout.LayoutParams(0,dp(48),1));
         nav.addView(next,new LinearLayout.LayoutParams(dp(48),dp(48)));
         root.addView(nav);
+        TextView settings=text("⚙  Translation",14,0xff70533b);
+        settings.setMinHeight(dp(48));
+        settings.setOnClickListener(v->translationSettings());
+        root.addView(settings);
         title.setOnClickListener(v -> chooseSurah());
         title.setContentDescription("Choose Surah");
         title.setFocusable(true);
@@ -137,6 +147,50 @@ public final class MushafReaderActivity extends Activity {
         });
         dialog.show();
     }
+    private void loadTranslations() {
+        translations.clear();
+        for(String lang:new String[]{"sw","en","ar"}) {
+            try {
+                String path="quran/translation-"+lang+".json";
+                JSONObject m=new JSONObject(readAsset("quran/translation-"+lang+"-manifest.json"));
+                if(!path.equals(m.getString("asset")) || !lang.equals(m.getString("language")) || m.getString("source").trim().isEmpty() || m.getString("license").trim().isEmpty() || m.getString("translator").trim().isEmpty()) continue;
+                try(InputStream in=getAssets().open(path)){ QuranAssetIntegrity.verify(in,m.getString("sha256")); }
+                JSONArray rows=new JSONArray(readAsset(path));
+                java.util.Map<String,String> verified=new java.util.HashMap<>();
+                for(int i=0;i<rows.length();i++){
+                    JSONObject row=rows.getJSONObject(i);
+                    String key=lang+":"+row.getInt("surah")+":"+row.getInt("ayah");
+                    String value=row.getString("text");
+                    if(value.trim().isEmpty() || verified.put(key,value)!=null) throw new SecurityException("Invalid translation");
+                }
+                if(verified.size()==6236) translations.putAll(verified);
+            } catch(Exception unavailable) { /* Never substitute invented translations. */ }
+        }
+    }
+    private void translationSettings(){
+        String[] choices={"Kiswahili","English","العربية (تفسير)","Kiswahili + English"};
+        String[] codes={"sw","en","ar","both"};
+        int checked=java.util.Arrays.asList(codes).indexOf(language);
+        new android.app.AlertDialog.Builder(this).setTitle("Translation language")
+            .setSingleChoiceItems(choices,checked,(d,i)->{
+                language=codes[i]; d.dismiss();
+                new android.app.AlertDialog.Builder(this).setTitle("Translation visibility")
+                    .setItems(new String[]{"On request","Always show"},(dialog,mode)->{
+                        alwaysTranslate=mode==1;
+                        getPreferences(MODE_PRIVATE).edit().putString("translationLanguage",language).putBoolean("alwaysTranslate",alwaysTranslate).apply();
+                        render();
+                    }).show();
+            }).show();
+    }
+    private String translationFor(int chapter,int ayah){
+        String suffix=":"+chapter+":"+ayah;
+        if("both".equals(language)){
+            String sw=translations.get("sw"+suffix), en=translations.get("en"+suffix);
+            return (sw==null?"":sw)+(sw!=null&&en!=null?"\n\n":"")+(en==null?"":en);
+        }
+        String value=translations.get(language+suffix);
+        return value==null?"":value;
+    }
     private void render() {
         getPreferences(MODE_PRIVATE).edit().putInt("surah",surah).apply();
         body.removeAllViews();
@@ -150,18 +204,21 @@ public final class MushafReaderActivity extends Activity {
         TextView heading=text("۞  "+QuranKnowledgeCatalog.surahName(surah)+"  ۞",21,0xff6c4c2b);
         heading.setPadding(0,0,0,dp(22));
         body.addView(heading);
-        StringBuilder passage=new StringBuilder();
         for(QuranCorpusValidator.Verse verse:corpus) {
-            if(verse.surah==surah) {
-                passage.append(verse.arabic).append("  ﴿")
-                        .append(verse.ayah).append("﴾  ");
-            }
+            if(verse.surah!=surah) continue;
+            TextView arabic=text(verse.arabic+"  ﴿"+verse.ayah+"﴾",25,0xff342b24);
+            arabic.setTextDirection(View.TEXT_DIRECTION_RTL);
+            arabic.setGravity(Gravity.RIGHT);
+            arabic.setLineSpacing(dp(8),1.2f);
+            arabic.setPadding(0,dp(12),0,dp(8));
+            body.addView(arabic);
+            String value=translationFor(verse.surah,verse.ayah);
+            TextView translated=text(value.isEmpty()?"Translation not installed":value,16,0xff59402c);
+            translated.setGravity(Gravity.START);
+            translated.setPadding(0,0,0,dp(12));
+            translated.setVisibility(alwaysTranslate?View.VISIBLE:View.GONE);
+            body.addView(translated);
+            arabic.setOnClickListener(v->translated.setVisibility(translated.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
         }
-        TextView verses=text(passage.toString(),25,0xff342b24);
-        verses.setTextDirection(View.TEXT_DIRECTION_RTL);
-        verses.setGravity(Gravity.RIGHT);
-        verses.setLineSpacing(dp(14),1.25f);
-        verses.setTypeface(Typeface.create("serif",Typeface.NORMAL));
-        body.addView(verses);
     }
 }
