@@ -1,0 +1,2 @@
+# Neuro foundation
+Use Python 3.11 in an isolated virtual environment. Install with python -m pip install -r training/requirements-neuro.txt. Versions are initial pins pending compatibility and security checks. No models or recordings are included. Use licensed data, speaker-disjoint evaluation and qualified Tajweed annotations. Sequence alignment is not pronunciation assessment. Do not emit corrections without calibrated acoustic confidence. Android ONNX dependency resolves via Gradle; training packages stay outside the APK.
