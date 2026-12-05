@@ -449,6 +449,15 @@ public class SoloLearningActivity extends Activity {
         mushaf.setOnClickListener(v -> startActivity(new Intent(this,
                 com.zamcan.madrassa.solo.MushafReaderActivity.class)));
         content.addView(mushaf, mushafParams);
+        String lang = LanguageManager.getLanguage(this);
+        TextView cinematic = EduNoorButton.secondary(this,
+                "ar".equals(lang) ? "۞  التلاوة المرئية" :
+                "sw".equals(lang) ? "۞  Qur'ani ya taswira" : "۞  Cinematic Quran");
+        LinearLayout.LayoutParams cinematicParams = new LinearLayout.LayoutParams(-1, dp(52));
+        cinematicParams.bottomMargin = dp(12);
+        cinematic.setOnClickListener(v -> startActivity(new Intent(this,
+                com.zamcan.madrassa.solo.CinematicQuranActivity.class)));
+        content.addView(cinematic, cinematicParams);
 
         /*
          * =====================================================

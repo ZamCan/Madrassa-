@@ -278,6 +278,33 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    private String localized(String en, String sw, String ar) {
+        String lang = LanguageManager.getLanguage(this);
+        return "ar".equals(lang) ? ar : "sw".equals(lang) ? sw : en;
+    }
+
+    private void showMadrassaRoles() {
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(16), dp(12), dp(16), dp(12));
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+                .setTitle(localized("Madrassa", "Madrassa", "المدرسة"))
+                .setView(panel).setNegativeButton(R.string.dialog_cancel, null).create();
+        LinearLayout parent = roleCard(getString(R.string.parent_title),
+                getString(R.string.parent_subtitle), true);
+        LinearLayout ustadh = roleCard(getString(R.string.ustadh_title),
+                getString(R.string.ustadh_subtitle), false);
+        parent.setOnClickListener(v -> { dialog.dismiss(); startActivity(new Intent(this,
+                com.zamcan.madrassa.auth.parent.ParentLoginActivity.class)); });
+        ustadh.setOnClickListener(v -> { dialog.dismiss(); startActivity(new Intent(this,
+                com.zamcan.madrassa.auth.ustadh.UstadhLoginActivity.class)); });
+        panel.addView(parent, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(-1, -2);
+        gap.topMargin = dp(10);
+        panel.addView(ustadh, gap);
+        dialog.show();
+    }
+
     private void showLanguageDialog() {
         final String[] languageNames = {
                 "Kiswahili",
@@ -965,55 +992,16 @@ public class MainActivity extends Activity {
                 )
         );
 
-        LinearLayout parent =
-                roleCard(
-                        getString(
-                                R.string.parent_title
-                        ),
-                        getString(
-                                R.string.parent_subtitle
-                        ),
-                        true
-                );
-
-        LinearLayout.LayoutParams parentParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
-        parentParams.topMargin =
-                dim(R.dimen.role_card_gap);
-
-        roles.addView(
-                parent,
-                parentParams
-        );
-
-        LinearLayout ustadh =
-                roleCard(
-                        getString(
-                                R.string.ustadh_title
-                        ),
-                        getString(
-                                R.string.ustadh_subtitle
-                        ),
-                        false
-                );
-
-        LinearLayout.LayoutParams ustadhParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
-        ustadhParams.topMargin =
-                dim(R.dimen.role_card_gap);
-
-        roles.addView(
-                ustadh,
-                ustadhParams
-        );
+        LinearLayout madrassa = EduNoorCard.gateway(this, "◈",
+                getColor(R.color.edunoor_gold), R.drawable.glass_card_primary,
+                localized("Madrassa", "Madrassa", "المدرسة"),
+                getColor(R.color.edunoor_text_light),
+                localized("Parents & Ustadh", "Wazazi na Ustadh", "أولياء الأمور والمعلمون"),
+                getColor(R.color.edunoor_gold_soft), getColor(R.color.edunoor_gold_bright));
+        madrassa.setOnClickListener(v -> showMadrassaRoles());
+        LinearLayout.LayoutParams madrassaParams = new LinearLayout.LayoutParams(-1, -2);
+        madrassaParams.topMargin = dim(R.dimen.role_card_gap);
+        roles.addView(madrassa, madrassaParams);
 
         content.addView(
                 roles,
