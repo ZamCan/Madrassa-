@@ -1,6 +1,7 @@
 package com.zamcan.madrassa;
 
 import android.app.Activity;
+import android.graphics.Typeface;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.text.InputType;
@@ -41,7 +42,7 @@ public final class MadrassaOperationsActivity extends Activity {
     private TextView t(String s,float z,boolean b){
         TextView v=new TextView(this); v.setText(s); v.setTextSize(z);
         v.setTextColor(getColor(R.color.edunoor_walnut)); v.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
-        v.setTypeface(android.graphics.Typeface.create("sans",b?1:0)); return v;
+        v.setTypeface(Typeface.create("sans", b ? Typeface.BOLD : Typeface.NORMAL)); return v;
     }
     @Override protected void attachBaseContext(android.content.Context c){super.attachBaseContext(LanguageManager.wrap(c));}
 

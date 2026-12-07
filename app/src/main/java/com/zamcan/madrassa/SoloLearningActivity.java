@@ -477,6 +477,13 @@ public class SoloLearningActivity extends Activity {
                 )
         );
 
+        TextView curriculum = EduNoorButton.secondary(this, getString(R.string.curriculum_title));
+        curriculum.setOnClickListener(v -> startActivity(new Intent(this,
+                com.zamcan.madrassa.solo.CurriculumActivity.class)));
+        LinearLayout.LayoutParams curriculumParams = new LinearLayout.LayoutParams(-1, -2);
+        curriculumParams.bottomMargin = dp(10);
+        content.addView(curriculum, curriculumParams);
+
         SoloContent contentLibrary = new SoloContent(this);
 
         int categoryIndex = 0;

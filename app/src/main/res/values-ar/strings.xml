@@ -352,4 +352,21 @@
     <string name="splash_welcome">أهلاً بك</string>
     <string name="splash_brand">EDU NOOR</string>
 
+    <string name="dashboard_management">إدارة المدرسة</string>
+    <string name="dashboard_management_detail">الطلاب: %1$d  •  الصفوف: %2$d  •  الرسوم: %3$d</string>
+    <string name="dashboard_students_sub">قائمة الطلاب</string>
+    <string name="dashboard_classes_sub">الصفوف وأعداد الطلاب</string>
+    <string name="dashboard_progress_sub">تقدم التعلم</string>
+    <string name="dashboard_fees_sub">الرسوم والمدفوعات</string>
+    <string name="dashboard_quran_levels">مستويات القرآن</string>
+    <string name="dashboard_quran_levels_sub">الحفظ والتلاوة</string>
+    <string name="dashboard_programmes_sub">برامج المدرسة</string>
+    <string name="dashboard_academic_content">المحتوى الدراسي</string>
+    <string name="dashboard_academic_content_sub">المنهج والموارد</string>
+    <string name="dashboard_add_class">إضافة صف</string>
+    <string name="dashboard_add_class_sub">إنشاء صف جديد</string>
+    <string name="dashboard_class_name">اسم الصف</string>
+    <string name="dashboard_class_code">رمز الصف</string>
+    <string name="dialog_save">حفظ</string>
+    <string name="dashboard_none">لا توجد سجلات حتى الآن</string>
 </resources>
