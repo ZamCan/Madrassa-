@@ -353,4 +353,21 @@
     <string name="splash_welcome">Welcome</string>
     <string name="splash_brand">EDU NOOR</string>
 
+    <string name="dashboard_management">Madrassa management</string>
+    <string name="dashboard_management_detail">Students: %1$d  •  Classes: %2$d  •  Fees: %3$d</string>
+    <string name="dashboard_students_sub">Student list</string>
+    <string name="dashboard_classes_sub">Classes and student counts</string>
+    <string name="dashboard_progress_sub">Learning progress</string>
+    <string name="dashboard_fees_sub">Fees and payments</string>
+    <string name="dashboard_quran_levels">Quran levels</string>
+    <string name="dashboard_quran_levels_sub">Memorisation and recitation</string>
+    <string name="dashboard_programmes_sub">Madrassa programmes</string>
+    <string name="dashboard_academic_content">Learning content</string>
+    <string name="dashboard_academic_content_sub">Curriculum and resources</string>
+    <string name="dashboard_add_class">Add class</string>
+    <string name="dashboard_add_class_sub">Create a class</string>
+    <string name="dashboard_class_name">Class name</string>
+    <string name="dashboard_class_code">Class code</string>
+    <string name="dialog_save">SAVE</string>
+    <string name="dashboard_none">No records yet</string>
 </resources>

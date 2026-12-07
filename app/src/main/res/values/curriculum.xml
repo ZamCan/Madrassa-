@@ -18,4 +18,8 @@
     <string name="curriculum_licence">Masharti ya matumizi</string>
     <string name="curriculum_next">Somo linalofuata · %1$s</string>
     <item type="id" name="curriculum_scroll" />
+    <string name="curriculum_expanded" translatable="false">−  %1$s</string>
+    <string name="curriculum_collapsed" translatable="false">+  %1$s</string>
+    <string name="curriculum_search">Tafuta mada au rejea ya aya</string>
+    <string name="curriculum_no_matches">Hakuna somo lililopatikana.</string>
 </resources>

@@ -17,4 +17,6 @@
     <string name="curriculum_notice">Copyright notice</string>
     <string name="curriculum_licence">Terms of use</string>
     <string name="curriculum_next">Next lesson · %1$s</string>
+    <string name="curriculum_search">Search a topic or verse reference</string>
+    <string name="curriculum_no_matches">No matching lessons.</string>
 </resources>

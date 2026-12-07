@@ -17,4 +17,6 @@
     <string name="curriculum_notice">إشعار حقوق النشر</string>
     <string name="curriculum_licence">شروط الاستخدام</string>
     <string name="curriculum_next">الدرس التالي · %1$s</string>
+    <string name="curriculum_search">ابحث عن موضوع أو مرجع آية</string>
+    <string name="curriculum_no_matches">لا توجد دروس مطابقة.</string>
 </resources>

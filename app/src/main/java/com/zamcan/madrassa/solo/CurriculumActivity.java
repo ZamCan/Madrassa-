@@ -13,6 +13,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.SearchView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -42,6 +43,7 @@ public final class CurriculumActivity extends Activity {
     private final Set<String> expanded = new HashSet<>();
     private LinearLayout body;
     private String language;
+    private String searchText = "";
     private String subjectId;
     private String lessonId;
     private boolean answerVisible;
@@ -57,6 +59,7 @@ public final class CurriculumActivity extends Activity {
         lessonId = getIntent().getStringExtra("lesson");
         String ref = getIntent().getStringExtra("passage");
         if (state != null) {
+            searchText = state.getString("query", "");
             answerVisible = state.getBoolean("answer");
             String[] saved = state.getStringArray("expanded");
             if (saved != null) java.util.Collections.addAll(expanded, saved);
@@ -98,6 +101,7 @@ public final class CurriculumActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putString("query", searchText);
         out.putBoolean("answer", answerVisible);
         out.putStringArray("expanded", expanded.toArray(new String[0]));
     }
@@ -179,11 +183,32 @@ public final class CurriculumActivity extends Activity {
         if (subjectId == null) {
             heading(getString(R.string.curriculum_title));
             body.addView(words(getString(R.string.curriculum_intro), 16, false));
-            for (int i = 0; i < subjects.length(); i++) {
-                JSONObject subject = subjects.getJSONObject(i);
-                String id = subject.getString("id");
-                action(local(subject, "title"), () -> open(id, null, null));
+            SearchView search = new SearchView(this);
+            search.setQueryHint(getString(R.string.curriculum_search));
+            search.setContentDescription(getString(R.string.curriculum_search));
+            body.addView(search);
+            LinearLayout results = new LinearLayout(this);
+            results.setOrientation(LinearLayout.VERTICAL);
+            body.addView(results);
+            showMatches(subjects, results, searchText);
+            if (!searchText.isEmpty()) {
+                search.setIconified(false);
+                search.setQuery(searchText, false);
+                search.clearFocus();
             }
+            search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                public boolean onQueryTextSubmit(String value) { search.clearFocus(); return true; }
+                public boolean onQueryTextChange(String value) {
+                    searchText = value;
+                    try {
+                        showMatches(subjects, results, value);
+                    } catch (JSONException e) {
+                        results.removeAllViews();
+                        results.addView(words(getString(R.string.curriculum_error), 16, false));
+                    }
+                    return true;
+                }
+            });
             return;
         }
         JSONObject subject = byId(subjects, subjectId);
@@ -240,6 +265,41 @@ public final class CurriculumActivity extends Activity {
         }
     }
 
+    private void showMatches(JSONArray subjects, LinearLayout results, String value) throws JSONException {
+        results.removeAllViews();
+        String query = value.trim().toLowerCase(java.util.Locale.ROOT);
+        for (int i = 0; i < subjects.length(); i++) {
+            JSONObject subject = subjects.getJSONObject(i);
+            String id = subject.getString("id");
+            String name = local(subject, "title");
+            if (query.isEmpty()) {
+                Button link = button(name);
+                link.setOnClickListener(v -> open(id, null, null));
+                results.addView(link);
+                continue;
+            }
+            JSONArray lessons = subject.getJSONArray("lessons");
+            boolean hasHeading = false;
+            for (int n = 0; n < lessons.length(); n++) {
+                JSONObject lesson = lessons.getJSONObject(n);
+                String title = local(lesson, "title");
+                String searchable = name + " " + title + " " + local(lesson, "concept") + " "
+                        + lesson.getJSONArray("passages").join(" ");
+                if (!searchable.toLowerCase(java.util.Locale.ROOT).contains(query)) continue;
+                if (!hasHeading) {
+                    results.addView(words(name, 17, true));
+                    hasHeading = true;
+                }
+                String lessonKey = lesson.getString("id");
+                Button link = button(title);
+                link.setOnClickListener(v -> open(id, lessonKey, null));
+                results.addView(link);
+            }
+        }
+        if (results.getChildCount() == 0)
+            results.addView(words(getString(R.string.curriculum_no_matches), 16, false));
+    }
+
     private String passageTitle(String ref) {
         int chapter = Integer.parseInt(ref.substring(0, ref.indexOf(':')));
         return QuranKnowledgeCatalog.surahName(chapter) + "  " + ref;
@@ -284,7 +344,8 @@ public final class CurriculumActivity extends Activity {
             TextView arabic = words(row.getString("ar"), 26, false);
             arabic.setTextDirection(View.TEXT_DIRECTION_RTL);
             arabic.setTextAlignment(View.TEXT_ALIGNMENT_TEXT_START);
-            arabic.setGravity(Gravity.RIGHT);
+            arabic.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            arabic.setGravity(Gravity.START);
             arabic.setLineSpacing(dp(5), 1.22f);
             body.addView(arabic);
             for (int i = 0; i < LANGS.length; i++) {
@@ -302,7 +363,7 @@ public final class CurriculumActivity extends Activity {
                 Runnable sync = () -> {
                     boolean visible = defaultOn != expanded.contains(toggleKey);
                     rendered.setVisibility(visible ? View.VISIBLE : View.GONE);
-                    toggle.setText((visible ? "−  " : "+  ") + label);
+                    toggle.setText(getString(visible ? R.string.curriculum_expanded : R.string.curriculum_collapsed, label));
                 };
                 toggle.setOnClickListener(v -> {
                     if (!expanded.remove(toggleKey)) expanded.add(toggleKey);

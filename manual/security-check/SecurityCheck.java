@@ -214,7 +214,8 @@ public final class SecurityCheck {
         StudentProgrammeEnrollmentService enrollment =
                 new StudentProgrammeEnrollmentService(
                         fixture.studentStore,
-                        fixture.programmeStore
+                        fixture.programmeStore,
+                        MadrassaAccessContext.forMadrassa("m-a")
                 );
         expectSecurity("cross tenant programme enrollment", () ->
                 enrollment.enroll(student.id, "p-b"));

@@ -60,14 +60,15 @@ second Android device before the next major stage is called complete.
 
 ## School subjects and the Quran
 
-Open **Solo Learning → Masomo na Qur’ani**. The nine subject areas contain 24
+Open **Solo Learning → Masomo na Qur’ani**. The 17 subject areas contain 40
 secondary-level enrichment lessons in Swahili, English and Arabic. Each lesson
 includes an explanation, a connection to scripture, linked passages, a practice
 question with a reasoned answer, and references for the academic material.
+Search offline by topic, subject or a printed passage reference.
 This collection is supplementary and does not represent full national syllabus
 coverage. The worked accounting exercises use Tanzanian shillings.
 
-The passage reader includes the 26 cited ayahs, with Tanzil Uthmani Arabic v1.1,
+The passage reader includes the 42 cited ayahs, with Tanzil Uthmani Arabic v1.1,
 Ali Mohsen Al-Barwani’s Swahili translation v1.0.1 and Rowwad’s English
 translation v1.0.21 via QuranEnc. It preserves each edition’s footnotes and
 shows its credits, version, and publication terms. The learner can reveal either
@@ -80,3 +81,10 @@ use `python3 tools/import_curriculum_passages.py --help` with the original
 downloads recorded in the pack. Retrieve the matching edition metadata from
 `https://quranenc.com/api/v1/translations/list/en?localization=en` and the
 corresponding `/sw` list. Review the new texts and versions before publishing.
+
+**Verification, 7 December 2026.** The asset check covered 40 lessons, 42 ayahs
+and 42 academic sources. All 84 translations and their notes agreed with the
+publisher databases. Gradle debug and release assembly passed, as did all 10
+unit tests and the 30 manual security checks. Android lint reported zero errors
+and 87 warnings across the app. The signed preview was installed on an Android
+9 emulator. Physical-device and independent subject-matter review are pending.

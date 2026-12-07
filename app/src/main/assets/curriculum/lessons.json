@@ -1044,6 +1044,715 @@
           }
         }
       ]
+    },
+    {
+      "id": "physics",
+      "title": {
+        "sw": "Fizikia",
+        "en": "Physics",
+        "ar": "الفيزياء"
+      },
+      "lessons": [
+        {
+          "id": "shadow",
+          "passages": [
+            "25:45-46"
+          ],
+          "sources": [
+            "sundial"
+          ],
+          "title": {
+            "sw": "Mwanga na urefu wa kivuli",
+            "en": "Light and the length of a shadow",
+            "ar": "الضوء وطول الظل"
+          },
+          "concept": {
+            "sw": "Kitu kisichopitisha mwanga huzuia mwanga wa moja kwa moja na kutoa kivuli. Jua likiwa juu zaidi angani, kivuli cha fimbo wima kwenye ardhi tambarare huwa kifupi zaidi.",
+            "en": "An opaque object blocks direct light and casts a shadow. For an upright stick on level ground, a higher Sun makes a shorter shadow.",
+            "ar": "يحجب الجسم المعتم الضوء المباشر فينشأ ظل. وكلما ارتفعت الشمس فوق الأفق قصر ظل عصا قائمة على أرض مستوية."
+          },
+          "explanation": {
+            "sw": "Weka fimbo moja mahali pamoja. Weka alama kwenye ncha ya kivuli asubuhi, karibu na adhuhuri na alasiri. Pima kutoka chini ya fimbo hadi kila alama na uandike muda. Fimbo ileile hurahisisha kulinganisha vipimo.",
+            "en": "Keep one stick fixed. Mark its shadow tip in the morning, near solar noon and in the afternoon. Measure from its base to each mark and record the time. Using one stick makes the observations comparable.",
+            "ar": "ثبّت عصا واحدة وحدد طرف ظلها صباحاً وقرب الزوال وعصراً. قس المسافة من قاعدتها إلى كل علامة وسجّل الوقت. ويساعد ثبات العصا على مقارنة القياسات."
+          },
+          "connection": {
+            "sw": "Al-Furqan inaelekeza fikira kwenye kivuli kinavyoenea na kupungua na inataja jua kuwa dalili yake. Jaribio hili hupima jambo linaloonekana katika aya.",
+            "en": "Al-Furqan invites attention to the extension and withdrawal of shade and names the Sun as its guide. The investigation measures this observable change.",
+            "ar": "تدعو سورة الفرقان إلى النظر في مد الظل وقبضه وتذكر الشمس دليلاً عليه. وتقيس التجربة هذا التغيّر المشاهد."
+          },
+          "question": {
+            "sw": "Kwa fimbo ileile, vipimo vitatu ni sentimita 82, 19 na 64. Ni wakati wa kipimo kipi jua lilikuwa juu zaidi?",
+            "en": "The same stick gives shadows of 82, 19 and 64 cm. During which observation was the Sun highest?",
+            "ar": "سُجّلت للعصا نفسها ظلال أطوالها 82 و19 و64 سم. في أي قياس كانت الشمس أعلى؟"
+          },
+          "answer": {
+            "sw": "Wakati kivuli kilikuwa sentimita 19. Angalia pia iwapo ardhi ilikuwa tambarare na fimbo ilibaki wima.",
+            "en": "At the 19 cm observation. Check that the surface was level and the stick remained upright.",
+            "ar": "عند قياس 19 سم. وتحقق من استواء السطح وبقاء العصا قائمة."
+          }
+        },
+        {
+          "id": "buoyancy",
+          "passages": [
+            "16:14"
+          ],
+          "sources": [
+            "buoyancy"
+          ],
+          "title": {
+            "sw": "Kwa nini chombo huelea?",
+            "en": "Why does a vessel float?",
+            "ar": "لماذا يطفو القارب؟"
+          },
+          "concept": {
+            "sw": "Maji husukuma juu kitu kilichozamishwa ndani yake. Nguvu hii ni sawa na uzito wa maji yaliyosogezwa. Chombo kinachoelea bila kupanda wala kushuka kinasawazisha uzito wake na nguvu hiyo.",
+            "en": "Water exerts an upward force on an immersed object equal to the weight of the displaced water. A vessel floating steadily displaces water whose weight balances its own.",
+            "ar": "يؤثر الماء بقوة طفو إلى أعلى تساوي وزن الماء المزاح. والقارب الطافي في اتزان يزيح ماءً يساوي وزنه وزن القارب."
+          },
+          "explanation": {
+            "sw": "Finya karatasi ya alumini kuwa mpira mgumu, kisha linganisha na kipande chenye uzito sawa kilichokunjwa kama mashua yenye nafasi ya hewa. Umbo pana linaweza kusogeza maji mengi kabla maji hayajaingia ndani.",
+            "en": "Compare equal masses of foil, one tightly compacted and the other shaped into a broad open boat. The boat can displace more water before water flows over its sides.",
+            "ar": "قارن كتلتين متساويتين من رقائق الألومنيوم، إحداهما مضغوطة والأخرى على شكل قارب عريض مفتوح. يستطيع القارب إزاحة ماء أكثر قبل أن يفيض الماء فوق جوانبه."
+          },
+          "connection": {
+            "sw": "An-Nahl inataja vyombo vinavyopita baharini na manufaa ya bahari. Kanuni ya Arkimedi hutupatia uhusiano wa kupima katika mfano wa chombo.",
+            "en": "An-Nahl mentions ships moving through the sea and benefits people draw from it. Archimedes’ principle supplies a measurable relationship for the vessel example.",
+            "ar": "تذكر النحل السفن المواخر ومنافع البحر. ويعطينا مبدأ أرخميدس علاقة قابلة للقياس في مثال القارب."
+          },
+          "question": {
+            "sw": "Mashua ya mfano ina uzito wa newtoni 3 na inaelea kwa utulivu. Maji yanayoisukuma juu yana nguvu kiasi gani?",
+            "en": "A model boat weighing 3 newtons floats at rest. What is the upward force from the water?",
+            "ar": "يطفو قارب نموذجي ساكناً ووزنه 3 نيوتن. ما قوة دفع الماء إلى أعلى؟"
+          },
+          "answer": {
+            "sw": "Newtoni 3 kwenda juu. Nguvu hiyo inasawazisha uzito wa newtoni 3 unaovuta chini.",
+            "en": "3 newtons upward. It balances the downward weight of 3 newtons.",
+            "ar": "3 نيوتن إلى أعلى توازن الوزن البالغ 3 نيوتن إلى أسفل."
+          }
+        }
+      ]
+    },
+    {
+      "id": "astronomy",
+      "title": {
+        "sw": "Elimu ya anga",
+        "en": "Astronomy",
+        "ar": "علم الفلك"
+      },
+      "lessons": [
+        {
+          "id": "lunar",
+          "passages": [
+            "10:5"
+          ],
+          "sources": [
+            "moon"
+          ],
+          "title": {
+            "sw": "Awamu za mwezi na kuhesabu muda",
+            "en": "Lunar phases and measuring time",
+            "ar": "أطوار القمر وحساب الزمن"
+          },
+          "concept": {
+            "sw": "Jua huangaza nusu ya mwezi isipokuwa wakati wa kupatwa kwa mwezi. Mwezi unapozunguka Dunia, sehemu ya nusu hiyo tunayoiona hubadilika. Mzunguko kutoka mwezi mpya hadi mwezi mpya unaofuata ni karibu siku 29.5.",
+            "en": "Sunlight illuminates half the Moon except during a lunar eclipse. As it orbits Earth, the fraction of that lit half visible from Earth changes. New moon to new moon averages about 29.5 days.",
+            "ar": "تضيء الشمس نصف القمر إلا أثناء الخسوف. ومع دورانه حول الأرض يتغير الجزء الذي نراه من النصف المضاء. ويبلغ متوسط الفترة بين محاقين نحو 29.5 يوماً."
+          },
+          "explanation": {
+            "sw": "Chora mwonekano wa mwezi unaouona kwa siku kadhaa na tarehe ya kila mchoro. Wingu likificha mwezi, andika kwamba haukuonekana. Hilo ni pengo la uchunguzi, si ushahidi wa awamu ya mwezi mpya.",
+            "en": "Sketch the Moon over several evenings and date each drawing. When cloud obscures it, record a missing observation. A cloudy night alone cannot establish a new moon.",
+            "ar": "ارسم القمر في أمسيات متفرقة وأرّخ كل رسم. وإذا حجبه السحاب فسجّل تعذّر الرصد. فالسماء الغائمة وحدها لا تدل على المحاق."
+          },
+          "connection": {
+            "sw": "Yunus inahusisha vituo vya mwezi na kujua idadi ya miaka na hesabu. Mfano wa mwanga unaeleza sura zinazoonekana. Kutangaza mwanzo wa mwezi wa ibada kuna taratibu tofauti za mamlaka husika.",
+            "en": "Yunus relates the Moon's stations to reckoning years and keeping count. The illumination model explains its changing appearance. Religious calendar declarations follow the relevant community's procedures.",
+            "ar": "تصل سورة يونس بين منازل القمر وعلم عدد السنين والحساب. ويفسّر نموذج الإضاءة تغيّر الشكل المشاهد. ويتبع إعلان الأشهر التعبدية إجراءات الجهة المعنية."
+          },
+          "question": {
+            "sw": "Je, kila hilali hutokea kwa sababu kivuli cha Dunia kinafunika sehemu ya mwezi?",
+            "en": "Is every crescent caused by Earth's shadow covering part of the Moon?",
+            "ar": "هل ينشأ كل هلال من حجب ظل الأرض بعض القمر؟"
+          },
+          "answer": {
+            "sw": "La. Hilali ni sehemu ndogo ya nusu iliyotiwa mwanga inayoonekana kutoka Duniani. Kivuli cha Dunia kinapoangukia mwezi hutokea kupatwa kwa mwezi.",
+            "en": "No. A crescent shows a small visible fraction of the sunlit half. Earth's shadow reaching the Moon is a lunar eclipse.",
+            "ar": "لا. نرى عند الهلال جزءاً صغيراً من النصف المضاء. أما وقوع ظل الأرض على القمر فيحدث في الخسوف."
+          }
+        },
+        {
+          "id": "stars",
+          "passages": [
+            "6:97"
+          ],
+          "sources": [
+            "stars"
+          ],
+          "title": {
+            "sw": "Nyota na pande za dunia",
+            "en": "Stars and orientation",
+            "ar": "النجوم وتعيين الاتجاهات"
+          },
+          "concept": {
+            "sw": "Dunia inapozunguka, nyota huonekana kuchora matao kuzunguka ncha za anga. Mkao wa nyota unaoonekana hutegemea latitudo, saa na majira. Ramani ya anga lazima ilingane na mahali na wakati.",
+            "en": "As Earth rotates, stars appear to trace arcs around the celestial poles. The visible sky depends on latitude, time and season. A star chart must match the observer's place and time.",
+            "ar": "مع دوران الأرض تبدو النجوم كأنها ترسم أقواساً حول القطبين السماويين. وتتوقف السماء المرئية على خط العرض والوقت والفصل. ويجب أن تناسب الخريطة السماوية المكان والوقت."
+          },
+          "explanation": {
+            "sw": "Polaris iko karibu na ncha ya kaskazini ya anga. Kusini mwa ikweta, kundinyota la Msalaba wa Kusini linapotokea linaweza kusaidia kukadiria kusini. Tumia ramani ya anga ya eneo lako kutambua kundi sahihi.",
+            "en": "Polaris lies near the north celestial pole. South of the equator, the Southern Cross, when visible, can help estimate south. Identify the correct constellation on a local sky chart.",
+            "ar": "يقع النجم القطبي قرب القطب السماوي الشمالي. وجنوب خط الاستواء تساعد كوكبة الصليب الجنوبي عند رؤيتها في تقدير اتجاه الجنوب. وتُعرَف الكوكبة من خريطة محلية للسماء."
+          },
+          "connection": {
+            "sw": "Al-An'am inataja nyota kuwa mwongozo katika giza la nchi kavu na baharini. Kuchagua nyota inayofaa kwa latitudo fulani ni sehemu ya somo la elimu ya anga inayotumia uchunguzi.",
+            "en": "Al-An'am mentions stars as guides in the darkness of land and sea. Choosing stars for a particular latitude is part of observational astronomy.",
+            "ar": "تذكر الأنعام الاهتداء بالنجوم في ظلمات البر والبحر. واختيار النجوم المناسبة لخط العرض جزء من الفلك الرصدي."
+          },
+          "question": {
+            "sw": "Kwa nini ramani ya nyota iliyotayarishwa kwa kaskazini mwa Ulaya inaweza kutofaa moja kwa moja kwa Dar es Salaam?",
+            "en": "Why might a chart prepared for northern Europe be unsuitable as it stands for Dar es Salaam?",
+            "ar": "لماذا قد لا تناسب خريطة أُعدّت لشمال أوروبا الراصد في دار السلام؟"
+          },
+          "answer": {
+            "sw": "Latitudo hutofautiana. Baadhi ya nyota huwa chini ya upeo au katika kimo tofauti, na wakati wa uchunguzi pia huathiri mwonekano.",
+            "en": "The latitudes differ. Some stars will be below the horizon or at different altitudes, and observation time also affects the view.",
+            "ar": "يختلف خط العرض فيغيب بعض النجوم تحت الأفق أو تتغير ارتفاعاتها، ويؤثر وقت الرصد أيضاً في المشهد."
+          }
+        }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "title": {
+        "sw": "Kilimo",
+        "en": "Agriculture",
+        "ar": "الزراعة"
+      },
+      "lessons": [
+        {
+          "id": "irrigation",
+          "passages": [
+            "16:10-11"
+          ],
+          "sources": [
+            "irrigation"
+          ],
+          "title": {
+            "sw": "Bajeti ya maji katika eneo la mizizi",
+            "en": "A root-zone water budget",
+            "ar": "ميزانية الماء في منطقة الجذور"
+          },
+          "concept": {
+            "sw": "Mizizi hupata maji yaliyohifadhiwa katika udongo. Mvua inayoingia udongoni na umwagiliaji huongeza maji hayo. Uvukizaji, utokaji wa mvuke kupitia majani na maji yanayopenya chini zaidi hupunguza kiasi kilichobaki.",
+            "en": "Roots draw on water stored in soil. Infiltrating rain and irrigation replenish it. Evaporation, transpiration through leaves and drainage below the roots reduce the amount remaining.",
+            "ar": "تستفيد الجذور من الماء المخزن في التربة. ويزيده المطر المتسرّب والري، ويقلله التبخر ونتح الأوراق والصرف إلى ما دون الجذور."
+          },
+          "explanation": {
+            "sw": "Katika mfano rahisi udongo una milimita 20 za maji yanayoweza kutumiwa. Mvua yenye manufaa inaongeza 6 na matumizi ya zao yanaondoa 9. Bila mabadiliko mengine hubaki milimita 17. Kipimo halisi kinategemea udongo na kina cha mizizi.",
+            "en": "In a simplified plot there are 20 mm of available water. Effective rain adds 6 mm and crop water use removes 9 mm. With no other changes, 17 mm remain. Actual scheduling also depends on soil and root depth.",
+            "ar": "في مثال مبسط يتاح 20 ملم من الماء. يضيف المطر الفعال 6 ملم ويستهلك المحصول 9 ملم، فيبقى 17 ملم إذا لم يوجد تغير آخر. وتعتمد الجدولة الفعلية أيضاً على التربة وعمق الجذور."
+          },
+          "connection": {
+            "sw": "An-Nahl inataja maji ya mvua na mimea inayokuzwa kwa maji hayo. Hesabu husaidia kuamua wakati wa kuangalia unyevu kabla ya kumwagilia.",
+            "en": "An-Nahl describes rainwater and crops that grow with it. A budget helps decide when to check soil moisture before irrigating.",
+            "ar": "تذكر النحل ماء المطر وما ينبت به من الزرع. وتساعد الميزانية في تحديد وقت فحص رطوبة التربة قبل الري."
+          },
+          "question": {
+            "sw": "Kwa nini kumwagilia kila siku kiasi kilekile kunaweza kupoteza maji baada ya mvua kubwa?",
+            "en": "Why could applying the same irrigation every day waste water after heavy rain?",
+            "ar": "لماذا قد يهدر الري اليومي بكمية ثابتة ماءً بعد مطر غزير؟"
+          },
+          "answer": {
+            "sw": "Mvua inaweza kuwa imejaza eneo la mizizi. Angalia unyevu na mahitaji ya zao kabla ya kuongeza maji ambayo yangeweza kupita chini ya mizizi.",
+            "en": "Rain may have refilled the root zone. Check soil moisture and crop needs before adding water that could drain past the roots.",
+            "ar": "قد يكون المطر ملأ منطقة الجذور. تُفحص الرطوبة وحاجة المحصول قبل إضافة ماء قد يتسرّب إلى ما تحتها."
+          }
+        },
+        {
+          "id": "yield",
+          "passages": [
+            "6:141"
+          ],
+          "sources": [
+            "grain",
+            "fractions"
+          ],
+          "title": {
+            "sw": "Mavuno kwa eneo na upotevu",
+            "en": "Yield per area and harvest losses",
+            "ar": "الغلة لكل مساحة وفاقد الحصاد"
+          },
+          "concept": {
+            "sw": "Mavuno kwa eneo ni uzito wa mazao uliogawanywa kwa eneo lililovunwa. Pima aina moja ya zao kwa vitengo sawa. Tofautisha jumla iliyovunwa na kiasi kinachobaki baada ya kupotea katika utunzaji.",
+            "en": "Yield per area is harvested mass divided by harvested area. Compare the same crop in the same units. Distinguish the mass harvested from what remains after handling losses.",
+            "ar": "الغلة لكل مساحة هي كتلة المحصول مقسومة على المساحة المحصودة. قارن المحصول نفسه بوحدات موحدة، وميّز بين الكتلة المحصودة وما يبقى بعد فاقد التداول."
+          },
+          "explanation": {
+            "sw": "Shamba la hekta 0.5 limezalisha kilo 600. Hivyo mavuno ni kilo 1,200 kwa hekta. Zikipotea kilo 30 wakati wa kukausha na kusafirisha kutokana na kumwagika, hubaki kilo 570.",
+            "en": "A 0.5 hectare plot produces 600 kg, giving 1,200 kg per hectare. If 30 kg of grain is spilled during drying and transport, 570 kg remains.",
+            "ar": "أنتج نصف هكتار 600 كغ، فالغلة 1,200 كغ للهكتار. وإذا انسكب 30 كغ من الحب أثناء التجفيف والنقل بقي 570 كغ."
+          },
+          "connection": {
+            "sw": "Al-An'am inataja mazao tofauti, haki siku ya mavuno na onyo dhidi ya ubadhirifu. Rekodi ya upotevu ni matumizi ya darasani ya kujifunza utunzaji wa mavuno.",
+            "en": "Al-An'am describes varied crops, what is due on harvest day and avoiding excess. A loss record is a classroom application in caring for a harvest.",
+            "ar": "تذكر الأنعام تنوع الزرع وحقه يوم الحصاد والنهي عن الإسراف. وسجل الفاقد تطبيق دراسي للعناية بالمحصول."
+          },
+          "question": {
+            "sw": "Kati ya kilo 600, kilo 30 zilimwagika. Pata asilimia iliyopotea na taja hatua moja ya kuipunguza.",
+            "en": "Of 600 kg, 30 kg were spilled. Calculate the percentage lost and name one way to reduce spillage.",
+            "ar": "انسكب 30 كغ من 600 كغ. احسب نسبة الفاقد واقترح طريقة لتقليله."
+          },
+          "answer": {
+            "sw": "30 ÷ 600 × 100 = 5%. Kagua na ufunge magunia vizuri kabla ya usafirishaji.",
+            "en": "30 ÷ 600 × 100 = 5%. Inspect and secure the sacks before transport.",
+            "ar": "30 ÷ 600 × 100 = 5%. تُفحص الأكياس وتُحكم قبل النقل."
+          }
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "title": {
+        "sw": "Sayansi ya mazingira",
+        "en": "Environmental science",
+        "ar": "العلوم البيئية"
+      },
+      "lessons": [
+        {
+          "id": "aquifer",
+          "passages": [
+            "23:18"
+          ],
+          "sources": [
+            "groundwater"
+          ],
+          "title": {
+            "sw": "Maji ya chini ya ardhi",
+            "en": "Groundwater and recharge",
+            "ar": "المياه الجوفية وتغذيتها"
+          },
+          "concept": {
+            "sw": "Tabaka la udongo au mwamba linalohifadhi na kupitisha maji huitwa aquifer. Baadhi ya mvua inayopenya ardhini inaweza kulifikia na kuongeza hifadhi yake. Maji pia huondoka kupitia chemchemi, mito na visima.",
+            "en": "An aquifer is permeable earth material that stores and transmits groundwater. Some infiltrating rain can reach it and replenish storage. Water also leaves through springs, streams or wells.",
+            "ar": "الخزان الجوفي طبقة منفذة تخزن الماء وتنقله. وقد يبلغه بعض المطر المتسرّب فيغذيه. ويخرج الماء أيضاً عبر العيون والمجاري والآبار."
+          },
+          "explanation": {
+            "sw": "Ikiwa katika mfano lita 900 zinaingia na jumla ya lita 1,100 zinatoka kwa kipindi kilekile, hifadhi inapungua kwa lita 200. Kipimo cha kisima kimoja huhitaji muktadha wa eneo na majira.",
+            "en": "If 900 litres enter and 1,100 litres leave during the same interval, storage falls by 200 litres. A single well measurement needs local and seasonal context.",
+            "ar": "إذا دخل 900 لتر وخرج 1,100 في المدة ذاتها نقص المخزون 200 لتر. وتحتاج قراءة بئر واحدة إلى سياق الموقع والفصل."
+          },
+          "connection": {
+            "sw": "Al-Mu'minun inataja maji yanayoteremshwa kwa kipimo na kukaa ardhini, na uwezekano wa kuondolewa. Jiolojia ya maji hushughulikia hifadhi, mtiririko na vipimo.",
+            "en": "Al-Mu'minun speaks of measured rainfall, water settling in the earth and the possibility of its removal. Hydrogeology studies the storage and movement that can be measured.",
+            "ar": "تذكر المؤمنون إنزال الماء بقدر وإسكانه في الأرض وإمكان ذهابه. ويدرس علم المياه الجوفية التخزين والحركة بالقياس."
+          },
+          "question": {
+            "sw": "Rekodi inaonyesha kiwango cha maji kushuka kwa siku moja. Je, hilo linatosha kudai kisima kinakauka daima?",
+            "en": "A well level falls for one day. Is that enough to infer permanent depletion?",
+            "ar": "هبط منسوب بئر يوماً واحداً. هل يكفي هذا لاستنتاج نضوب دائم؟"
+          },
+          "answer": {
+            "sw": "Hapana. Linganisha rekodi za muda mrefu, mvua, majira na matumizi ya pampu. Kushuka kwa muda mfupi kunaweza kuwa kwa kawaida.",
+            "en": "No. Compare longer records, rainfall, season and pumping. Short-term fluctuations can occur naturally or during pumping.",
+            "ar": "لا. قارن سجلاً أطول بالأمطار والفصول والضخ. فقد تتذبذب المستويات مؤقتاً طبيعياً أو بسبب الضخ."
+          }
+        },
+        {
+          "id": "erosion",
+          "passages": [
+            "6:99"
+          ],
+          "sources": [
+            "erosion"
+          ],
+          "title": {
+            "sw": "Uoto na mmomonyoko wa udongo",
+            "en": "Ground cover and soil erosion",
+            "ar": "الغطاء النباتي وانجراف التربة"
+          },
+          "concept": {
+            "sw": "Mmomonyoko ni kuondolewa na kusafirishwa kwa chembe za udongo na maji au upepo. Matone ya mvua yanaweza kutenganisha chembe, kisha maji yanayotiririka yakazibeba. Mabaki ya mimea hufunika uso wa udongo.",
+            "en": "Erosion is the detachment and transport of soil by water or wind. Raindrops can loosen particles that runoff carries away. Plant residues protect the soil surface.",
+            "ar": "الانجراف هو تفكك حبيبات التربة ونقلها بالماء أو الريح. وقد تفكك قطرات المطر الحبيبات ثم يحملها الجريان السطحي. وتغطي البقايا النباتية سطح التربة فتحميه."
+          },
+          "explanation": {
+            "sw": "Linganisha trei mbili zenye udongo na mwinuko sawa, moja ikiwa imefunikwa na nyasi kavu. Mimina maji kiasi sawa kwa muda sawa. Kusanya maji yanayotoka ili kulinganisha mashapo.",
+            "en": "Compare two trays of similar soil on the same slope, one mulched with dry grass. Apply equal amounts of water over equal times. Collect the runoff to compare sediment.",
+            "ar": "قارن صينيتين بالتربة والميل نفسيهما وغطِّ إحداهما بعشب جاف. أضف كميتين متساويتين من الماء في الوقت نفسه واجمع الجريان لمقارنة الرواسب."
+          },
+          "connection": {
+            "sw": "Al-An'am inaelekeza kwenye maji na uoto mbalimbali. Athari ya uoto juu ya mmomonyoko ni swali tunalolijaribu kwa ushahidi wa uchunguzi.",
+            "en": "Al-An'am draws attention to water and diverse vegetation. The effect of ground cover on erosion is a question for observation and testing.",
+            "ar": "تلفت الأنعام إلى الماء وتنوع النبات. أما أثر الغطاء في الانجراف فسؤال نختبره بالمشاهدة."
+          },
+          "question": {
+            "sw": "Kwa nini kutumia mwinuko tofauti kwa kila trei kungefanya hitimisho kuwa dhaifu?",
+            "en": "Why would using a different slope for each tray weaken the conclusion?",
+            "ar": "لماذا يضعف الاستنتاج إذا اختلف ميل الصينيتين؟"
+          },
+          "answer": {
+            "sw": "Mwinuko pia huathiri mtiririko. Hungeweza kujua ni kiasi gani cha tofauti kimetokana na kufunika udongo.",
+            "en": "Slope also affects runoff. The difference could no longer be attributed confidently to the cover.",
+            "ar": "يؤثر الميل أيضاً في الجريان، فلا يمكن نسبة الفرق بثقة إلى الغطاء وحده."
+          }
+        }
+      ]
+    },
+    {
+      "id": "computing",
+      "title": {
+        "sw": "Kompyuta na uelewa wa habari",
+        "en": "Computing and media literacy",
+        "ar": "الحوسبة والتربية الإعلامية"
+      },
+      "lessons": [
+        {
+          "id": "verify",
+          "passages": [
+            "49:6"
+          ],
+          "sources": [
+            "literacy"
+          ],
+          "title": {
+            "sw": "Kufuatilia chanzo cha taarifa",
+            "en": "Tracing an information source",
+            "ar": "تتبّع مصدر المعلومة"
+          },
+          "concept": {
+            "sw": "Dai ni kauli inayoweza kuchunguzwa. Chanzo cha kwanza kinatoa ushahidi wa moja kwa moja, kama tangazo la shule lenye tarehe. Nakala nyingi za ujumbe mmoja bado zina chanzo kimoja.",
+            "en": "A claim is a statement that can be checked. A primary source supplies firsthand evidence, such as a dated school notice. Many forwards of the same message still have one origin.",
+            "ar": "الادعاء قول يمكن التحقق منه. ويقدم المصدر الأولي دليلاً مباشراً مثل إعلان مؤرخ من المدرسة. وتبقى الرسائل المعاد توجيهها ذات أصل واحد إذا نسخت النص نفسه."
+          },
+          "explanation": {
+            "sw": "Picha ya tangazo inasema mtihani umehamishwa. Tafuta tarehe, mtihani unaotajwa na mtoaji wa tangazo. Linganisha na tangazo la sasa au uliza ofisi ya shule. Ikiwa ushahidi haujatosha, acha hitimisho wazi.",
+            "en": "A screenshot says an exam has moved. Identify the date, the exam and the issuer. Check the current notice or ask the school office. Leave the claim unresolved if evidence is insufficient.",
+            "ar": "تزعم لقطة شاشة أن موعد امتحان تغيّر. حدّد التاريخ والامتحان والجهة المصدرة ثم راجع الإعلان الحالي أو اسأل إدارة المدرسة. أبق الحكم معلقاً إذا نقص الدليل."
+          },
+          "connection": {
+            "sw": "Al-Hujurat inaonya kuchunguza habari katika hali inayotajwa ili kuepuka kuwadhuru watu kwa ujinga. Ukaguzi wa ujumbe wa kidijitali ni matumizi ya leo ya tahadhari hiyo.",
+            "en": "Al-Hujurat calls for verifying a report in the stated circumstances to avoid harming people through ignorance. Checking a digital notice applies that care today.",
+            "ar": "تدعو الحجرات إلى التبيّن من النبأ في الحال المذكورة اتقاءً لإصابة الناس بجهالة. والتحقق من الإعلان الرقمي تطبيق معاصر لهذا الحرص."
+          },
+          "question": {
+            "sw": "Watu watano wametuma picha ileile bila tarehe. Umeongeza ushahidi huru mara tano?",
+            "en": "Five people forward the same undated screenshot. Do you now have five independent confirmations?",
+            "ar": "أعاد خمسة أشخاص إرسال اللقطة نفسها بلا تاريخ. فهل لديك خمسة تأكيدات مستقلة؟"
+          },
+          "answer": {
+            "sw": "Hapana. Una nakala tano za dai moja. Tafuta chanzo chenye mamlaka, tarehe na maelezo yanayoweza kuhakikiwa.",
+            "en": "No. You have five copies of one claim. Seek an identifiable source, date and checkable details.",
+            "ar": "لا. لديك خمس نسخ من ادعاء واحد. ابحث عن مصدر محدد وتاريخ وتفاصيل قابلة للتحقق."
+          }
+        },
+        {
+          "id": "privacy",
+          "passages": [
+            "49:12",
+            "4:58"
+          ],
+          "sources": [
+            "privacy"
+          ],
+          "title": {
+            "sw": "Kubuni jedwali linalolinda faragha",
+            "en": "Designing a table that protects privacy",
+            "ar": "تصميم جدول يحفظ الخصوصية"
+          },
+          "concept": {
+            "sw": "Katika jedwali, kila safu wima ni kipengele kama tarehe au idadi. Kila mstari ni rekodi moja. Anza na swali unalotaka kujibu, kisha chagua taarifa chache zinazohitajika. Amua nani ataziona na lini zitaondolewa.",
+            "en": "A table column represents a field such as date or count. Each row is a record. Start with the question, then choose the few fields necessary to answer it. Decide who needs access and when the records can be removed.",
+            "ar": "يمثل عمود الجدول حقلاً مثل التاريخ أو العدد، ويمثل كل صف سجلاً. ابدأ بالسؤال ثم اختر أقل الحقول التي تكفي للإجابة وحدد من يحتاج إلى الاطلاع ومتى يمكن حذف السجلات."
+          },
+          "explanation": {
+            "sw": "Ili kujua idadi ya chakula kilichotolewa kwa kila darasa leo, tumia tarehe, darasa na idadi ya sahani. Majina ya watoto na namba za simu za wazazi hayahitajiki kwa jumla hiyo.",
+            "en": "To count meals served per class today, use date, class and meals served. Children's names and parents’ phone numbers are unnecessary for that total.",
+            "ar": "لعد الوجبات المقدمة لكل صف اليوم سجّل التاريخ والصف وعدد الوجبات. ولا تحتاج لهذه الحصيلة أسماء الأطفال وأرقام هواتف أوليائهم."
+          },
+          "connection": {
+            "sw": "Al-Hujurat inaonya dhidi ya upelelezi. An-Nisa inaamuru kurudisha amana kwa wenyewe. Masuala hayo yanaongoza fikra kuhusu kuheshimu taarifa tulizokabidhiwa.",
+            "en": "Al-Hujurat warns against spying and An-Nisa instructs people to return trusts to their owners. These principles inform care for information entrusted to us.",
+            "ar": "تنهي الحجرات عن التجسس وتأمر النساء بأداء الأمانات إلى أهلها. ويعين هذان المبدآن على العناية بالمعلومات المؤتمن عليها."
+          },
+          "question": {
+            "sw": "Je, ripoti ya jumla ya sahani inahitaji anwani ya nyumbani ya kila mwanafunzi? Eleza kwa kutumia lengo la jedwali.",
+            "en": "Does the meal-count report need every learner's home address? Explain using the table's purpose.",
+            "ar": "هل يحتاج تقرير عدد الوجبات إلى عنوان منزل كل متعلم؟ علل بالرجوع إلى غرض الجدول."
+          },
+          "answer": {
+            "sw": "Hapana. Jumla hupatikana kwa kujumlisha idadi kwa darasa na tarehe. Anwani haichangii hesabu na huongeza taarifa binafsi zisizohitajika.",
+            "en": "No. Sum the counts by class and date. An address contributes nothing to this calculation and adds unnecessary personal data.",
+            "ar": "لا. يكفي جمع الأعداد بحسب الصف والتاريخ. ولا يسهم العنوان في الحساب ويضيف بيانات شخصية غير لازمة."
+          }
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "title": {
+        "sw": "Uraia na uongozi",
+        "en": "Civics and public service",
+        "ar": "التربية المدنية والخدمة العامة"
+      },
+      "lessons": [
+        {
+          "id": "consult",
+          "passages": [
+            "42:38"
+          ],
+          "sources": [
+            "participation"
+          ],
+          "title": {
+            "sw": "Mashauriano yanayowakilisha watu",
+            "en": "Designing an inclusive consultation",
+            "ar": "تصميم مشاورة تشمل المعنيين"
+          },
+          "concept": {
+            "sw": "Mashauriano hukusanya uzoefu na mapendekezo kabla ya uamuzi. Anza kwa kueleza swali, mambo yanayoweza kubadilishwa na watu watakaoathiriwa. Wawezeshe kushiriki kwa njia inayowafikia.",
+            "en": "Consultation gathers experience and proposals before a decision. Define the question, what can change and who will be affected. Provide ways those people can participate.",
+            "ar": "تجمع المشاورة الخبرة والمقترحات قبل القرار. حدّد السؤال وما يمكن تغييره ومن سيتأثر، ثم وفّر لهؤلاء سبيلاً مناسباً للمشاركة."
+          },
+          "explanation": {
+            "sw": "Shule inachagua muda wa maktaba. Kutegemea wanaobaki baada ya masomo pekee kunaweza kuwaacha wanaosafiri mapema. Kusanya maoni pia wakati wa mchana, andika sababu za chaguo na toa mrejesho.",
+            "en": "A school is choosing library hours. Asking only those who stay late can exclude pupils who travel home early. Collect daytime responses too, document the reasons for the choice and report back.",
+            "ar": "تختار المدرسة ساعات المكتبة. وإذا سُئل من يبقون متأخرين فقط خرج من يغادر مبكراً. اجمع آراء نهارية أيضاً وسجّل أسباب الاختيار وأبلغ المشاركين بالنتيجة."
+          },
+          "connection": {
+            "sw": "Ash-Shura inasifu waumini wanaoshauriana katika mambo yao. Mfano wa saa za maktaba unatoa nafasi ya kutekeleza mashauriano kwa kuzingatia walioathiriwa.",
+            "en": "Ash-Shura commends those who conduct their affairs through consultation. The library example gives learners a way to practise that principle with the people affected.",
+            "ar": "تمدح الشورى من يكون أمرهم شورى بينهم. ويتيح مثال المكتبة التدرب على المشاورة مع أصحاب الشأن."
+          },
+          "question": {
+            "sw": "Majibu 40 yamepatikana, yote kutoka darasa moja kati ya manne. Ni taarifa gani muhimu haijapatikana?",
+            "en": "Forty responses came from one of four classes. What important information is missing?",
+            "ar": "وصلت أربعون إجابة من صف واحد من أربعة. ما المعلومة المهمة الغائبة؟"
+          },
+          "answer": {
+            "sw": "Hujajua mahitaji ya madarasa mengine matatu. Yafikie kabla ya kusema mwitikio huo unawakilisha shule nzima.",
+            "en": "The needs of the other three classes are unknown. Reach them before treating the responses as representative of the whole school.",
+            "ar": "حاجات الصفوف الثلاثة الأخرى مجهولة. تواصل معها قبل عد الإجابات ممثلة للمدرسة كلها."
+          }
+        },
+        {
+          "id": "trust",
+          "passages": [
+            "4:58"
+          ],
+          "sources": [
+            "integrity"
+          ],
+          "title": {
+            "sw": "Amana na mgongano wa masilahi",
+            "en": "Trust and conflicts of interest",
+            "ar": "الأمانة وتعارض المصالح"
+          },
+          "concept": {
+            "sw": "Mgongano wa masilahi hutokea pale masilahi binafsi yanapoweza kuathiri uamuzi ambao mtu amekabidhiwa. Hali hiyo huhitaji kutambuliwa na kushughulikiwa ili uamuzi ufuate vigezo vilivyokubaliwa.",
+            "en": "A conflict of interest arises when a personal interest could influence an entrusted decision. Identify and manage the conflict so the decision can follow the agreed criteria.",
+            "ar": "ينشأ تعارض المصالح حين يمكن لمصلحة شخصية أن تؤثر في قرار اؤتمن عليه المرء. يُكشف التعارض ويعالج حتى تُطبّق المعايير المتفق عليها."
+          },
+          "explanation": {
+            "sw": "Kamati ya shule inalinganisha wauzaji vitabu. Mmoja wa wajumbe ana uhusiano wa kifamilia na muuzaji. Uhusiano uandikwe na mtu asiyehusika akague zabuni hiyo. Hifadhi vigezo na sababu za uchaguzi.",
+            "en": "A school committee compares book suppliers. One member is related to a bidder. Record the relationship and have someone independent assess that bid. Keep the criteria and reasons for selection.",
+            "ar": "تقارن لجنة مدرسية بين موردي كتب، وأحد أعضائها قريب لأحد المتقدمين. تُسجّل الصلة ويقيّم العرض شخص مستقل، وتُحفظ المعايير وأسباب الاختيار."
+          },
+          "connection": {
+            "sw": "An-Nisa inahusisha kutimiza amana na kuhukumu kwa uadilifu. Zoezi la kamati linaonyesha hatua za kuifanya haki ionekane katika uamuzi wa jamii.",
+            "en": "An-Nisa connects fulfilling trusts with judging fairly. The committee exercise shows practical steps for making a community decision fairly.",
+            "ar": "تجمع النساء بين أداء الأمانات والحكم بالعدل. ويبيّن تمرين اللجنة خطوات عملية للعدل في قرار جماعي."
+          },
+          "question": {
+            "sw": "Je, uhusiano wa familia peke yake unathibitisha kuwa muuzaji amedanganya?",
+            "en": "Does the family relationship by itself prove the supplier cheated?",
+            "ar": "هل تثبت القرابة وحدها أن المورّد غش؟"
+          },
+          "answer": {
+            "sw": "Hapana. Unahitaji kushughulikia mgongano na kutathmini kila pendekezo kwa ushahidi na vigezo vilevile.",
+            "en": "No. Manage the conflict and assess each proposal against the same evidence and criteria.",
+            "ar": "لا. يعالج التعارض وتقيّم العروض بالأدلة والمعايير نفسها."
+          }
+        }
+      ]
+    },
+    {
+      "id": "economics",
+      "title": {
+        "sw": "Uchumi",
+        "en": "Economics",
+        "ar": "علم الاقتصاد"
+      },
+      "lessons": [
+        {
+          "id": "choice",
+          "passages": [
+            "25:67"
+          ],
+          "sources": [
+            "budget"
+          ],
+          "title": {
+            "sw": "Ukomo wa bajeti na gharama ya fursa",
+            "en": "Budget limits and opportunity cost",
+            "ar": "قيد الميزانية وتكلفة الفرصة البديلة"
+          },
+          "concept": {
+            "sw": "Uhaba hutulazimisha kuchagua. Gharama ya fursa ni thamani ya njia bora tuliyoiacha. Bajeti huonyesha mchanganyiko wa vitu unaowezekana kwa bei na kiasi cha fedha kilichopo.",
+            "en": "Scarcity requires choices. Opportunity cost is the value of the next-best alternative forgone. A budget shows combinations affordable at given prices and income.",
+            "ar": "تفرض الندرة الاختيار. وتكلفة الفرصة البديلة هي قيمة أفضل بديل متروك. وتبين الميزانية التوليفات الممكنة عند أسعار ودخل محددين."
+          },
+          "explanation": {
+            "sw": "Klabu ina TSh 12,000. Daftari ni 2,000 na kalamu ni 1,000. Daftari nne na kalamu nne hutumia bajeti yote. Ili kuongeza daftari moja pasipo kuongeza fedha, klabu inaweza kuacha kalamu mbili.",
+            "en": "A club has TSh 12,000. A notebook costs 2,000 and a pen 1,000. Four notebooks and four pens exhaust the budget. With fixed funds, one extra notebook can be obtained by giving up two pens.",
+            "ar": "للنادي 12 ألف شلن. الدفتر بألفين والقلم بألف. تستنفد أربعة دفاتر وأربعة أقلام المبلغ. ولشراء دفتر إضافي يمكن الاستغناء عن قلمين مع ثبات الميزانية."
+          },
+          "connection": {
+            "sw": "Al-Furqan inaeleza matumizi yenye kiasi kati ya ubadhirifu na kubana kupita kiasi. Hesabu ya bajeti hufanya chaguo na athari zake zionekane.",
+            "en": "Al-Furqan describes spending with moderation between extravagance and excessive restraint. A budget makes the choices and their consequences visible.",
+            "ar": "تصف الفرقان الإنفاق القوام بين الإسراف والتقتير. وتوضح الميزانية الخيارات ونتائجها."
+          },
+          "question": {
+            "sw": "Kwa bajeti na bei hizo, je, daftari tano na kalamu tatu zinawezekana? Onyesha hesabu.",
+            "en": "At those prices, can the club afford five notebooks and three pens? Show the arithmetic.",
+            "ar": "هل يمكن شراء خمسة دفاتر وثلاثة أقلام بتلك الأسعار والميزانية؟ بيّن الحساب."
+          },
+          "answer": {
+            "sw": "5 × 2,000 + 3 × 1,000 = 13,000, kiasi kinazidi bajeti kwa 1,000. Daftari tano na kalamu mbili zinawezekana.",
+            "en": "5 × 2,000 + 3 × 1,000 = 13,000, exceeding the budget by 1,000. Five notebooks and two pens are affordable.",
+            "ar": "5 × 2,000 + 3 × 1,000 = 13,000، أي زيادة ألف عن الميزانية. ويمكن شراء خمسة دفاتر وقلمين."
+          }
+        },
+        {
+          "id": "reserve",
+          "passages": [
+            "12:47-49"
+          ],
+          "sources": [
+            "budget",
+            "grain"
+          ],
+          "title": {
+            "sw": "Akiba na ugavi katika vipindi viwili",
+            "en": "Reserves and allocation across periods",
+            "ar": "الاحتياطي والتوزيع بين فترتين"
+          },
+          "concept": {
+            "sw": "Rasilimali inayotumika leo inaweza kukosekana kesho. Mpango wa akiba huunganisha hifadhi ya mwanzo, mapato mapya, matumizi na upotevu. Chunguza pia hali tofauti endapo mavuno yatakuwa chini ya matarajio.",
+            "en": "Resources used today may be unavailable tomorrow. A reserve plan tracks opening stocks, inflows, use and losses. Examine an alternative scenario in case the harvest is smaller than expected.",
+            "ar": "قد لا يتاح غداً ما استُهلك اليوم. تتتبع خطة الاحتياطي المخزون الابتدائي والوارد والاستخدام والفاقد، وتفحص سيناريو أصغر للمحصول إذا خالف التوقع."
+          },
+          "explanation": {
+            "sw": "Kijiji kina magunia 100. Kinatumia 60 na kuhifadhi 40. Katika kipindi cha pili kinapata magunia 25. Bila upotevu kina 65 kwa matumizi. Yakiharibika matano, yanabaki 60.",
+            "en": "A village has 100 sacks. It uses 60 and stores 40. In period two it receives 25 more, giving 65 before any losses. If five spoil, 60 are available.",
+            "ar": "للقرية 100 كيس. تستعمل 60 وتدخر 40، ثم يصل في الفترة التالية 25 فيتاح 65 قبل الفاقد. وإذا تلفت خمسة بقي 60."
+          },
+          "connection": {
+            "sw": "Katika kisa cha Yusuf, mpango wa miaka ya mavuno unatazamia miaka migumu na kisha faraja. Idadi ya magunia hapa ni mfano wa uchumi uliotengenezwa kwa mazoezi.",
+            "en": "In Yusuf's account, planning during productive years anticipates hardship and eventual relief. The sack counts here are a separate classroom economics scenario.",
+            "ar": "في قصة يوسف يُخطط في سنوات الخصب للشدة التي تتبعها ثم للفرج. وأعداد الأكياس هنا معطيات تمرين اقتصادي مستقل."
+          },
+          "question": {
+            "sw": "Katika kipindi cha pili zikipatikana 15 badala ya 25 na tano zikaharibika, ni ngapi zinazopatikana?",
+            "en": "In period two, suppose receipts are 15 instead of 25 and five spoil. How many are available?",
+            "ar": "إذا ورد في الفترة الثانية 15 بدلاً من 25 وتلفت خمسة، فكم يتاح؟"
+          },
+          "answer": {
+            "sw": "40 + 15 − 5 = 50. Ukilinganisha na 60 katika hali ya kwanza, tofauti ni magunia kumi.",
+            "en": "40 + 15 − 5 = 50. Compared with 60 in the first scenario, there are ten fewer sacks.",
+            "ar": "40 + 15 − 5 = 50، أي أقل بعشرة أكياس من الستين في الحالة الأولى."
+          }
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": {
+        "sw": "Ubunifu na teknolojia",
+        "en": "Design and technology",
+        "ar": "التصميم والتقنية"
+      },
+      "lessons": [
+        {
+          "id": "shade",
+          "passages": [
+            "16:81",
+            "25:45-46"
+          ],
+          "sources": [
+            "solar",
+            "sundial"
+          ],
+          "title": {
+            "sw": "Kubuni kivuli kwa dirisha",
+            "en": "Designing shade for a window",
+            "ar": "تصميم مظلة لنافذة"
+          },
+          "concept": {
+            "sw": "Kifaa cha nje cha kivuli kinaweza kuzuia sehemu ya mwanga wa jua kufika kwenye kioo na kupunguza joto linaloingia chumbani. Ufanisi hutegemea mwelekeo wa dirisha, saa na pembe ya jua katika eneo hilo.",
+            "en": "An external shade can intercept sunlight before it reaches glazing, reducing solar heat entering a room. Performance depends on window orientation, time and local solar angles.",
+            "ar": "تعترض المظلة الخارجية بعض أشعة الشمس قبل وصولها إلى الزجاج فتقل الحرارة الشمسية الداخلة. ويتوقف الأداء على اتجاه النافذة والوقت وزاوية الشمس في المكان."
+          },
+          "explanation": {
+            "sw": "Tengeneza mifano miwili ya dirisha yenye ukubwa sawa kwa kadibodi. Weka kivuli cha kina tofauti juu ya kila moja. Kwa taa iliyo sehemu ileile, pima sehemu ya kila dirisha iliyo kwenye kivuli. Rudia kwa pembe nyingine.",
+            "en": "Make two equal cardboard window models with different overhang depths. With the lamp fixed, measure how much of each window is shaded. Then repeat at another lamp angle.",
+            "ar": "اصنع نموذجين لنافذتين متساويتين من الورق المقوى بمظلتين مختلفتي العمق. ثبّت المصباح وقس مساحة الظل على كل نافذة ثم أعد التجربة بزاوية أخرى."
+          },
+          "connection": {
+            "sw": "An-Nahl inataja kivuli na kinga dhidi ya joto. Al-Furqan inaelekeza fikira kwenye kubadilika kwa kivuli. Vipimo vya mfano huongoza chaguo la ubunifu kwa eneo fulani.",
+            "en": "An-Nahl mentions shade and protection from heat. Al-Furqan draws attention to changing shade. Model measurements guide the design for a particular site.",
+            "ar": "تذكر النحل الظلال والوقاية من الحر، وتدعو الفرقان إلى تأمل تغير الظل. وتوجّه قياسات النموذج التصميم لموقع بعينه."
+          },
+          "question": {
+            "sw": "Mwanafunzi anasema kivuli kinachofunika dirisha bora saa sita kitafanya hivyo siku nzima. Utajaribuje dai hilo?",
+            "en": "A learner says a shade that covers the window at noon will work all day. How would you test that?",
+            "ar": "قال متعلم إن المظلة التي تغطي النافذة ظهراً ستغطيها طوال النهار. كيف تختبر ذلك؟"
+          },
+          "answer": {
+            "sw": "Pima kwa pembe zinazowakilisha asubuhi, adhuhuri na alasiri, kisha linganisha. Kimo na mwelekeo wa jua hubadilika.",
+            "en": "Test angles representing morning, noon and afternoon, then compare coverage. The Sun's apparent height and direction change.",
+            "ar": "اختبر زوايا تمثل الصباح والظهر والعصر ثم قارن التغطية، فارتفاع الشمس الظاهري واتجاهها يتغيران."
+          }
+        },
+        {
+          "id": "prototype",
+          "passages": [
+            "16:80"
+          ],
+          "sources": [
+            "engineering"
+          ],
+          "title": {
+            "sw": "Kutoka hitaji hadi mfano wa makazi",
+            "en": "From a shelter need to a prototype",
+            "ar": "من الحاجة إلى المأوى إلى نموذج أولي"
+          },
+          "concept": {
+            "sw": "Sharti la usanifu hueleza kazi ambayo bidhaa inapaswa kutimiza. Kizuizi ni kikomo kama uzito, gharama au vifaa vilivyopo. Mfano wa majaribio ni toleo dogo linalosaidia kupima wazo kabla ya kubadili usanifu.",
+            "en": "A design criterion states what a product should achieve. A constraint limits choices, for example mass, cost or available materials. A prototype is a test version that helps evaluate an idea before revising it.",
+            "ar": "يحدد معيار التصميم ما ينبغي أن يحققه المنتج، ويحد القيد من الخيارات مثل الكتلة أو التكلفة أو المواد المتاحة. والنموذج الأولي نسخة للاختبار قبل تعديل التصميم."
+          },
+          "explanation": {
+            "sw": "Kwa banda dogo la kubebeka la mfano, weka kikomo cha karatasi mbili na lengo la kufunika eneo la 100 cm². Tengeneza modeli mbili, pima eneo lililofunikwa na muda wa kuzikunja. Andika faida na hasara za kila moja.",
+            "en": "For a portable model shelter, limit materials to two sheets and require 100 cm² of covered area. Build two models, measure coverage and folding time, then record their trade-offs.",
+            "ar": "لمأوى مصغر محمول حدّد ورقتين من المواد ومساحة تغطية مطلوبة قدرها 100 سم². اصنع نموذجين وقس التغطية وزمن الطي وسجّل أوجه المفاضلة."
+          },
+          "connection": {
+            "sw": "An-Nahl inataja nyumba na makazi mepesi wakati wa kusafiri na kutua. Wazo la urahisi wa kubeba linatupa hitaji la kuchunguza kwa mfano wa karatasi.",
+            "en": "An-Nahl mentions homes and portable dwellings in travel and settlement. Ease of carrying suggests a human need that can be investigated with a paper model.",
+            "ar": "تذكر النحل البيوت والمساكن التي تُستخف في الظعن والإقامة. وتوحي سهولة الحمل بحاجة إنسانية يمكن دراستها بنموذج ورقي."
+          },
+          "question": {
+            "sw": "Mfano A unafunika 110 cm² na kukunjwa kwa sekunde 20. B unafunika 90 cm² kwa sekunde 8. Ni upi unatimiza lengo la eneo?",
+            "en": "Model A covers 110 cm² and folds in 20 seconds. B covers 90 cm² and folds in 8 seconds. Which meets the area criterion?",
+            "ar": "يغطي النموذج أ 110 سم² ويطوى في 20 ثانية، ويغطي ب 90 سم² ويطوى في 8 ثوان. أيهما يحقق معيار المساحة؟"
+          },
+          "answer": {
+            "sw": "A pekee. B inakunjika haraka lakini inahitaji muundo mwingine ili kufikia 100 cm². Unaweza kujaribu kutumia namna ya kukunja ya B katika A.",
+            "en": "Only A. B folds faster but needs revision to reach 100 cm². Try B's folding idea in A and test again.",
+            "ar": "النموذج أ وحده. يطوى ب أسرع لكنه يحتاج إلى تعديل ليغطي 100 سم². جرّب طريقة طي ب في أ ثم أعد الاختبار."
+          }
+        }
+      ]
     }
   ],
   "sources": {
@@ -1158,6 +1867,62 @@
     "grain": {
       "name": "FAO · Prevention of post-harvest grain losses",
       "url": "https://www.fao.org/4/x5065e/x5065E05.htm"
+    },
+    "sundial": {
+      "name": "NASA · The Sundial",
+      "url": "https://pwg.gsfc.nasa.gov/stargaze/Sundial.htm"
+    },
+    "buoyancy": {
+      "name": "OpenStax · College Physics 2e §11.7",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"
+    },
+    "moon": {
+      "name": "NASA Science · Moon Phases",
+      "url": "https://science.nasa.gov/moon/moon-phases/"
+    },
+    "stars": {
+      "name": "NASA · Star Trails in Southern Skies",
+      "url": "https://science.nasa.gov/image-article/apod-2000-july-15-star-trails-in-southern-skies/"
+    },
+    "irrigation": {
+      "name": "FAO · Crop evapotranspiration, chapter 8",
+      "url": "https://www.fao.org/4/X0490E/x0490e0e.htm"
+    },
+    "groundwater": {
+      "name": "USGS · Groundwater Decline and Depletion",
+      "url": "https://www.usgs.gov/water-science-school/science/groundwater-decline-and-depletion"
+    },
+    "erosion": {
+      "name": "USDA NRCS · Lines on the Land",
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2024-10/LinesOntheLand.pdf"
+    },
+    "literacy": {
+      "name": "UNESCO · Media and information literacy",
+      "url": "https://www.unesco.org/mil4teachers/en/curriculum"
+    },
+    "privacy": {
+      "name": "UNICEF · Data protection in schools",
+      "url": "https://www.unicef.org/eca/reports/data-protection-schools"
+    },
+    "participation": {
+      "name": "OECD · Guidelines for Citizen Participation Processes",
+      "url": "https://www.oecd.org/en/publications/oecd-guidelines-for-citizen-participation-processes_f765caf6-en.html"
+    },
+    "integrity": {
+      "name": "OECD · Managing Conflict of Interest in the Public Service",
+      "url": "https://legalinstruments.oecd.org/public/doc/130/body-text.en.html"
+    },
+    "budget": {
+      "name": "OpenStax · Principles of Economics 3e §2.1",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint"
+    },
+    "solar": {
+      "name": "US Department of Energy · Guide to Passive Solar Home Design",
+      "url": "https://www.energy.gov/sites/prod/files/guide_to_passive_solar_home_design.pdf"
+    },
+    "engineering": {
+      "name": "NGSS · MS-ETS1-3 Engineering Design",
+      "url": "https://www.nextgenscience.org/search-standards?keys=ms-ets1-3"
     }
   }
 }
