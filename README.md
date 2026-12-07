@@ -31,7 +31,7 @@ production-complete.
 
 - No Firebase, Supabase, cloud API, or invented cloud identity.
 - No full Qur'an corpus is bundled; the current Solo library contains
-  the checked-in educational lessons only.
+  the checked-in educational lessons and their selected Quran passages.
 - Bundled lesson audio is not independently certified as authentic
   Qur'an recitation.
 - The current reminder is a neutral calculated-time prompt, not a
@@ -56,3 +56,27 @@ production-complete.
 
 Every major stage must produce an installable APK and be tested on a
 second Android device before the next major stage is called complete.
+
+
+## School subjects and the Quran
+
+Open **Solo Learning → Masomo na Qur’ani**. The nine subject areas contain 24
+secondary-level enrichment lessons in Swahili, English and Arabic. Each lesson
+includes an explanation, a connection to scripture, linked passages, a practice
+question with a reasoned answer, and references for the academic material.
+This collection is supplementary and does not represent full national syllabus
+coverage. The worked accounting exercises use Tanzanian shillings.
+
+The passage reader includes the 26 cited ayahs, with Tanzil Uthmani Arabic v1.1,
+Ali Mohsen Al-Barwani’s Swahili translation v1.0.1 and Rowwad’s English
+translation v1.0.21 via QuranEnc. It preserves each edition’s footnotes and
+shows its credits, version, and publication terms. The learner can reveal either
+translation per verse or set both to appear by default. Android Back returns to
+the lesson. Opening original reference websites is optional.
+
+Run `python3 tools/check_curriculum.py` to validate translations, source keys,
+passage ranges and the SHA-256 of the reading pack. To refresh publisher assets,
+use `python3 tools/import_curriculum_passages.py --help` with the original
+downloads recorded in the pack. Retrieve the matching edition metadata from
+`https://quranenc.com/api/v1/translations/list/en?localization=en` and the
+corresponding `/sw` list. Review the new texts and versions before publishing.

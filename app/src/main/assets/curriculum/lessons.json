@@ -1,0 +1,1163 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "id": "biology",
+      "title": {
+        "sw": "Biolojia",
+        "en": "Biology",
+        "ar": "علم الأحياء"
+      },
+      "lessons": [
+        {
+          "id": "organs",
+          "passages": [
+            "22:5"
+          ],
+          "sources": [
+            "male",
+            "female"
+          ],
+          "title": {
+            "sw": "Viungo vya uzazi",
+            "en": "Reproductive organs and their functions",
+            "ar": "أعضاء الجهاز التناسلي ووظائفها"
+          },
+          "concept": {
+            "sw": "Seli za uzazi ni mbegu ya kiume na yai. Korodani hutengeneza mbegu za kiume. Mbegu hukomaa katika epididimisi na hupitia mirija ya mbegu. Shahawa ni majimaji yanayobeba mbegu hizo.",
+            "en": "The two gametes are the sperm and the egg cell. The testes produce sperm. Sperm mature in the epididymis and travel through the sperm ducts. Semen is the fluid that carries them.",
+            "ar": "المشيجان هما الحيوان المنوي والخلية البيضية. تنتج الخصيتان الحيوانات المنوية وتنضج في البربخ ثم تمر عبر القنوات الناقلة. والسائل المنوي يحمل الحيوانات المنوية."
+          },
+          "explanation": {
+            "sw": "Ovari hutoa yai linapopevuka. Mrija wa uzazi hupokea yai na kulisafirisha kuelekea mji wa mimba. Utando wa ndani wa mji wa mimba huitwa endometriamu. Mlango wa kizazi huunganisha mji wa mimba na uke.",
+            "en": "An ovary releases an egg cell at ovulation. A uterine tube receives it and carries it towards the uterus. The endometrium lines the uterus. The cervix connects the uterus to the vagina.",
+            "ar": "يطلق المبيض خلية بيضية عند الإباضة. تستقبلها قناة الرحم وتنقلها نحو الرحم. وتبطن الرحم طبقة تسمى بطانة الرحم، ويصل عنق الرحم بين الرحم والمهبل."
+          },
+          "connection": {
+            "sw": "Katika hoja kuhusu kufufuliwa, Al-Hajj inataja kukaa tumboni mwa mama kwa muda uliowekwa. Majina ya viungo na kazi zake hapa yanatokana na anatomia.",
+            "en": "Al-Hajj appeals to development in the womb for an appointed term as part of its argument about resurrection. Anatomy provides the names and functions of these organs.",
+            "ar": "يستدل الحج على البعث ببقاء الجنين في الرحم إلى أجل مسمى. ويبين علم التشريح أسماء هذه الأعضاء ووظائفها."
+          },
+          "question": {
+            "sw": "Fuatilia njia ya yai. Taja kiungo kinacholitoa na kile ambacho kiinitete hujipandikiza ndani yake.",
+            "en": "Trace the path of an egg. Which organ releases it, and where does an embryo normally implant?",
+            "ar": "تتبّع مسار الخلية البيضية. أي عضو يطلقها وأين ينغرس الجنين عادة؟"
+          },
+          "answer": {
+            "sw": "Ovari hutoa yai. Yai huingia kwenye mrija wa uzazi. Baada ya urutubishaji na migawanyiko ya seli, kiinitete hujipandikiza katika endometriamu.",
+            "en": "The ovary releases the egg. It enters a uterine tube. Following fertilisation and cell division, the embryo implants in the endometrium.",
+            "ar": "يطلقها المبيض فتدخل قناة الرحم. وبعد الإخصاب وانقسامات الخلايا ينغرس الجنين في بطانة الرحم."
+          }
+        },
+        {
+          "id": "cycle",
+          "passages": [
+            "22:5"
+          ],
+          "sources": [
+            "female"
+          ],
+          "title": {
+            "sw": "Mzunguko wa ovari na mji wa mimba",
+            "en": "The ovarian and uterine cycles",
+            "ar": "دورتا المبيض والرحم"
+          },
+          "concept": {
+            "sw": "Homoni ni kemikali zinazobeba ujumbe. FSH huchochea ukuaji wa vifuko vyenye seli za mayai katika ovari. Oestrojeni husaidia utando wa mji wa mimba kujengeka. Kuongezeka kwa LH huchochea kutolewa kwa yai.",
+            "en": "Hormones carry chemical signals. FSH stimulates ovarian follicles to grow. Oestrogen helps the uterine lining build up. A surge in LH triggers ovulation.",
+            "ar": "الهرمونات رسائل كيميائية. يحفز FSH نمو جريبات المبيض ويساعد الإستروجين على نمو بطانة الرحم. ويحفز الارتفاع الحاد في LH الإباضة."
+          },
+          "explanation": {
+            "sw": "Baada ya yai kutoka, kilichobaki cha kifuko hutengeneza mwili wa njano. Hutokeza projesteroni inayosaidia kudumisha utando wa mji wa mimba. Ikiwa mimba haijaanza, homoni hupungua na sehemu ya utando hutoka wakati wa hedhi. Urefu wa mzunguko hutofautiana.",
+            "en": "Following ovulation the remaining follicle becomes the corpus luteum. It releases progesterone, which supports the uterine lining. If pregnancy does not begin, hormone levels fall and part of the lining is shed during menstruation. Cycle length varies.",
+            "ar": "بعد الإباضة يتحول الجريب المتبقي إلى الجسم الأصفر ويفرز البروجسترون الذي يدعم بطانة الرحم. وإذا لم يحدث حمل تنخفض مستويات الهرمونات ويُطرح جزء من البطانة في الحيض. وتختلف مدة الدورة."
+          },
+          "connection": {
+            "sw": "Al-Hajj inazungumzia uhai unaokua ndani ya mji wa mimba. Mabadiliko ya kila mzunguko yanaeleza jinsi mwili unavyoandaa utando wake. Majina ya homoni hapa yanatoka katika fiziolojia.",
+            "en": "Al-Hajj speaks of life developing in the womb. Cyclical changes explain how the body prepares its lining. The hormone names here come from physiology.",
+            "ar": "تتحدث سورة الحج عن الحياة التي تنمو في الرحم. وتفسّر التغيرات الدورية كيف تُهيّأ بطانته. وأسماء الهرمونات هنا من علم وظائف الأعضاء."
+          },
+          "question": {
+            "sw": "Tofautisha kutolewa kwa yai na hedhi kwa kutaja kiungo kinachohusika katika kila tukio.",
+            "en": "Distinguish ovulation from menstruation by naming the organ involved in each event.",
+            "ar": "ميّز بين الإباضة والحيض بتسمية العضو الذي يحدث فيه كل منهما."
+          },
+          "answer": {
+            "sw": "Ovari hutoa yai katika ovulesheni. Katika hedhi, sehemu ya utando wa mji wa mimba hutoka.",
+            "en": "An ovary releases an egg at ovulation. At menstruation, part of the uterine lining is shed.",
+            "ar": "يطلق المبيض خلية بيضية عند الإباضة، ويُطرح جزء من بطانة الرحم عند الحيض."
+          }
+        },
+        {
+          "id": "development",
+          "passages": [
+            "22:5"
+          ],
+          "sources": [
+            "fertilisation",
+            "embryo",
+            "fetus"
+          ],
+          "title": {
+            "sw": "Kutoka urutubishaji hadi ukuaji wa kijusi",
+            "en": "From fertilisation to fetal development",
+            "ar": "من الإخصاب إلى نمو الجنين"
+          },
+          "concept": {
+            "sw": "Urutubishaji hutokea kwa kawaida katika mrija wa uzazi. Muungano wa mbegu ya kiume na yai huunda zigoti. Zigoti hugawanyika mara kadhaa inaposafiri. Hatimaye hutokea mpira wa seli wenye uwazi ndani unaoitwa blastosisti, ambao huanza kujipandikiza katika endometriamu.",
+            "en": "Fertilisation usually occurs in a uterine tube. Sperm and egg unite to form a zygote. As it travels, the zygote divides repeatedly. The resulting hollow ball of cells, the blastocyst, begins to implant in the uterine lining.",
+            "ar": "يحدث الإخصاب عادة في قناة الرحم. يتحد الحيوان المنوي مع الخلية البيضية فتتكوّن اللاقحة وتنقسم مراراً في طريقها. وتتكوّن كيسة أريمية فيها تجويف وتبدأ بالانغراس في بطانة الرحم."
+          },
+          "explanation": {
+            "sw": "Tabaka za seli huanza kutengeneza tishu na viungo. Kondo la nyuma huruhusu oksijeni na virutubisho kupita kutoka kwa mama kwenda kwa kijusi na kusaidia kuondoa taka. Kuanzia wiki ya tisa baada ya urutubishaji, kipindi cha kijusi huhusisha ukuaji na kukomaa kwa viungo.",
+            "en": "Layers of embryonic cells give rise to tissues and organs. Across the placenta, oxygen and nutrients reach the developing baby and wastes pass back towards the mother. From week nine after fertilisation, the fetal period emphasises growth and maturation.",
+            "ar": "تنشأ الأنسجة والأعضاء من طبقات خلوية جنينية. وعبر المشيمة يصل الأكسجين والمغذيات إلى الجنين وتنتقل الفضلات نحو الأم. ومن الأسبوع التاسع بعد الإخصاب يغلب النمو والنضج على المرحلة الجنينية اللاحقة."
+          },
+          "connection": {
+            "sw": "Soma aya yote. Inatoka kwenye swali la kufufuliwa, inapitia uumbaji, kuzaliwa na kuzeeka, kisha inataja ardhi inayohuishwa na mvua. Maneno ya aya yana muktadha wake. Blastosisti, kondo na hesabu ya wiki ni istilahi za somo la biolojia.",
+            "en": "Read the whole ayah. It moves from a question about resurrection through creation, birth and ageing, then to earth revived by rain. Its descriptions have their own context. Blastocyst, placenta and week counts belong to the biology explanation.",
+            "ar": "اقرأ الآية كاملة. تبدأ بسؤال البعث ثم تذكر الخلق والولادة والهرم ثم حياة الأرض بالماء. ولألفاظها سياقها. أما الكيسة الأريمية والمشيمة وحساب الأسابيع فمن مصطلحات درس الأحياء."
+          },
+          "question": {
+            "sw": "Mwanafunzi amesema kujipandikiza ndiko urutubishaji. Eleza tofauti ya tukio, mahali na mpangilio.",
+            "en": "A classmate says implantation is fertilisation. Explain how the events differ in location and sequence.",
+            "ar": "قال طالب إن الانغراس هو الإخصاب. وضّح الفرق في المكان والترتيب."
+          },
+          "answer": {
+            "sw": "Kwanza seli mbili huungana katika mrija wa uzazi. Baadaye blastosisti hushikamana na kuingia katika utando wa mji wa mimba. Hayo ni matukio mawili.",
+            "en": "First, two gametes unite in the uterine tube. Later, a blastocyst attaches to and enters the uterine lining. These are two distinct events.",
+            "ar": "يتحد المشيجان أولاً في قناة الرحم. وبعد ذلك تلتصق الكيسة الأريمية ببطانة الرحم وتنغرس فيها. فهما حدثان متمايزان."
+          }
+        }
+      ]
+    },
+    {
+      "id": "biochemistry",
+      "title": {
+        "sw": "Biokemia",
+        "en": "Biochemistry",
+        "ar": "الكيمياء الحيوية"
+      },
+      "lessons": [
+        {
+          "id": "dna",
+          "passages": [
+            "49:13"
+          ],
+          "sources": [
+            "dna"
+          ],
+          "title": {
+            "sw": "DNA, jeni na urithi",
+            "en": "DNA, genes and inheritance",
+            "ar": "الحمض النووي والجينات والوراثة"
+          },
+          "concept": {
+            "sw": "DNA huhifadhi taarifa za urithi katika mpangilio wa besi nne. Kila nukleotidi ina sukari, fosfati na besi. Katika molekuli yenye nyuzi mbili, A huungana na T, na C huungana na G.",
+            "en": "DNA stores inherited information in the order of four bases. A nucleotide contains a sugar, a phosphate and a base. In double-stranded DNA, A pairs with T and C with G.",
+            "ar": "يخزن الحمض النووي DNA المعلومات الوراثية بترتيب أربع قواعد. ويتكوّن النوكليوتيد من سكر وفوسفات وقاعدة. في الجزيء المزدوج تقترن A مع T وC مع G."
+          },
+          "explanation": {
+            "sw": "Jeni ni sehemu ya DNA yenye taarifa za kutengeneza bidhaa yenye kazi, kama RNA au protini. Mfano wa jozi mbili ni A–T na C–G. Mpangilio wa besi kwenye uzi mmoja huamua zile zinazoukabili kwenye uzi wa pili.",
+            "en": "A gene is a stretch of DNA with instructions for a functional product, such as an RNA or a protein. Two sample pairs are A–T and C–G. The order on one strand determines the facing bases on the other.",
+            "ar": "الجين جزء من DNA يحمل تعليمات لمنتج وظيفي مثل RNA أو بروتين. ومن أمثلة الأزواج A–T و C–G. ويحدد ترتيب القواعد في أحد الشريطين ما يقابلها في الآخر."
+          },
+          "connection": {
+            "sw": "Al-Hujurat inataja asili ya pamoja, watu kutambuana na uchamungu. Huo ni mwongozo wa jinsi ya kuwatendea watu. Muundo wa DNA unatokana na uchunguzi wa kisayansi.",
+            "en": "Al-Hujurat speaks of common human origin, getting to know one another and piety. It gives an ethical context for studying human variation. Molecular structure comes from scientific investigation.",
+            "ar": "تذكر سورة الحجرات أصل البشر والتعارف والتقوى. ويهدي ذلك إلى احترام الناس عند دراسة تنوعهم. وتُعرف البنية الجزيئية بدراسة الأدلة العلمية."
+          },
+          "question": {
+            "sw": "Mbele ya A, C, T kwa mpangilio huo, andika besi zinazozikabili. Je, jozi hizo zinaweza kupima uchamungu?",
+            "en": "Write the bases facing A, C, T in that order. Can these pairs measure piety?",
+            "ar": "اكتب القواعد المقابلة لـ A ثم C ثم T. هل تقيس هذه الأزواج التقوى؟"
+          },
+          "answer": {
+            "sw": "T, G, A. Jozi za besi hueleza muundo wa molekuli. Uchamungu ni jambo la kimaadili na kiimani.",
+            "en": "T, G, A. Base pairing describes molecular structure. Piety is a matter of faith and conduct.",
+            "ar": "T ثم G ثم A. يصف الاقتران بنية الجزيء، والتقوى من شؤون الإيمان والعمل."
+          }
+        },
+        {
+          "id": "enzymes",
+          "passages": [
+            "16:66"
+          ],
+          "sources": [
+            "enzymes",
+            "lactase"
+          ],
+          "title": {
+            "sw": "Maziwa, laktosi na vimeng'enya",
+            "en": "Milk, lactose and enzymes",
+            "ar": "الحليب واللاكتوز والإنزيمات"
+          },
+          "concept": {
+            "sw": "Kimeng'enya huharakisha mmenyuko kwa kupunguza nishati inayohitajika kuuanzisha. Molekuli inayofanyiwa kazi huitwa substrate. Umbo na tabia za eneo tendaji husaidia kuamua substrate ipi inaweza kuungana nalo.",
+            "en": "An enzyme speeds a reaction by lowering the energy barrier to its start. Its substrate is the molecule it acts upon. The shape and chemistry of an active site help determine which substrate can bind.",
+            "ar": "يسرّع الإنزيم التفاعل بخفض حاجز طاقة التنشيط. وتسمى المادة التي يعمل عليها الركيزة. ويساعد شكل الموقع النشط وخصائصه الكيميائية على تحديد الركيزة التي ترتبط به."
+          },
+          "explanation": {
+            "sw": "Laktosi ni sukari ya maziwa. Katika utumbo mwembamba, laktasi husaidia kuvunja laktosi kuwa glukosi na galaktosi. Hapa laktasi ni kimeng'enya na laktosi ni substrate.",
+            "en": "Lactose is milk sugar. In the small intestine, lactase helps split lactose into glucose and galactose. Here lactase is the enzyme and lactose is its substrate.",
+            "ar": "اللاكتوز سكر الحليب. وفي الأمعاء الدقيقة يساعد إنزيم اللاكتاز على تحليله إلى غلوكوز وغالاكتوز. فاللاكتاز إنزيم واللاكتوز ركيزته."
+          },
+          "connection": {
+            "sw": "An-Nahl inaalika msomaji kutafakari maziwa ya mifugo. Mmeng'enyo wa sukari yake ni swali la ziada la biokemia.",
+            "en": "An-Nahl invites reflection on milk from livestock. How its sugar is digested is a further biochemical question.",
+            "ar": "تدعو سورة النحل إلى الاعتبار بلبن الأنعام. وكيفية هضم سكره سؤال يدرسه علم الكيمياء الحيوية."
+          },
+          "question": {
+            "sw": "Ukiandika laktosi → glukosi + galaktosi, ungeweka jina la laktasi wapi na kwa nini?",
+            "en": "In lactose → glucose + galactose, where would you label lactase, and why?",
+            "ar": "في الرسم «تحلّل اللاكتوز إلى غلوكوز وغالاكتوز» أين يوضع اسم اللاكتاز ولماذا؟"
+          },
+          "answer": {
+            "sw": "Juu ya mshale unaoonyesha mabadiliko. Laktasi huchochea mmenyuko na inaweza kutumika tena.",
+            "en": "Above the reaction arrow. Lactase catalyses the reaction and can act again.",
+            "ar": "فوق سهم التفاعل. فاللاكتاز يحفّز التحلل ويمكنه أن يعمل مرة أخرى."
+          }
+        }
+      ]
+    },
+    {
+      "id": "maths",
+      "title": {
+        "sw": "Hisabati",
+        "en": "Mathematics",
+        "ar": "الرياضيات"
+      },
+      "lessons": [
+        {
+          "id": "arithmetic",
+          "passages": [
+            "2:196"
+          ],
+          "sources": [
+            "algebra"
+          ],
+          "title": {
+            "sw": "Kujumlisha na kupata kiasi kisichojulikana",
+            "en": "Addition and a missing quantity",
+            "ar": "الجمع وإيجاد مقدار مجهول"
+          },
+          "concept": {
+            "sw": "Katika hali iliyoelezwa kuhusu hija, aya inahesabu siku tatu na saba kuwa kumi. Soma masharti yanayotangulia hesabu hiyo.",
+            "en": "In the pilgrimage situation specified in the ayah, three days and seven days total ten. Read the conditions leading into that count.",
+            "ar": "في حالة الحج التي تحددها الآية تُجمع ثلاثة أيام وسبعة أيام فالمجموع عشرة. اقرأ الشروط السابقة لهذا العدد."
+          },
+          "explanation": {
+            "sw": "Kujumlisha huunganisha idadi. Kutoa hugeuza hatua hiyo. Ikiwa 3 + x = 10, toa 3 pande zote mbili ili kupata x = 7. Jaribu kwa kurudisha 7 kwenye mlinganyo.",
+            "en": "Addition combines counts, and subtraction reverses the operation. Given 3 + x = 10, subtract 3 from both sides to get x = 7. Substitute 7 to check the equality.",
+            "ar": "يجمع الجمع الأعداد والطرح يعكس هذه العملية. إذا كان 3 + x = 10 نطرح 3 من الطرفين فنجد x = 7. نعوّض بالقيمة للتحقق."
+          },
+          "connection": {
+            "sw": "Idadi na jumla zimetajwa katika aya. Herufi x ni njia ya darasani ya kuwakilisha idadi ambayo msomaji anatafuta.",
+            "en": "The numbers and their total appear explicitly in the ayah. The variable x is a classroom method for representing a missing count.",
+            "ar": "وردت الأعداد والمجموع صراحة في الآية. والرمز x وسيلة دراسية لتمثيل عدد مجهول."
+          },
+          "question": {
+            "sw": "Katika daftari la shule kuna vitabu 10, saba vimetolewa. Tumia mlinganyo kupata vilivyobaki.",
+            "en": "A school has ten books and lends seven. Use an equation to find the remaining books.",
+            "ar": "في المدرسة عشرة كتب أُعير منها سبعة. أوجد الباقي بمعادلة."
+          },
+          "answer": {
+            "sw": "7 + x = 10. Hivyo x = 10 − 7 = 3. Hakiki kwa kujumlisha 7 + 3.",
+            "en": "7 + x = 10, so x = 10 − 7 = 3. Check by adding 7 + 3.",
+            "ar": "7 + x = 10، إذن x = 10 − 7 = 3. نتحقق بجمع 7 و3."
+          }
+        },
+        {
+          "id": "fractions",
+          "passages": [
+            "4:11"
+          ],
+          "sources": [
+            "fractions"
+          ],
+          "title": {
+            "sw": "Sehemu za kiasi kizima",
+            "en": "Fractions of a whole",
+            "ar": "الكسور من مقدار كلي"
+          },
+          "concept": {
+            "sw": "Kigawanyo huonyesha idadi ya sehemu sawa za kiasi kizima. Namba ya juu huonyesha sehemu zilizochaguliwa. Kwa mfano, kupata moja ya sita ya 120 ni kugawa 120 kwa 6 na kupata 20.",
+            "en": "The denominator counts equal parts of a whole. The numerator counts how many of them are chosen. One sixth of 120 is 120 divided by 6, or 20.",
+            "ar": "يبيّن المقام عدد الأجزاء المتساوية في الكل، ويبيّن البسط عدد الأجزاء المختارة. فسدس 120 يساوي 120 مقسوماً على 6، أي 20."
+          },
+          "explanation": {
+            "sw": "Ili kulinganisha nusu na theluthi mbili, tumia kigawanyo 6. Nusu ni 3/6 na theluthi mbili ni 4/6. Ulinganisho unahitaji kiasi kizima kiwe kilekile.",
+            "en": "Compare one half with two thirds using sixths. One half is 3/6 and two thirds is 4/6. The comparison assumes the same whole.",
+            "ar": "لمقارنة النصف بالثلثين نستعمل الأسداس. النصف ثلاثة أسداس والثلثان أربعة أسداس، مع افتراض أن المقدار الكلي واحد."
+          },
+          "connection": {
+            "sw": "An-Nisa inataja mafungu tofauti ya urithi kulingana na jamaa waliopo na masharti mengine. Tunatumia mafungu yaliyotajwa kufanya mazoezi ya hesabu kwa karatasi.",
+            "en": "An-Nisa names inheritance fractions under particular family conditions and mentions bequests and debts. Use those fractions here to practise arithmetic on paper.",
+            "ar": "تذكر سورة النساء أنصبة محددة بحسب القرابة والظروف مع ذكر الوصية والدين. نستعمل الكسور الواردة للتمرين الحسابي على الورق."
+          },
+          "question": {
+            "sw": "Utepe wa sentimita 90 umekatwa katika sehemu tatu sawa. Sehemu mbili ni sentimita ngapi?",
+            "en": "A 90 cm ribbon is divided into three equal lengths. How long are two of them together?",
+            "ar": "قُسّم شريط طوله 90 سم ثلاثة أجزاء متساوية. ما طول جزأين معاً؟"
+          },
+          "answer": {
+            "sw": "90 ÷ 3 = 30. Sehemu mbili ni 2 × 30 = 60 cm.",
+            "en": "90 ÷ 3 = 30. Two parts measure 2 × 30 = 60 cm.",
+            "ar": "90 ÷ 3 = 30. وطول الجزأين 2 × 30 = 60 سم."
+          }
+        },
+        {
+          "id": "algebra",
+          "passages": [
+            "17:35"
+          ],
+          "sources": [
+            "algebra"
+          ],
+          "title": {
+            "sw": "Kutoka kipimo hadi mlinganyo",
+            "en": "From measured quantities to equations",
+            "ar": "من المقادير المقيسة إلى المعادلات"
+          },
+          "concept": {
+            "sw": "Kigeu ni alama ya kiasi. Mgawo huzidisha kigeu. Mifuko mitatu yenye uzito sawa wa x na uzani wa kilo 2 ikiwa pamoja ina kilo 14. Hii inatupa 3x + 2 = 14.",
+            "en": "A variable represents a quantity. A coefficient multiplies a variable. Three bags of equal mass x plus a 2 kg weight together measure 14 kg. The model is 3x + 2 = 14.",
+            "ar": "يرمز المتغير إلى مقدار ويضرب المعامل في المتغير. ثلاث أكياس متساوية الكتلة x مع ثقل كتلته 2 كغ مجموعها 14 كغ. نمثل ذلك بالمعادلة 3x + 2 = 14."
+          },
+          "explanation": {
+            "sw": "Toa 2 kila upande kisha gawa pande zote mbili kwa 3. Utapata x = 4 kg. Hakiki 3 × 4 + 2 = 14. Daima andika kitengo na uhakikishe mifuko inalingana kweli.",
+            "en": "Subtract 2 on both sides, then divide both sides by 3. Each bag is 4 kg. Check that 3 × 4 + 2 = 14. Keep the units and check the equal-bag assumption.",
+            "ar": "اطرح 2 من الطرفين ثم اقسم كليهما على 3. كتلة الكيس 4 كغ. نتحقق بحساب 3 × 4 + 2 = 14، مع الانتباه إلى الوحدة وفرض تساوي الكتل."
+          },
+          "connection": {
+            "sw": "Al-Isra inaagiza kukamilisha kipimo na kutumia mizani sahihi. Mlinganyo unatokana na mfano wa mifuko tuliouchagua darasani.",
+            "en": "Al-Isra calls for full measure and an accurate balance. The symbolic equation comes from our classroom example of equal bags.",
+            "ar": "تأمر سورة الإسراء بإيفاء الكيل والوزن بالقسطاس المستقيم. أما المعادلة الرمزية فمأخوذة من مثال الأكياس في الدرس."
+          },
+          "question": {
+            "sw": "Vikapu vitano vya uzito sawa na jiwe la kilo 3 vina kilo 28. Kila kikapu kina uzito gani?",
+            "en": "Five equal baskets and a 3 kg weight total 28 kg. Find the mass of one basket.",
+            "ar": "خمس سلال متساوية الكتلة وثقل كتلته 3 كغ مجموعها 28 كغ. أوجد كتلة السلة."
+          },
+          "answer": {
+            "sw": "5x + 3 = 28. Kwa hiyo 5x = 25 na x = 5 kg. Hakiki 5 × 5 + 3 = 28.",
+            "en": "5x + 3 = 28. Then 5x = 25 and x = 5 kg. Check 5 × 5 + 3 = 28.",
+            "ar": "5x + 3 = 28، ومنه 5x = 25 ثم x = 5 كغ. والتحقق 5 × 5 + 3 = 28."
+          }
+        },
+        {
+          "id": "proportion",
+          "passages": [
+            "83:1-3",
+            "17:35"
+          ],
+          "sources": [
+            "fractions"
+          ],
+          "title": {
+            "sw": "Uwiano, vipimo na asilimia",
+            "en": "Proportion, measures and percentages",
+            "ar": "التناسب والمقاييس والنسب المئوية"
+          },
+          "concept": {
+            "sw": "Uwiano hulinganisha viwango viwili. Asilimia hueleza sehemu kwa kila mia. Ili kupima upungufu, gawanya kiasi kilichokosekana kwa kiasi kilichoahidiwa kisha zidisha kwa 100.",
+            "en": "A ratio compares two quantities. A percentage expresses a share per hundred. To find a shortfall percentage, divide the missing quantity by the promised quantity and multiply by 100.",
+            "ar": "تقارن النسبة بين مقدارين، وتعبّر النسبة المئوية عن حصة من مئة. لحساب نسبة النقص اقسم المقدار الناقص على المقدار الموعود ثم اضرب في 100."
+          },
+          "explanation": {
+            "sw": "Ikiwa kilo 1 ya mchele imeahidiwa lakini zimetolewa gramu 950, upungufu ni gramu 50. Asilimia yake ni 50 ÷ 1,000 × 100 = 5%. Anza kwa kutumia kitengo kimoja.",
+            "en": "If 1 kg of rice is promised and 950 g delivered, the shortfall is 50 g. The percentage is 50 ÷ 1,000 × 100 = 5%. Convert to a common unit first.",
+            "ar": "إذا وُعد المشتري بكيلوغرام أرز وتسلم 950 غراماً فالنقص 50 غراماً. نسبته 50 ÷ 1,000 × 100 = 5%. وحّد الوحدات أولاً."
+          },
+          "connection": {
+            "sw": "Al-Mutaffifin inaonya dhidi ya kupunja na Al-Isra inaagiza kipimo kamili. Asilimia ni njia ya kuonyesha ukubwa wa tofauti katika mfano wetu.",
+            "en": "Al-Mutaffifin warns against short measure and Al-Isra calls for full measure. A percentage quantifies the difference in our example.",
+            "ar": "تحذّر المطففين من بخس الكيل وتأمر الإسراء بإيفائه. وتبيّن النسبة المئوية مقدار الفرق في مثالنا."
+          },
+          "question": {
+            "sw": "Mfuko umeandikwa kilo 2. Bila uzito wa mfuko wenyewe, mchele una gramu 1,900. Pata upungufu kwa gramu na asilimia.",
+            "en": "A bag is labelled 2 kg. The rice alone weighs 1,900 g. Find the shortfall in grams and as a percentage.",
+            "ar": "كُتب على كيس 2 كغ. كتلة الأرز وحده 1,900 غرام. احسب النقص بالغرام وبالنسبة المئوية."
+          },
+          "answer": {
+            "sw": "Gramu 2,000 − 1,900 = 100. Asilimia ni 100 ÷ 2,000 × 100 = 5%.",
+            "en": "2,000 − 1,900 = 100 g. The shortfall is 100 ÷ 2,000 × 100 = 5%.",
+            "ar": "2,000 − 1,900 = 100 غرام. ونسبة النقص 100 ÷ 2,000 × 100 = 5%."
+          }
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "title": {
+        "sw": "Kemia",
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      },
+      "lessons": [
+        {
+          "id": "carbon",
+          "passages": [
+            "6:99"
+          ],
+          "sources": [
+            "carbon",
+            "photosynthesis"
+          ],
+          "title": {
+            "sw": "Kaboni katika mmea",
+            "en": "Tracing carbon through a plant",
+            "ar": "تتبّع الكربون في النبات"
+          },
+          "concept": {
+            "sw": "Kaboni inaweza kutengeneza vifungo vinne vya kovalenti. Hivyo atomi zake huunda minyororo na pete katika sukari, mafuta na molekuli nyingine za viumbe. Dioksidi ya kaboni ni molekuli yenye atomi moja ya kaboni na mbili za oksijeni.",
+            "en": "Carbon can form four covalent bonds. Its atoms form chains and rings in sugars, fats and other biological molecules. Carbon dioxide contains one carbon atom and two oxygen atoms per molecule.",
+            "ar": "تكوّن ذرة الكربون أربع روابط تساهمية، وتدخل ذراته في سلاسل وحلقات في السكريات والدهون وغيرها. ويضم جزيء ثاني أكسيد الكربون ذرة كربون وذرتي أكسجين."
+          },
+          "explanation": {
+            "sw": "Wakati wa usanisinuru mmea hutumia nishati ya mwanga kujenga sukari kutokana na dioksidi ya kaboni na maji. Kaboni iliyo katika tunda inaweza kufuatiliwa hadi kwenye gesi iliyoingia kwenye majani.",
+            "en": "During photosynthesis a plant uses light energy to build sugars from carbon dioxide and water. A carbon atom in a fruit can be traced back to gas that entered a leaf.",
+            "ar": "في البناء الضوئي يستعمل النبات طاقة الضوء لبناء السكريات من ثاني أكسيد الكربون والماء. ويمكن تتبّع ذرة كربون في ثمرة إلى الغاز الذي دخل الورقة."
+          },
+          "connection": {
+            "sw": "Al-An'am inataja maji, mimea ya kijani, nafaka na matunda na inatualika kutazama yanavyokomaa. Kemia ya kaboni hueleza sehemu ya ukuaji huo kwa vipimo na mifano ya molekuli.",
+            "en": "Al-An'am describes water, green growth, grain and fruit, inviting observation of ripening. Carbon chemistry supplies a measurable account of part of that growth.",
+            "ar": "تذكر سورة الأنعام الماء والخضرة والحب والثمر وتدعو إلى النظر في نضجه. وتصف كيمياء الكربون جانباً من هذا النمو بمقادير ونماذج جزيئية."
+          },
+          "question": {
+            "sw": "Je, kaboni katika sukari ya embe huja hasa katika maji yanayofyonzwa na mizizi? Eleza njia yake.",
+            "en": "Does the carbon in a mango's sugars come mainly from water absorbed by the roots? Trace its route.",
+            "ar": "هل يأتي الكربون في سكر المانجو أساساً من الماء الذي تمتصه الجذور؟ تتبّع مساره."
+          },
+          "answer": {
+            "sw": "Maji yana hidrojeni na oksijeni. Kaboni huingia kama CO₂ kwenye majani, huingizwa katika sukari, na inaweza kusafirishwa hadi kwenye tunda.",
+            "en": "Water contains hydrogen and oxygen. Carbon enters leaves as CO₂, becomes part of sugars and can be transported to fruit.",
+            "ar": "يتكوّن الماء من هيدروجين وأكسجين. أما الكربون فيدخل الأوراق في CO₂ ثم يدخل في تكوين السكريات التي قد تنتقل إلى الثمرة."
+          }
+        },
+        {
+          "id": "reactions",
+          "passages": [
+            "57:25"
+          ],
+          "sources": [
+            "reactions",
+            "corrosion"
+          ],
+          "title": {
+            "sw": "Mmenyuko wa kemikali na kutu",
+            "en": "Chemical reactions and corrosion",
+            "ar": "التفاعلات الكيميائية والتآكل"
+          },
+          "concept": {
+            "sw": "Katika mmenyuko, atomi za vitendanishi hupangwa upya na kutengeneza mazao. Katika mlinganyo uliosawazishwa, idadi ya kila aina ya atomi hulingana pande zote. Hewa na maji huchangia kutu ya chuma.",
+            "en": "In a reaction, atoms in reactants rearrange to form products. A balanced equation has the same number of each kind of atom on both sides. Air and water contribute to the rusting of iron.",
+            "ar": "في التفاعل يعاد ترتيب ذرات المتفاعلات فتتكون النواتج. وتتساوى أعداد ذرات كل عنصر على جانبي المعادلة الموزونة. ويسهم الهواء والماء في صدأ الحديد."
+          },
+          "explanation": {
+            "sw": "Mfano rahisi wa kutengenezwa kwa oksidi ni 4Fe + 3O₂ → 2Fe₂O₃. Kuna atomi 4 za chuma na 6 za oksijeni kila upande. Kutu halisi mara nyingi huwa na maji na mchanganyiko wa oksidi.",
+            "en": "A simplified equation for oxide formation is 4Fe + 3O₂ → 2Fe₂O₃. There are four iron and six oxygen atoms on each side. Actual rust often contains water and a mixture of oxides.",
+            "ar": "نموذج مبسط لتكوّن الأكسيد هو 4Fe + 3O₂ → 2Fe₂O₃. على كل جانب أربع ذرات حديد وست ذرات أكسجين. وغالباً ما يحتوي الصدأ الفعلي على ماء ومزيج من الأكاسيد."
+          },
+          "connection": {
+            "sw": "Al-Hadid inataja chuma, nguvu zake na manufaa yake kwa watu katika muktadha wa uadilifu. Mlinganyo ni mfano wa kisasa unaotuwezesha kueleza mabadiliko ya chuma.",
+            "en": "Al-Hadid mentions iron, its strength and its uses for people in a passage about justice. The equation is a modern model of one change involving iron.",
+            "ar": "تذكر سورة الحديد بأس الحديد ومنافعه للناس في سياق إقامة القسط. والمعادلة نموذج حديث لأحد تحوّلات الحديد."
+          },
+          "question": {
+            "sw": "Kwa nini rangi inayofunika mlango wa chuma husaidia kupunguza kutu? Nini hubadilika rangi ikikwaruzwa?",
+            "en": "Why can paint slow rusting on an iron door? What changes when it is scratched?",
+            "ar": "كيف يبطئ الطلاء صدأ باب حديدي؟ وماذا يحدث عند خدشه؟"
+          },
+          "answer": {
+            "sw": "Rangi hutenganisha chuma na maji na oksijeni. Mkwaruzo huacha sehemu ya chuma wazi, hivyo kutu inaweza kuanza hapo.",
+            "en": "Paint forms a barrier to water and oxygen. A scratch exposes the metal and rust can begin there.",
+            "ar": "يعزل الطلاء الحديد عن الماء والأكسجين. ويكشف الخدش المعدن فيبدأ الصدأ عنده."
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "title": {
+        "sw": "Jiografia na historia",
+        "en": "Geography and history",
+        "ar": "الجغرافيا والتاريخ"
+      },
+      "lessons": [
+        {
+          "id": "water",
+          "passages": [
+            "30:48"
+          ],
+          "sources": [
+            "water"
+          ],
+          "title": {
+            "sw": "Safari ya maji ya mvua",
+            "en": "The journey of rainwater",
+            "ar": "رحلة مياه المطر"
+          },
+          "concept": {
+            "sw": "Uvukizaji huhamisha maji kutoka hali ya kimiminika hadi hali ya gesi. Mvuke unapopoa unaweza kubadilika kuwa matone madogo yanayounda mawingu. Matone yanapokuwa makubwa vya kutosha huweza kunyesha.",
+            "en": "Evaporation moves water from liquid to vapour. As moist air cools, vapour can condense into tiny cloud droplets. Drops that grow large enough can fall as rain.",
+            "ar": "ينقل التبخر الماء من الحالة السائلة إلى البخار. وعندما يبرد الهواء الرطب قد يتكاثف البخار قطرات صغيرة في السحب. وقد تسقط القطرات مطراً عندما تكبر بما يكفي."
+          },
+          "explanation": {
+            "sw": "Baada ya mvua baadhi ya maji hutiririka juu ya ardhi, mengine hupenya kwenye udongo, na mengine hurudi hewani. Maji yanaweza kukaa kwa muda katika ziwa au chini ya ardhi.",
+            "en": "After rain, some water runs over land, some infiltrates the soil and some returns to the air. Water may spend time stored in a lake or underground.",
+            "ar": "بعد المطر تجري بعض المياه فوق الأرض ويتسرّب بعضها في التربة ويعود بعضها إلى الهواء. وقد يبقى الماء مدة في بحيرة أو في باطن الأرض."
+          },
+          "connection": {
+            "sw": "Ar-Rum inaelekeza fikira kwenye pepo, kuenea kwa mawingu, mvua na watu wanaoifurahia. Mzunguko wa maji hupanua uchunguzi kwa kufuatilia maji kabla na baada ya mvua.",
+            "en": "Ar-Rum draws attention to winds, spreading clouds, rain and the people who rejoice in it. The water cycle extends the observation to where water goes before and after rainfall.",
+            "ar": "تلفت سورة الروم النظر إلى الرياح وانتشار السحاب ونزول المطر واستبشار الناس به. وتتبع دورة الماء مساره قبل المطر وبعده."
+          },
+          "question": {
+            "sw": "Eleza njia mbili ambazo tone la mvua kwenye uwanja wa shule linaweza kufuata.",
+            "en": "Give two possible routes for a raindrop landing on a school field.",
+            "ar": "اذكر مسارين محتملين لقطرة مطر تقع في ساحة المدرسة."
+          },
+          "answer": {
+            "sw": "Linaweza kuingia udongoni na kufikia maji ya chini ya ardhi, au kutiririka hadi mtaro na mto. Joto la jua linaweza kulivukiza kutoka kwenye uso wenye unyevu.",
+            "en": "It may soak into soil and reach groundwater, or flow to a ditch and a stream. Solar energy can also evaporate it from a wet surface.",
+            "ar": "قد تتسرّب في التربة حتى تصل إلى المياه الجوفية أو تجري إلى قناة ثم جدول. وقد تتبخر من سطح رطب بفعل طاقة الشمس."
+          }
+        },
+        {
+          "id": "places",
+          "passages": [
+            "12:99",
+            "30:2-4"
+          ],
+          "sources": [
+            "byzantium",
+            "egypt"
+          ],
+          "title": {
+            "sw": "Misri na Warumi katika ramani za nyakati tofauti",
+            "en": "Egypt and the Romans on maps across time",
+            "ar": "مصر والروم على خرائط عبر العصور"
+          },
+          "concept": {
+            "sw": "Katika kisa cha Yusuf, Miṣr ni Misri. Kwenye ramani ya leo, tafuta Misri kaskazini-mashariki mwa Afrika. Jina linaloendelea kutumiwa halithibitishi kuwa mipaka ya kale na ya leo inafanana.",
+            "en": "In Yusuf's account, Miṣr is Egypt. Locate present-day Egypt in northeastern Africa. A continuing place name alone cannot establish the boundaries of an ancient territory.",
+            "ar": "في قصة يوسف تشير مِصر إلى مصر. حدّد موقع مصر اليوم في شمال شرقي إفريقيا. واستمرار اسم المكان وحده لا يحدد حدود الإقليم قديماً."
+          },
+          "explanation": {
+            "sw": "Ar-Rum inataja kushindwa kwa Warumi na ushindi unaofuata katika miaka michache. Katika historia hii Warumi ni wa Dola ya Roma ya Mashariki, ambayo wanahistoria pia huiita Byzantium. Mji mkuu wake, Konstantinopoli, ni Istanbul ya leo nchini Türkiye.",
+            "en": "Ar-Rum describes a Roman defeat followed by victory within a few years. These Romans belonged to the Eastern Roman Empire, also called the Byzantine Empire by historians. Its capital, Constantinople, is present-day Istanbul in Türkiye.",
+            "ar": "تذكر سورة الروم هزيمة الروم ثم غلبتهم في بضع سنين. والروم هنا هم أهل الإمبراطورية الرومانية الشرقية التي يسميها المؤرخون البيزنطية. وكانت عاصمتها القسطنطينية، وهي إسطنبول اليوم في تركيا."
+          },
+          "connection": {
+            "sw": "Angalia aya ya Yusuf kwa jina la mahali, na aya za Ar-Rum kwa habari ya dola. Utambulisho wa Istanbul unatoka katika historia. Aya hizo hazitaji kwa majina mataifa ya kisasa ya Ulaya au Amerika.",
+            "en": "Read Yusuf for a named place and Ar-Rum for an empire in its historical setting. Istanbul is a historical identification. These passages do not name present-day European or American states.",
+            "ar": "اقرأ يوسف لتتبّع اسم مكان والروم للتعرّف على قوة سياسية في زمنها. والربط بإسطنبول من علم التاريخ. ولا تسمي هذه الآيات الدول الأوروبية أو الأمريكية المعاصرة."
+          },
+          "question": {
+            "sw": "Kwenye kadi yenye maneno Miṣr, ar-Rūm, Istanbul, andika lipi ni jina katika kisa cha Yusuf, lipi ni watu wa dola, na lipi ni jina la jiji la leo.",
+            "en": "Label Miṣr, ar-Rūm and Istanbul as a place in Yusuf's account, the people of an empire, or a present-day city.",
+            "ar": "صنّف مِصر والروم وإسطنبول إلى مكان في قصة يوسف، وأهل إمبراطورية، واسم مدينة معاصر."
+          },
+          "answer": {
+            "sw": "Miṣr ni mahali katika kisa cha Yusuf. Ar-Rūm ni Warumi wa mashariki. Istanbul ni jiji lililoitwa Konstantinopoli.",
+            "en": "Miṣr is the place in Yusuf's account. Ar-Rūm are the Eastern Romans. Istanbul is the city formerly called Constantinople.",
+            "ar": "مِصر مكان في قصة يوسف، والروم أهل الإمبراطورية الشرقية، وإسطنبول اسم المدينة التي كانت تسمى القسطنطينية."
+          }
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": {
+        "sw": "Lugha na jamii",
+        "en": "Languages and society",
+        "ar": "اللغات والمجتمع"
+      },
+      "lessons": [
+        {
+          "id": "languages",
+          "passages": [
+            "30:22",
+            "49:13"
+          ],
+          "sources": [
+            "multilingual"
+          ],
+          "title": {
+            "sw": "Lugha nyingi katika darasa moja",
+            "en": "Learning across languages",
+            "ar": "التعلّم عبر اللغات"
+          },
+          "concept": {
+            "sw": "Lugha ya kwanza ni lugha ambayo mtu huanza kujifunza mapema maishani. Anaweza kuwa na zaidi ya moja. Lugha ya kufundishia ni ile inayotumiwa katika masomo. Hizi zinaweza kutofautiana hata ndani ya familia moja.",
+            "en": "A first language is one learned in early life. A person can have more than one. A language of instruction is used to teach at school. These can differ even among members of one family.",
+            "ar": "اللغة الأولى لغة يكتسبها الإنسان مبكراً، وقد تكون له أكثر من لغة أولى. ولغة التعليم هي المستخدمة في الدراسة، وقد تختلف التجارب اللغوية بين أفراد الأسرة الواحدة."
+          },
+          "explanation": {
+            "sw": "Tafsiri huhamisha maana kwa lugha nyingine. Mfasiri huchagua maneno kulingana na muktadha. Soma Kiarabu kisha fungua tafsiri zote mbili katika aya moja. Linganisha namna kila mfasiri anavyoeleza wazo lilelile.",
+            "en": "Translation expresses meaning in another language. Translators choose words in context. Read the Arabic, then open both translations of one ayah. Compare how each translator conveys a shared idea.",
+            "ar": "تنقل الترجمة المعنى إلى لغة أخرى، ويختار المترجم الألفاظ بحسب السياق. اقرأ العربية ثم افتح الترجمتين لآية واحدة وقارن التعبير عن الفكرة المشتركة."
+          },
+          "connection": {
+            "sw": "Ar-Rum inataja tofauti za lugha na rangi kama ishara. Al-Hujurat inaeleza kutambuana kwa watu wa mataifa na makabila. Mada hizi hutusaidia kuuliza mtu anatumia lugha gani bila kuamua kwa sura yake.",
+            "en": "Ar-Rum describes diversity of languages and colours as a sign. Al-Hujurat speaks of peoples and tribes coming to know each other. These ideas make room for asking which languages a person uses without guessing from appearance.",
+            "ar": "تصف سورة الروم اختلاف الألسنة والألوان بأنه آية، وتذكر الحجرات التعارف بين الشعوب والقبائل. ومن تطبيق ذلك سؤال الشخص عن لغاته من غير استنتاجها من مظهره."
+          },
+          "question": {
+            "sw": "Mgeni darasani anaelewa Kiswahili na anajifunza Kiingereza. Mwezeshaje kushiriki katika somo la mzunguko wa maji?",
+            "en": "A newcomer understands Swahili and is learning English. How could they take part in a water-cycle lesson?",
+            "ar": "يفهم طالب جديد السواحيلية ويتعلم الإنجليزية. كيف يشارك في درس دورة الماء؟"
+          },
+          "answer": {
+            "sw": "Mwache aeleze mchoro kwa Kiswahili, halafu andikeni pamoja uvukizaji na evaporation karibu na mshale unaofaa. Mwombe aeleze mchakato kwa maneno yake mwenyewe.",
+            "en": "Let the learner explain a diagram in Swahili, then label the same arrow with uvukizaji and evaporation together. Invite an explanation in the learner's own words.",
+            "ar": "ليشرح الرسم بالسواحيلية ثم تُكتب كلمتا uvukizaji وevaporation عند السهم نفسه. ويُدعى الطالب إلى شرح العملية بكلماته."
+          }
+        },
+        {
+          "id": "imperative",
+          "passages": [
+            "12:99"
+          ],
+          "sources": [
+            "grammar"
+          ],
+          "title": {
+            "sw": "Kitenzi cha amri na muktadha",
+            "en": "An imperative in context",
+            "ar": "فعل الأمر في سياقه"
+          },
+          "concept": {
+            "sw": "Amri ni umbo la kitenzi linalomweelekeza msikilizaji atende. Katika aya hii, kitenzi cha kuingia kinaelekezwa kwa watu wengi. Kiswahili pia huweza kubainisha idadi ya wasikilizaji kwa umbo la kitenzi.",
+            "en": "An imperative is a verb form directing the listener to act. Here the verb for entering addresses several people. Swahili can also signal the number of addressees through the verb form.",
+            "ar": "الأمر صيغة فعل تطلب من المخاطَب فعلاً. وفي الآية وُجّه فعل الدخول إلى جماعة. ويمكن السواحيلية أيضاً أن تبيّن عدد المخاطبين بصيغة الفعل."
+          },
+          "explanation": {
+            "sw": "Linganisha ingia na ingieni. Kwa Kiingereza umbo enter linaweza kutumika kwa mtu mmoja au wengi. Tumia tukio, wahusika na kauli inayozunguka kitenzi kutambua maana.",
+            "en": "Compare Swahili ingia for one listener and ingieni for several. English enter can address one person or many. Use the scene, participants and surrounding words to recover the meaning.",
+            "ar": "قارن بين ingia للمفرد وingieni للجمع في السواحيلية. أما enter الإنجليزية فتستعمل للواحد وللجماعة، ويكشف السياق والمشاركون المقصود."
+          },
+          "connection": {
+            "sw": "Yusuf anawapokea wazazi wake na kuwakaribisha waingie Misri kwa amani akisema Mungu akipenda. Katika muktadha huu umbo la amri linatumiwa kutoa makaribisho.",
+            "en": "Yusuf receives his parents and welcomes entry into Egypt in safety, God willing. In this setting the imperative functions as a welcome.",
+            "ar": "يستقبل يوسف أبويه ويدعو إلى دخول مصر آمنين بمشيئة الله. وتؤدي صيغة الأمر في هذا السياق معنى الترحيب."
+          },
+          "question": {
+            "sw": "Ukimkaribisha mgeni mmoja darasani, useme ingia au ingieni? Na wageni watatu?",
+            "en": "Which Swahili form would you use to welcome one visitor into class? What about three visitors?",
+            "ar": "بأي الصيغتين السواحيليتين ترحّب بزائر واحد ليدخل الصف؟ وماذا تقول لثلاثة؟"
+          },
+          "answer": {
+            "sw": "Kwa mtu mmoja, ingia. Kwa watu watatu, ingieni. Muktadha wa makaribisho huipa kauli sauti ya kirafiki.",
+            "en": "For one, ingia. For three, ingieni. The welcoming context helps the hearer understand the tone.",
+            "ar": "لواحد ingia ولثلاثة ingieni. ويساعد سياق الترحيب السامع على فهم النبرة."
+          }
+        }
+      ]
+    },
+    {
+      "id": "accounting",
+      "title": {
+        "sw": "Uhasibu",
+        "en": "Accounting",
+        "ar": "المحاسبة"
+      },
+      "lessons": [
+        {
+          "id": "documents",
+          "passages": [
+            "2:282"
+          ],
+          "sources": [
+            "journal"
+          ],
+          "title": {
+            "sw": "Hati za msingi na madeni",
+            "en": "Source documents and credit transactions",
+            "ar": "المستندات الأصلية والمعاملات الآجلة"
+          },
+          "concept": {
+            "sw": "Ankara inaeleza kiasi kinachodaiwa. Risiti huthibitisha malipo yaliyopokelewa. Katika mauzo ya mkopo, mnunuzi hupokea bidhaa au huduma leo kisha hulipa baadaye. Tenganisha tarehe ya mauzo, tarehe ya mwisho ya malipo na tarehe halisi ya malipo.",
+            "en": "An invoice states an amount due. A receipt acknowledges payment received. In a credit sale the customer receives goods or services now and pays later. Distinguish the sale date, due date and actual payment date.",
+            "ar": "تبيّن الفاتورة المبلغ المستحق، ويثبت الإيصال استلام الدفع. وفي البيع الآجل يتلقى المشتري السلعة أو الخدمة الآن ويدفع لاحقاً. ميّز بين تاريخ البيع والاستحقاق والسداد الفعلي."
+          },
+          "explanation": {
+            "sw": "Kwa huduma ya uchapishaji ya TSh 30,000 inayolipwa baada ya siku 14, andika namba ya ankara, wahusika, huduma, kiasi na tarehe ya mwisho ya malipo. Malipo yakifika, yalinganishe na ankara na uhifadhi risiti.",
+            "en": "For a TSh 30,000 printing service payable in 14 days, record the invoice number, parties, service, amount and due date. Match the eventual payment to the invoice and retain the receipt.",
+            "ar": "لخدمة طباعة بثلاثين ألف شلن تنزاني تُدفع بعد 14 يوماً، سجّل رقم الفاتورة والطرفين والخدمة والمبلغ والاستحقاق. وعند الدفع طابقه مع الفاتورة واحتفظ بالإيصال."
+          },
+          "connection": {
+            "sw": "Al-Baqarah inaelekeza kuandika deni la muda maalumu kwa uadilifu na inajadili ushahidi. Soma aya nzima kwa masharti yake. Namba ya ankara ni mbinu ya uhasibu ya kufuatilia hati.",
+            "en": "Al-Baqarah gives guidance on recording a debt for a fixed term with fairness and addresses witnesses. Read the whole ayah for its conditions. Invoice numbering is a practical accounting control.",
+            "ar": "توجّه البقرة إلى كتابة الدَّين المؤجل بالعدل وتتحدث عن الشهادة. اقرأ الآية كاملة لشروطها. أما ترقيم الفواتير فوسيلة محاسبية لتتبع المستندات."
+          },
+          "question": {
+            "sw": "Mteja amelipa TSh 12,000 tu kati ya 30,000. Ni kiasi gani kitaandikwa kwenye risiti na ni salio gani litabaki?",
+            "en": "A customer pays only TSh 12,000 of 30,000. What belongs on the receipt and what remains due?",
+            "ar": "دفع العميل 12 ألفاً من أصل 30 ألف شلن. ما مبلغ الإيصال وما الرصيد المستحق؟"
+          },
+          "answer": {
+            "sw": "Risiti ionyeshe TSh 12,000 zilizopokelewa. Unganisha risiti na ankara. Salio ni TSh 18,000.",
+            "en": "Receipt the TSh 12,000 received and link it to the invoice. TSh 18,000 remains due.",
+            "ar": "يحرّر إيصال بمبلغ 12 ألفاً ويربط بالفاتورة. والمتبقي 18 ألف شلن."
+          }
+        },
+        {
+          "id": "equation",
+          "passages": [
+            "2:282"
+          ],
+          "sources": [
+            "accounts"
+          ],
+          "title": {
+            "sw": "Mali, madeni na mtaji",
+            "en": "Assets, liabilities and equity",
+            "ar": "الأصول والالتزامات وحقوق الملكية"
+          },
+          "concept": {
+            "sw": "Mali ni rasilimali zinazodhibitiwa na biashara. Madeni ni wajibu wa biashara kwa wengine. Haki ya mmiliki ni salio baada ya kupunguza madeni kutoka mali. Kwa hiyo mali = madeni + haki ya mmiliki.",
+            "en": "Assets are resources controlled by a business. Liabilities are its obligations to others. Equity is the residual after liabilities are deducted from assets. Thus assets = liabilities + equity.",
+            "ar": "الأصول موارد تسيطر عليها المنشأة، والالتزامات ما عليها للغير. وحقوق الملكية هي الباقي بعد طرح الالتزامات من الأصول. لذلك الأصول = الالتزامات + حقوق الملكية."
+          },
+          "explanation": {
+            "sw": "Mmiliki anaweka TSh 100,000 taslimu, kisha biashara inapata kifaa cha TSh 40,000 kwa mkopo. Mali ni 140,000, madeni 40,000 na haki ya mmiliki 100,000. Kupata kifaa hakuongezi mapato ya mauzo.",
+            "en": "An owner invests TSh 100,000 cash and the business buys equipment worth 40,000 on credit. Assets total 140,000, liabilities 40,000 and equity 100,000. Acquiring the equipment generates no sales revenue.",
+            "ar": "أودع المالك 100 ألف شلن نقداً، واشترت المنشأة جهازاً بالأجل مقابل 40 ألفاً. الأصول 140 ألفاً والالتزامات 40 ألفاً وحقوق الملكية 100 ألف. وشراء الجهاز لا يحقق إيراد مبيعات."
+          },
+          "connection": {
+            "sw": "Kwa deni linaloandikwa katika Al-Baqarah, jiulize nani anadaiwa na nani anadai. Mlinganyo wa uhasibu unasaidia kueleza athari kwa kila upande.",
+            "en": "For the debt discussed in Al-Baqarah, ask who owes and who is owed. The accounting equation helps explain the effect on each party's records.",
+            "ar": "عند قراءة آية الدَّين اسأل من المدين ومن الدائن. تساعد المعادلة المحاسبية في بيان أثر العملية في سجلات كل طرف."
+          },
+          "question": {
+            "sw": "Biashara ikilipa TSh 10,000 za deni hilo kutoka fedha taslimu, mlinganyo mpya ni upi?",
+            "en": "If the business pays TSh 10,000 of that debt in cash, what is the new equation?",
+            "ar": "إذا دفعت المنشأة عشرة آلاف نقداً من ذلك الدين فما المعادلة الجديدة؟"
+          },
+          "answer": {
+            "sw": "Mali 130,000 = madeni 30,000 + haki ya mmiliki 100,000. Fedha taslimu na deni zimepungua kwa kiasi sawa.",
+            "en": "Assets 130,000 = liabilities 30,000 + equity 100,000. Cash and the payable both fall by 10,000.",
+            "ar": "الأصول 130 ألفاً = الالتزامات 30 ألفاً + حقوق الملكية 100 ألف. انخفض النقد والدَّين بالمقدار نفسه."
+          }
+        },
+        {
+          "id": "ledger",
+          "passages": [
+            "2:282"
+          ],
+          "sources": [
+            "journal"
+          ],
+          "title": {
+            "sw": "Kutoka jarida hadi leja",
+            "en": "From journal to ledger",
+            "ar": "من اليومية إلى دفتر الأستاذ"
+          },
+          "concept": {
+            "sw": "Jarida hupanga miamala kwa tarehe. Leja hukusanya miamala kwa akaunti. Katika mfumo wa ingizo maradufu, jumla ya debiti na jumla ya krediti ya kila muamala hulingana. Debiti ni upande wa kushoto na krediti ni wa kulia.",
+            "en": "A journal arranges transactions by date. A ledger groups entries by account. In double-entry bookkeeping each transaction has equal total debits and credits. Debit names the left side and credit the right.",
+            "ar": "ترتب اليومية العمليات حسب التاريخ ويجمع دفتر الأستاذ القيود لكل حساب. ويتساوى مجموع المدين والدائن في كل قيد مزدوج. والمدين هو الطرف الأيسر والدائن هو الأيمن في عرض الحساب على هيئة T."
+          },
+          "explanation": {
+            "sw": "Kwa huduma iliyokamilika kwa mkopo ya TSh 30,000, debiti akaunti ya wadaiwa na krediti mapato ya huduma. Mteja akilipa 12,000, debiti fedha taslimu na krediti wadaiwa. Salio la wadaiwa ni debiti 18,000.",
+            "en": "For a completed TSh 30,000 credit service, debit accounts receivable and credit service revenue. When 12,000 is collected, debit cash and credit receivables. The receivable now has an 18,000 debit balance.",
+            "ar": "عند تقديم خدمة آجلة بثلاثين ألف شلن يُجعل حساب العملاء مديناً وإيراد الخدمة دائناً. وعند تحصيل 12 ألفاً يُجعل النقد مديناً والعملاء دائناً. ويبقى للعملاء رصيد مدين قدره 18 ألفاً."
+          },
+          "connection": {
+            "sw": "Uadilifu wa kuandika deni unaelekeza umakini kwa haki za wahusika. Ingizo maradufu na leja ni mbinu za kitaaluma za kudumisha rekodi hizo.",
+            "en": "The passage's concern for fair debt records directs attention to each party's rights. Double entry and ledger posting are accounting methods for maintaining records.",
+            "ar": "توجّه عناية الآية بعدل كتابة الدَّين إلى حفظ الحقوق. والقيد المزدوج والترحيل إلى الأستاذ وسيلتان محاسبيتان لحفظ السجلات."
+          },
+          "question": {
+            "sw": "Mteja analipa salio la mwisho la 18,000. Taja akaunti mbili na matokeo kwa mapato.",
+            "en": "The customer settles the remaining 18,000. Name the entries and explain the revenue effect.",
+            "ar": "سدّد العميل الرصيد الباقي، 18 ألفاً. اذكر القيد وأثره على الإيراد."
+          },
+          "answer": {
+            "sw": "Debiti fedha taslimu 18,000 na krediti wadaiwa 18,000. Salio la wadaiwa ni sifuri. Mapato yalitambuliwa huduma ilipokamilika.",
+            "en": "Debit cash 18,000 and credit receivables 18,000. Receivables become zero. Revenue was already recognised when the service was completed.",
+            "ar": "النقد مدين 18 ألفاً والعملاء دائن 18 ألفاً. يصبح رصيد العملاء صفراً، وقد أُثبت الإيراد عند إتمام الخدمة."
+          }
+        },
+        {
+          "id": "balance",
+          "passages": [
+            "17:35",
+            "2:282"
+          ],
+          "sources": [
+            "trial",
+            "statements"
+          ],
+          "title": {
+            "sw": "Mizania ya majaribio na taarifa za fedha",
+            "en": "Trial balance and financial statements",
+            "ar": "ميزان المراجعة والقوائم المالية"
+          },
+          "concept": {
+            "sw": "Mizania ya majaribio huorodhesha masalio ya leja katika safu za debiti na krediti. Kutolingana kwa jumla huashiria hitilafu. Ikiwa muamala mzima umesahaulika, safu zote mbili bado zinaweza kulingana.",
+            "en": "A trial balance lists ledger balances in debit and credit columns. Unequal totals flag an error. If an entire transaction was omitted, the columns can still agree.",
+            "ar": "يسرد ميزان المراجعة أرصدة الأستاذ في عمودين مدين ودائن. ويدل اختلاف المجموعين على خطأ، وقد يتساويان مع إغفال عملية بأكملها."
+          },
+          "explanation": {
+            "sw": "Katika kipindi chenye mtaji wa awali 100,000, mapato ya huduma 30,000 na gharama 8,000, faida ni 22,000. Bila michango au michukuo mingine ya mmiliki, haki yake ya mwisho ni 122,000. Taarifa ya faida hupima kipindi, hali ya kifedha hupimwa kwa tarehe maalumu.",
+            "en": "With opening equity of 100,000, service revenue of 30,000 and expenses of 8,000, profit is 22,000. With no further owner contributions or withdrawals, closing equity is 122,000. Income is measured over a period and financial position at a date.",
+            "ar": "إذا كانت حقوق الملكية الافتتاحية 100 ألف، وإيراد الخدمات 30 ألفاً والمصروفات 8 آلاف، فالربح 22 ألفاً. ومن دون مساهمات أو مسحوبات أخرى تصبح حقوق الملكية 122 ألفاً. ويقاس الدخل عن فترة والمركز المالي في تاريخ محدد."
+          },
+          "connection": {
+            "sw": "Aya hizi zinatoa maadili ya kipimo cha haki na uandishi mwaminifu wa deni. Mizania ya majaribio na taarifa za fedha ni zana za uhasibu wa leo.",
+            "en": "These ayahs supply principles of fair measurement and honest debt records. Trial balances and financial statements are tools of modern accountancy.",
+            "ar": "تقرر الآيتان مبدأ إيفاء الكيل وكتابة الدَّين بالعدل. وميزان المراجعة والقوائم المالية أدوات محاسبية معاصرة."
+          },
+          "question": {
+            "sw": "Mhasibu hakurekodi malipo ya gharama ya TSh 2,000. Mizania ililingana. Je, faida ya 22,000 ni sahihi?",
+            "en": "A TSh 2,000 expense paid in cash was omitted entirely. The trial balance agreed. Is the reported 22,000 profit correct?",
+            "ar": "أُغفل كلياً مصروف دُفع نقداً قدره ألفا شلن. توازن ميزان المراجعة. فهل ربح 22 ألفاً صحيح؟"
+          },
+          "answer": {
+            "sw": "Hapana. Debiti gharama na krediti fedha taslimu 2,000. Gharama sasa ni 10,000 na faida sahihi ni 20,000.",
+            "en": "No. Debit expenses and credit cash 2,000. Expenses now total 10,000 and corrected profit is 20,000.",
+            "ar": "لا. يُجعل المصروف مديناً والنقد دائناً بألفين. يصبح مجموع المصروفات عشرة آلاف والربح الصحيح عشرين ألفاً."
+          }
+        },
+        {
+          "id": "adjustments",
+          "passages": [
+            "2:282"
+          ],
+          "sources": [
+            "adjust",
+            "closing",
+            "statements"
+          ],
+          "title": {
+            "sw": "Marekebisho na kufunga vitabu",
+            "en": "Adjusting entries and closing the period",
+            "ar": "قيود التسوية وإقفال الفترة"
+          },
+          "concept": {
+            "sw": "Mwishoni mwa kipindi, linganisha rekodi na hali halisi. Ikiwa vifaa vya matumizi vya TSh 12,000 vilirekodiwa kama mali na bado vipo vya 5,000, kiasi kilichotumika ni 7,000. Debiti gharama za vifaa na krediti akaunti ya vifaa kwa 7,000.",
+            "en": "At period end, compare records with what remains. If supplies costing TSh 12,000 were recorded as an asset and 5,000 remain, 7,000 were used. Debit supplies expense and credit supplies for 7,000.",
+            "ar": "في نهاية الفترة قارن السجلات بما بقي فعلاً. إذا سُجّلت مستلزمات قيمتها 12 ألف شلن أصلاً وبقي منها ما قيمته 5 آلاف، فالمستهلك 7 آلاف. يُجعل مصروف المستلزمات مديناً وحساب المستلزمات دائناً بسبعة آلاف."
+          },
+          "explanation": {
+            "sw": "Baada ya marekebisho, andaa mizania iliyorekebishwa na taarifa za fedha. Funga akaunti za mapato na gharama kwa kuhamisha matokeo kwenye haki ya mmiliki. Salio la fedha, wadaiwa na madeni linaendelea hadi kipindi kijacho.",
+            "en": "After adjustments, prepare the adjusted trial balance and financial statements. Close revenue and expense accounts by transferring the period result into equity. Cash, receivables and payables carry forward into the next period.",
+            "ar": "بعد التسويات أعد ميزان المراجعة المعدل والقوائم المالية. وأقفل الإيرادات والمصروفات بنقل نتيجة الفترة إلى حقوق الملكية. أما النقد والعملاء والالتزامات فتنتقل أرصدتها إلى الفترة التالية."
+          },
+          "connection": {
+            "sw": "Kuandika deni kwa usahihi kunahifadhi haki hata kipindi cha hesabu kikibadilika. Hatua za kurekebisha na kufunga akaunti ni taratibu za kitaaluma za uhasibu.",
+            "en": "Accurate debt records preserve obligations across a reporting date. Adjusting and closing entries are procedures of the accounting discipline.",
+            "ar": "تحفظ كتابة الدين بدقة الحقوق ولو تغيرت الفترة المالية. وقيود التسوية والإقفال من إجراءات علم المحاسبة."
+          },
+          "question": {
+            "sw": "Baada ya kufunga vitabu, akaunti ipi inaanza na sifuri kati ya mapato ya huduma na wadaiwa? Kwa nini?",
+            "en": "After closing, which starts at zero, service revenue or receivables? Why?",
+            "ar": "بعد الإقفال أي الحسابين يبدأ من صفر، إيراد الخدمات أم العملاء؟ ولماذا؟"
+          },
+          "answer": {
+            "sw": "Mapato ya huduma hupima kipindi kimoja. Wadaiwa ni mali inayoendelea mpaka wateja walipe au salio lirekebishwe kwa sababu halali.",
+            "en": "Service revenue measures one period and starts again at zero. Receivables remain an asset until collected or otherwise properly adjusted.",
+            "ar": "يخص الإيراد فترة واحدة فيبدأ من صفر. ويبقى رصيد العملاء أصلاً إلى أن يُحصّل أو تجرى له تسوية مستحقة."
+          }
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "title": {
+        "sw": "Biashara na maadili",
+        "en": "Business and ethics",
+        "ar": "التجارة والأخلاق"
+      },
+      "lessons": [
+        {
+          "id": "trade",
+          "passages": [
+            "2:275",
+            "4:29",
+            "83:1-3"
+          ],
+          "sources": [
+            "merchandise"
+          ],
+          "title": {
+            "sw": "Biashara, ridhaa na riba",
+            "en": "Trade, consent and ribā",
+            "ar": "البيع والتراضي والربا"
+          },
+          "concept": {
+            "sw": "Bei ya mauzo ni kiasi alichokubali mnunuzi. Gharama ya bidhaa iliyouzwa ni kiasi ambacho bidhaa iliigharimu biashara. Tofauti ni faida ghafi. Ili kujua faida halisi, zingatia gharama nyingine pia.",
+            "en": "The selling price is the amount agreed with the buyer. Cost of goods sold is the cost to the business of the goods sold. Their difference is gross profit. Other expenses also matter when calculating net profit.",
+            "ar": "سعر البيع هو ما اتفق عليه مع المشتري. وتكلفة البضاعة المبيعة هي تكلفتها على المنشأة. والفرق مجمل الربح، وتدخل المصروفات الأخرى في حساب صافي الربح."
+          },
+          "explanation": {
+            "sw": "Duka linanunua kilo ya tende kwa TSh 4,000 na kuiuza kwa 5,000. Faida ghafi ni 1,000. Ikiwa linatoza bei ya kilo lakini linatoa gramu 900, tatizo ni kupunja kipimo.",
+            "en": "A shop buys a kilogram of dates for TSh 4,000 and sells it for 5,000. Gross profit is 1,000. Charging for a kilogram while giving 900 grams introduces a separate wrong in the measure.",
+            "ar": "اشترى متجر كيلوغرام تمر بأربعة آلاف شلن وباعه بخمسة آلاف. مجمل الربح ألف. وإذا أخذ ثمن كيلوغرام وأعطى 900 غرام وقع التطفيف في الوزن."
+          },
+          "connection": {
+            "sw": "Al-Baqarah inaruhusu biashara na kukataza riba. An-Nisa inataja biashara kwa kuridhiana na inakataza kula mali kwa batili. Al-Mutaffifin inaonya kuhusu kupunja. Uainishaji wa mkataba halisi hutegemea masharti yake.",
+            "en": "Al-Baqarah permits trade and prohibits ribā. An-Nisa addresses mutual consent and wrongful taking of wealth. Al-Mutaffifin warns about short measure. Assessing a particular contract requires examining its terms.",
+            "ar": "تحلّ البقرة البيع وتحرم الربا، وتذكر النساء التراضي وتحرم أكل المال بالباطل، وتحذر المطففين من بخس الكيل. ويتطلب الحكم على عقد بعينه النظر في شروطه."
+          },
+          "question": {
+            "sw": "Muuzaji anaita nyongeza kwenye deni lililochelewa “faida ya bidhaa”. Ni swali gani hufafanua tofauti hiyo?",
+            "en": "A seller calls an increase on an overdue debt “profit on goods”. What question clarifies the difference?",
+            "ar": "يسمي بائع الزيادة على دين تأخر سداده «ربح سلعة». أي سؤال يكشف الفرق؟"
+          },
+          "answer": {
+            "sw": "Uliza ikiwa nyongeza ni bei iliyokubaliwa ya bidhaa inayouzwa au kiasi kinachodaiwa kwa sababu tu ya kuongeza muda wa deni lililokwishapatikana. Andika masharti halisi.",
+            "en": "Ask whether the sum is the agreed price of goods being sold or an increase demanded solely for extending an existing debt. Record the actual terms.",
+            "ar": "اسأل هل المبلغ ثمن متفق عليه لسلعة تباع أم زيادة مشروطة لمجرد تمديد أجل دين قائم. ودوّن الشروط الفعلية."
+          }
+        },
+        {
+          "id": "hardship",
+          "passages": [
+            "2:280",
+            "2:282"
+          ],
+          "sources": [
+            "journal"
+          ],
+          "title": {
+            "sw": "Muda wa malipo na hali ngumu",
+            "en": "Repayment and hardship",
+            "ar": "السداد والإعسار"
+          },
+          "concept": {
+            "sw": "Rekodi ya deni hutaja kiasi, muda na malipo yaliyopokelewa. Kuongeza muda wa malipo hubadilisha tarehe ya kudai. Kusamehe sehemu ya deni hupunguza kiasi kinachodaiwa. Matukio haya yana athari tofauti.",
+            "en": "A debt record states the amount, due date and payments received. Extending the due date changes the timing of collection. Forgiving part of a debt reduces the amount owed. The effects are different.",
+            "ar": "يوضح سجل الدَّين المبلغ والأجل والمدفوعات. يغيّر تمديد الأجل موعد التحصيل، أما التنازل عن جزء من الدين فيخفّض المبلغ المستحق. فلكل إجراء أثره."
+          },
+          "explanation": {
+            "sw": "Mteja anadaiwa TSh 50,000 na ana shida. Wakikubaliana kuongeza siku 30 pekee, salio linabaki 50,000. Mdai akisamehe 10,000 pia, salio litakuwa 40,000. Hifadhi makubaliano na tarehe yake.",
+            "en": "A customer owes TSh 50,000 and faces difficulty. A 30-day extension alone leaves the balance at 50,000. If the creditor also forgives 10,000, the balance becomes 40,000. Retain the dated agreement.",
+            "ar": "يعسر على عميل سداد 50 ألف شلن. تمديد الأجل ثلاثين يوماً وحده يبقي الرصيد 50 ألفاً. فإن تنازل الدائن عن عشرة آلاف بقي 40 ألفاً. يُحفظ الاتفاق مؤرخاً."
+          },
+          "connection": {
+            "sw": "Al-Baqarah inaelekeza kumpa mwenye dhiki muda hadi apate nafuu na inahimiza kusamehe kama sadaka. Taarifa sahihi humwezesha mdaiwa kujua kiasi kilichosalia bila fedheha.",
+            "en": "Al-Baqarah directs giving a debtor in difficulty time until ease and commends remission as charity. An accurate, private record lets the borrower know what remains without humiliation.",
+            "ar": "توجّه البقرة إلى إنظار المعسر إلى ميسرة وترغّب في التصدق. ويحفظ السجل الدقيق والخاص وضوح الحق وكرامة المدين."
+          },
+          "question": {
+            "sw": "Baada ya msamaha uliotajwa, mteja analipa 15,000. Salio ni kiasi gani?",
+            "en": "After that forgiveness, the customer pays 15,000. What remains?",
+            "ar": "بعد التنازل المذكور دفع العميل 15 ألفاً، فكم بقي؟"
+          },
+          "answer": {
+            "sw": "50,000 − 10,000 − 15,000 = TSh 25,000. Onyesha msamaha na malipo kama matukio tofauti kwenye rekodi.",
+            "en": "50,000 − 10,000 − 15,000 = TSh 25,000. Show forgiveness and payment as separate events in the record.",
+            "ar": "50,000 − 10,000 − 15,000 = 25,000 شلن. يسجل التنازل والسداد كحدثين منفصلين."
+          }
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": {
+        "sw": "Sayansi ya chakula",
+        "en": "Food science",
+        "ar": "علوم الأغذية"
+      },
+      "lessons": [
+        {
+          "id": "food",
+          "passages": [
+            "2:168",
+            "5:3"
+          ],
+          "sources": [
+            "food"
+          ],
+          "title": {
+            "sw": "Chakula halali na usalama jikoni",
+            "en": "Permitted food and safe handling",
+            "ar": "الطعام الحلال وسلامة تداوله"
+          },
+          "concept": {
+            "sw": "Tathmini ya chakula ina maswali mawili. Kwanza, viungo na chanzo chake vinajulikana? Pili, chakula kimelindwa dhidi ya uchafuzi wakati wa maandalizi, uhifadhi na ugawaji?",
+            "en": "Assess food through two questions. First, what are its ingredients and where did they come from? Second, how was it protected from contamination during preparation, storage and serving?",
+            "ar": "افحص الطعام بسؤالين. ما مكوناته وما مصدرها؟ وكيف حُمي من التلوث أثناء الإعداد والتخزين والتقديم؟"
+          },
+          "explanation": {
+            "sw": "Katika jikoni la shule, tumia maji salama na malighafi salama, nawa mikono, tenga chakula kibichi na kilichopikwa, pika vizuri na hifadhi kwa joto linalofaa. Ubao uliogusa nyama mbichi unaweza kuhamishia uchafu kwenye saladi.",
+            "en": "In a school kitchen use safe water and ingredients, wash hands, keep raw food away from cooked food, cook thoroughly and control storage temperature. A board used for raw meat can contaminate salad.",
+            "ar": "في مطبخ المدرسة استعمل ماءً ومكونات مأمونة واغسل اليدين وافصل النيئ عن المطهو وأتمّ الطهي واحفظ الطعام في حرارة مناسبة. وقد ينقل لوح اللحم النيئ التلوث إلى السلطة."
+          },
+          "connection": {
+            "sw": "Al-Baqarah inataja kula vilivyo halali na vizuri. Al-Ma'idah inataja makatazo ya vyakula na hali ya kulazimishwa na njaa kali kwa masharti yake. Mwongozo wa usafi wa jikoni hapa unatoka kwa WHO.",
+            "en": "Al-Baqarah speaks of lawful and good food. Al-Ma'idah names dietary prohibitions and addresses compulsion from severe hunger under stated conditions. The kitchen practices here come from WHO food-safety guidance.",
+            "ar": "تذكر البقرة الأكل من الحلال الطيب، وتبيّن المائدة محرمات من الأطعمة وحال الاضطرار في مخمصة بشروطها. وتستند إجراءات المطبخ هنا إلى إرشادات منظمة الصحة العالمية."
+          },
+          "question": {
+            "sw": "Mpishi ameosha nyanya, kisha amezikata kwenye ubao wenye majimaji ya nyama mbichi. Ni hatua gani ya awali ingezuia tatizo?",
+            "en": "A cook washes tomatoes and then cuts them on a board with raw meat juices. Which earlier step would have prevented this?",
+            "ar": "غسل طاهٍ الطماطم ثم قطعها على لوح عليه عصارة لحم نيئ. ما الخطوة السابقة التي كانت ستمنع ذلك؟"
+          },
+          "answer": {
+            "sw": "Tumia ubao safi tofauti kwa chakula kinacholiwa bila kupikwa na nawa mikono baada ya kugusa nyama mbichi. Kuosha nyanya peke yake hakuzuii uchafuzi unaotokea baadaye.",
+            "en": "Use a separate clean board for ready-to-eat food and wash hands after handling raw meat. Washing tomatoes earlier cannot prevent later cross-contamination.",
+            "ar": "استخدم لوحاً نظيفاً منفصلاً للطعام الجاهز للأكل، واغسل اليدين بعد لمس اللحم النيئ. فغسل الطماطم أولاً لا يمنع التلوث اللاحق."
+          }
+        },
+        {
+          "id": "grain",
+          "passages": [
+            "12:47-49"
+          ],
+          "sources": [
+            "grain"
+          ],
+          "title": {
+            "sw": "Kuhifadhi nafaka na kupanga akiba",
+            "en": "Grain storage and reserve planning",
+            "ar": "تخزين الحبوب وتخطيط الاحتياطي"
+          },
+          "concept": {
+            "sw": "Nafaka yenye unyevu mwingi inaweza kuharibika kwa ukungu. Kukausha ipasavyo kabla ya kuhifadhi, kuzuia maji kuingia na kukagua ghala kwa wadudu husaidia kupunguza upotevu. Rekodi kiasi kinachoingia, kinachotoka na kinachoharibika.",
+            "en": "Excess moisture in stored grain encourages mould. Appropriate drying before storage, keeping water out and checking for pests reduce losses. Record grain received, grain issued and losses separately.",
+            "ar": "تشجّع الرطوبة الزائدة نمو العفن في الحبوب المخزنة. ويقلل التجفيف الملائم قبل التخزين ومنع تسرّب الماء والفحص بحثاً عن الآفات من الفاقد. ويسجل الوارد والمنصرف والفاقد كل على حدة."
+          },
+          "explanation": {
+            "sw": "Ghala lina magunia 40. Linaingiza 20, linatoa 12 na kupoteza 2. Salio linalotarajiwa ni 40 + 20 − 12 − 2 = 46. Hesabu magunia halisi kisha chunguza tofauti yoyote.",
+            "en": "A store starts with 40 sacks, receives 20, issues 12 and loses 2. Its expected balance is 40 + 20 − 12 − 2 = 46. Count the physical sacks and investigate any difference.",
+            "ar": "في مخزن 40 كيساً، ورد 20 وصُرف 12 وفُقد اثنان. الرصيد المتوقع 40 + 20 − 12 − 2 = 46. تُعد الأكياس فعلياً ويُبحث أي فرق."
+          },
+          "connection": {
+            "sw": "Katika kisa cha Yusuf kuna mpango wa kupanda katika miaka ya mavuno na kubakiza mengi katika masuke ili kukabiliana na kipindi kigumu. Soma pia aya ya matumaini inayofuata. Ukaguzi wa ghala ni matumizi ya leo ya somo la kupanga akiba.",
+            "en": "In Yusuf's account the plan includes cultivating during productive years and leaving much of the harvest in its ears against later scarcity. Read through the following verse of relief. Checking a store is a present-day exercise in planning reserves.",
+            "ar": "تتضمن خطة يوسف الزراعة في سنوات الخصب وترك معظم الحصاد في سنبله استعداداً للشدة. اقرأ أيضاً آية الفرج التالية. وفحص المخزون تطبيق معاصر على تدبير الاحتياط."
+          },
+          "question": {
+            "sw": "Umehesabu magunia 44 tu badala ya 46. Je, tofauti hiyo inathibitisha wizi?",
+            "en": "You count only 44 sacks instead of 46. Does this alone establish theft?",
+            "ar": "عُدّ 44 كيساً فقط بدلاً من 46، فهل هذا وحده يثبت السرقة؟"
+          },
+          "answer": {
+            "sw": "Kuna tofauti ya magunia mawili. Rudia hesabu, kagua hati za utoaji na upotevu, kisha andika sababu inayothibitika. Usimtuhumu mtu bila ushahidi.",
+            "en": "There is a two-sack difference. Recount, review issue and loss records, and record the supported explanation. A discrepancy alone cannot identify a culprit.",
+            "ar": "الفرق كيسان. يُعاد العد وتُراجع مستندات الصرف والفاقد ويسجل السبب الذي يؤيده الدليل. ولا تكفي الفجوة وحدها لاتهام أحد."
+          }
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "male": {
+      "name": "OpenStax · Anatomy and Physiology 2e §27.1",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
+    },
+    "female": {
+      "name": "OpenStax · Anatomy and Physiology 2e §27.2",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+    },
+    "fertilisation": {
+      "name": "OpenStax · Anatomy and Physiology 2e §28.1",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-1-fertilization"
+    },
+    "embryo": {
+      "name": "OpenStax · Anatomy and Physiology 2e §28.2",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development"
+    },
+    "fetus": {
+      "name": "OpenStax · Anatomy and Physiology 2e §28.3",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/28-3-fetal-development"
+    },
+    "dna": {
+      "name": "NHGRI · Deoxyribonucleic Acid (DNA) Fact Sheet",
+      "url": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+    },
+    "enzymes": {
+      "name": "OpenStax · Biology 2e §6.5",
+      "url": "https://openstax.org/books/biology-2e/pages/6-5-enzymes"
+    },
+    "lactase": {
+      "name": "NIDDK · Symptoms & Causes of Lactose Intolerance",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/symptoms-causes"
+    },
+    "algebra": {
+      "name": "OpenStax · Prealgebra 2e §2.1",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/2-1-use-the-language-of-algebra"
+    },
+    "fractions": {
+      "name": "OpenStax · Prealgebra 2e §4.1",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions"
+    },
+    "carbon": {
+      "name": "OpenStax · Biology 2e §2.3",
+      "url": "https://openstax.org/books/biology-2e/pages/2-3-carbon"
+    },
+    "photosynthesis": {
+      "name": "OpenStax · Biology 2e §8.1",
+      "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"
+    },
+    "reactions": {
+      "name": "OpenStax · Anatomy and Physiology 2e §2.3",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/2-3-chemical-reactions"
+    },
+    "corrosion": {
+      "name": "OpenStax · Chemistry 2e §17.6",
+      "url": "https://openstax.org/books/chemistry-2e/pages/17-6-corrosion"
+    },
+    "water": {
+      "name": "USGS · Water Science School",
+      "url": "https://www.usgs.gov/water-science-school/water-cycle"
+    },
+    "byzantium": {
+      "name": "The Metropolitan Museum of Art · Byzantium (ca. 330–1453)",
+      "url": "https://www.metmuseum.org/essays/byzantium-ca-330-1453"
+    },
+    "egypt": {
+      "name": "Egypt State Information Service · About Egypt",
+      "url": "https://sis.gov.eg/en/egyptians-abroad-portal/our-egyptian-identity/about-egypt/"
+    },
+    "multilingual": {
+      "name": "UNESCO IBE · Multilingual education",
+      "url": "https://www.ibe.unesco.org/en/node/45"
+    },
+    "grammar": {
+      "name": "Quranic Arabic Corpus · Yusuf, word 12:99:9",
+      "url": "https://corpus.quran.com/wordmorphology.jsp?location=(12:99:9)"
+    },
+    "journal": {
+      "name": "OpenStax · Financial Accounting §3.5",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/3-5-use-journal-entries-to-record-transactions-and-post-to-t-accounts"
+    },
+    "accounts": {
+      "name": "OpenStax · Financial Accounting §3.2",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/3-2-define-and-describe-the-expanded-accounting-equation-and-its-relationship-to-analyzing-transactions"
+    },
+    "trial": {
+      "name": "OpenStax · Financial Accounting §3.6",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/3-6-prepare-a-trial-balance"
+    },
+    "statements": {
+      "name": "OpenStax · Financial Accounting, chapter 2",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/2-summary"
+    },
+    "adjust": {
+      "name": "OpenStax · Financial Accounting, chapter 4",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/4-summary"
+    },
+    "closing": {
+      "name": "OpenStax · Financial Accounting, chapter 5",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/5-summary"
+    },
+    "merchandise": {
+      "name": "OpenStax · Financial Accounting §6.1",
+      "url": "https://openstax.org/books/principles-financial-accounting/pages/6-1-compare-and-contrast-merchandising-versus-service-activities-and-transactions"
+    },
+    "food": {
+      "name": "WHO · Five keys to safer food",
+      "url": "https://www.who.int/publications/i/item/9789241594639"
+    },
+    "grain": {
+      "name": "FAO · Prevention of post-harvest grain losses",
+      "url": "https://www.fao.org/4/x5065e/x5065E05.htm"
+    }
+  }
+}
