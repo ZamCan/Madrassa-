@@ -45,6 +45,9 @@ private manifests, audio, or candidate weights.
 
 ## Prepare genuinely audited data (blocked until supplied)
 
+For the current stage-2 recording-group contract, CTC sequence annotations and
+optional independent calibration split, see [NEURO_STAGE_2.md](NEURO_STAGE_2.md).
+
 Use private, access-controlled, independently rights-cleared audio.
 Quran Foundation material is explicitly excluded from training **and**
 evaluation; its permitted content may only be used at runtime under its terms.
@@ -64,6 +67,7 @@ register. A private UTF-8 JSONL manifest requires, per clip:
 | engine | recitation_token or tajweed_event |
 | split | train, validation or test |
 | speaker_id | Stable pseudonymous globally unique speaker ID |
+| recording_group_id | Original source recording ID, shared by all derived clips (required for real data) |
 | label | Reviewed class ID from a versioned taxonomy, not a free-form religious claim |
 | audio | Path relative to private audio root |
 | sha256 | SHA-256 of exact WAV bytes |

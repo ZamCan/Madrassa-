@@ -5,3 +5,7 @@ Use Python 3.11 in an isolated virtual environment. Install with python -m pip i
 ## Experimental acoustic tracks
 
 See [ACOUSTIC_BASELINE.md](ACOUSTIC_BASELINE.md) for the independent recitation-token and Tajweed-event clip classifiers, the strict data intake gate, synthetic verification and the remaining real-training blockers. No actual Quran recitation or Tajweed speech corpus was trained; the candidate models must not be deployed.
+
+## Stage 2
+
+See [NEURO_STAGE_2.md](NEURO_STAGE_2.md) for ordered CTC sequence recognition, independent calibration speakers, fail-closed selective prediction, source-recording grouping, 29 passing tests and two reproducible synthetic CTC runs. Real recitation and Tajweed data remain gated by independent rights and annotation review.

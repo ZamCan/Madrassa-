@@ -14,10 +14,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
+from confidence_gate import fit_temperature, verify_gate, selective_metrics, probabilities
+
 import numpy as np
 
 ENGINES = ("recitation_token", "tajweed_event")
 SPLITS = ("train", "validation", "test")
+SEQUENCE_ENGINE = "recitation_sequence"
+CALIBRATED_SPLITS = ("train", "validation", "calibration", "test")
 RATE = 16000
 MAX_SECONDS = 6
 FEATURE_VERSION = "log-band-energy-v1"
@@ -33,6 +37,7 @@ class Clip:
     label: str
     audio: Path
     digest: str
+    tokens: tuple[str, ...] = ()
 
 
 def digest_file(path: Path) -> str:
@@ -61,7 +66,8 @@ def read_audio(path: Path) -> np.ndarray:
 
 
 def validate_manifest(manifest: Path, audio_root: Path, *, synthetic: bool,
-                      engines: Iterable[str] = ENGINES) -> list[Clip]:
+                      engines: Iterable[str] = ENGINES,
+                      require_calibration: bool = False) -> list[Clip]:
     """Fail closed on missing provenance, rights, review, or split integrity.
 
     Metadata attests human verification; it cannot itself prove a licence
@@ -69,14 +75,17 @@ def validate_manifest(manifest: Path, audio_root: Path, *, synthetic: bool,
     """
     root = audio_root.resolve(strict=True)
     selected = set(engines)
-    if not selected or not selected.issubset(ENGINES):
+    supported = (*ENGINES, SEQUENCE_ENGINE)
+    splits = CALIBRATED_SPLITS if require_calibration else SPLITS
+    if not selected or not selected.issubset(supported):
         raise ValueError("Unknown or empty engine selection")
     clips: list[Clip] = []
     ids: set[str] = set()
     speakers: dict[str, str] = {}
     recordings: dict[str, str] = {}
+    groups: dict[str, str] = {}
     engine_recordings: set[tuple[str, str]] = set()
-    required_text = ("record_id", "engine", "split", "speaker_id", "label",
+    required_text = ("record_id", "engine", "split", "speaker_id",
                      "audio", "sha256", "source", "license",
                      "rights_evidence", "annotation_source")
     for line_no, line in enumerate(manifest.read_text(encoding="utf-8").splitlines(), 1):
@@ -89,12 +98,26 @@ def validate_manifest(manifest: Path, audio_root: Path, *, synthetic: bool,
                 for key in required_text
             ):
                 raise ValueError("Missing required textual metadata")
-            for key in ("record_id", "speaker_id", "label"):
+            for key in ("record_id", "speaker_id"):
                 if not IDENTIFIER.fullmatch(row[key]):
                     raise ValueError(f"Invalid {key}; use stable opaque IDs")
             engine, split = row["engine"], row["split"]
-            if engine not in ENGINES or split not in SPLITS:
+            if engine not in supported or split not in splits:
                 raise ValueError("Unknown engine or split")
+            tokens = ()
+            if engine == SEQUENCE_ENGINE:
+                raw = row.get("tokens")
+                if not isinstance(raw, list) or not 1 <= len(raw) <= 128 or any(
+                    not isinstance(token, str) or not IDENTIFIER.fullmatch(token)
+                    or token == "__blank__" for token in raw
+                ):
+                    raise ValueError("Invalid sequence tokens; provide reviewed stable IDs")
+                tokens = tuple(raw)
+                label = "__sequence__"
+            else:
+                label = row.get("label")
+                if not isinstance(label, str) or not IDENTIFIER.fullmatch(label):
+                    raise ValueError("Invalid label; use stable opaque IDs")
             if row.get("synthetic") is not synthetic:
                 raise ValueError("Synthetic and real corpora must never mix")
             # Known forbidden Foundation sources; independent rights review
@@ -115,6 +138,12 @@ def validate_manifest(manifest: Path, audio_root: Path, *, synthetic: bool,
                 raise ValueError("Qualified Tajweed annotation review is required")
             if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
                 raise ValueError("Missing or invalid SHA-256")
+            group = row.get("recording_group_id")
+            if not synthetic or group is not None:
+                if not isinstance(group, str) or not IDENTIFIER.fullmatch(group):
+                    raise ValueError("Missing or invalid original recording group ID")
+                if groups.setdefault(group, split) != split:
+                    raise ValueError("Original recording group leakage across splits")
             path = Path(row["audio"])
             if path.is_absolute():
                 raise ValueError("Audio path must be relative to audio root")
@@ -137,15 +166,18 @@ def validate_manifest(manifest: Path, audio_root: Path, *, synthetic: bool,
             engine_recordings.add((engine, sha))
             if engine in selected:
                 clips.append(Clip(row["record_id"], engine, split, row["speaker_id"],
-                                  row["label"], path, sha))
+                                  label, path, sha, tokens))
         except (ValueError, KeyError, OSError, TypeError) as exc:
             raise ValueError(f"Manifest row {line_no}: {exc}") from exc
     for engine in selected:
-        by_split = {s: {c.label for c in clips if c.engine == engine and c.split == s}
-                    for s in SPLITS}
+        by_split = {
+            s: {label for c in clips if c.engine == engine and c.split == s
+                for label in (c.tokens if engine == SEQUENCE_ENGINE else (c.label,))}
+            for s in splits
+        }
         if len(by_split["train"]) < 2:
             raise ValueError(f"{engine}: train needs at least two classes")
-        if any(by_split[s] != by_split["train"] for s in SPLITS):
+        if any(by_split[s] != by_split["train"] for s in splits):
             raise ValueError(f"{engine}: each split must contain all training labels")
     return clips
 
@@ -187,7 +219,7 @@ def metrics(prob: np.ndarray, truth: np.ndarray, labels: list[str]) -> dict:
 
 def fit_engine(clips: list[Clip], engine: str, output: Path, *, synthetic: bool,
                manifest_sha: str, epochs: int, learning_rate: float, seed: int,
-               evaluate_test: bool) -> dict:
+               evaluate_test: bool, calibrate: bool = False) -> dict:
     """Fit one independent multiclass linear head; select on validation only."""
     chosen = [c for c in clips if c.engine == engine]
     labels = sorted({c.label for c in chosen if c.split == "train"})
@@ -231,6 +263,7 @@ def fit_engine(clips: list[Clip], engine: str, output: Path, *, synthetic: bool,
                         scale=scale, labels=np.array(labels), engine=np.array(engine),
                         feature_version=np.array(FEATURE_VERSION),
                         synthetic=np.array(synthetic))
+    reporting_splits = CALIBRATED_SPLITS if calibrate else SPLITS
     report = {
         "engine": engine, "synthetic_only": synthetic, "release_eligible": False,
         "task": "presegmented clip classification; not ASR or pronunciation assessment",
@@ -238,19 +271,32 @@ def fit_engine(clips: list[Clip], engine: str, output: Path, *, synthetic: bool,
         "checkpoint_sha256": digest_file(checkpoint),
         "seed": seed, "epochs": epochs, "best_epoch": best_epoch,
         "learning_rate": learning_rate, "numpy_version": np.__version__,
-        "split_counts": {s: sum(c.split == s for c in chosen) for s in SPLITS},
+        "split_counts": {s: sum(c.split == s for c in chosen) for s in reporting_splits},
         "speaker_counts": {s: len({c.speaker_id for c in chosen if c.split == s})
-                           for s in SPLITS},
+                           for s in reporting_splits},
         "train": metrics(softmax(x @ weights + bias), y, labels),
         "validation": metrics(softmax(v @ weights + bias), vy, labels),
         "test": None,
-        "limitations": ["No calibrated confidence or production correction threshold",
+        "limitations": ["No independently validated production confidence or correction threshold",
                         "No independent scholarly or device validation",
                         "Manifest metadata requires independent rights and annotation audit"],
     }
+    if calibrate:
+        temperature = fit_temperature(v @ weights + bias, vy)
+        cal_x, cal_y = arrays("calibration")
+        cal_logits = ((cal_x-center)/scale) @ weights + bias
+        cal_speakers = [c.speaker_id for c in chosen if c.split == "calibration"]
+        gate = verify_gate(cal_logits, cal_y, cal_speakers,
+                           temperature=temperature["temperature"])
+        report["confidence_experiment"] = {**temperature, **gate}
     if evaluate_test:
         t, ty = arrays("test")
-        report["test"] = metrics(softmax(((t - center) / scale) @ weights + bias), ty, labels)
+        test_logits = ((t - center) / scale) @ weights + bias
+        report["test"] = metrics(softmax(test_logits), ty, labels)
+        if calibrate:
+            report["confidence_experiment"]["test_selective"] = selective_metrics(
+                probabilities(test_logits, temperature["temperature"]), ty,
+                [c.speaker_id for c in chosen if c.split == "test"], gate["threshold"])
     (folder / "metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
@@ -258,11 +304,14 @@ def fit_engine(clips: list[Clip], engine: str, output: Path, *, synthetic: bool,
 def run(manifest: Path, audio_root: Path, output: Path, *, synthetic: bool,
         engines: Iterable[str] = ENGINES, epochs: int = 100,
         learning_rate: float = 0.1, seed: int = 42,
-        evaluate_test: bool = False) -> list[dict]:
+        evaluate_test: bool = False, calibrate: bool = False) -> list[dict]:
     if not 1 <= epochs <= 10000 or not 0 < learning_rate <= 1:
         raise ValueError("Invalid training configuration")
     engines = tuple(dict.fromkeys(engines))
-    clips = validate_manifest(manifest, audio_root, synthetic=synthetic, engines=engines)
+    if not engines or not set(engines).issubset(ENGINES):
+        raise ValueError("Use sequence_ctc.py for sequence recognition")
+    clips = validate_manifest(manifest, audio_root, synthetic=synthetic, engines=engines,
+                              require_calibration=calibrate)
     if output.exists():
         raise ValueError("Output already exists; use a new run directory")
     output.mkdir(parents=True)
@@ -270,7 +319,7 @@ def run(manifest: Path, audio_root: Path, output: Path, *, synthetic: bool,
     reports = [fit_engine(clips, engine, output, synthetic=synthetic,
                           manifest_sha=manifest_sha, epochs=epochs,
                           learning_rate=learning_rate, seed=seed,
-                          evaluate_test=evaluate_test) for engine in engines]
+                          evaluate_test=evaluate_test, calibrate=calibrate) for engine in engines]
     (output / "run.json").write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8")
     return reports
 
@@ -288,13 +337,14 @@ def main() -> None:
     p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--learning-rate", type=float, default=0.1)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--calibrate", action="store_true", help="require independent calibration speakers")
     p.add_argument("--evaluate-test", action="store_true",
                    help="reserve for frozen evaluation, not repeated tuning")
     args = p.parse_args()
     reports = run(args.manifest, args.audio_root, args.output,
                   synthetic=args.synthetic, engines=args.engine or ENGINES,
                   epochs=args.epochs, learning_rate=args.learning_rate,
-                  seed=args.seed, evaluate_test=args.evaluate_test)
+                  seed=args.seed, evaluate_test=args.evaluate_test, calibrate=args.calibrate)
     print(json.dumps(reports, indent=2))
 
 

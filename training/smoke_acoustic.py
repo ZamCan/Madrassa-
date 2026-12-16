@@ -9,15 +9,15 @@ from pathlib import Path
 
 import numpy as np
 
-from acoustic_baseline import RATE, ENGINES, SPLITS, digest_file, run
+from acoustic_baseline import RATE, ENGINES, SPLITS, CALIBRATED_SPLITS, digest_file, run
 
 
-def generate(root: Path) -> Path:
+def generate(root: Path, *, calibrate: bool = False) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(827)
     records = []
     for engine_index, engine in enumerate(ENGINES):
-        for split in SPLITS:
+        for split in (CALIBRATED_SPLITS if calibrate else SPLITS):
             for speaker_index in range(2):
                 speaker = f"synthetic-{split}-{speaker_index}"
                 for class_index, label in enumerate(("tone_low", "tone_high")):
@@ -37,7 +37,8 @@ def generate(root: Path) -> Path:
                             wav.writeframes(np.clip(samples * 32768, -32768, 32767).astype("<i2").tobytes())
                         records.append({
                             "record_id": record_id, "engine": engine, "split": split,
-                            "speaker_id": speaker, "label": label, "audio": path.name,
+                            "speaker_id": speaker, "recording_group_id": record_id,
+                            "label": label, "audio": path.name,
                             "sha256": digest_file(path), "source": "generated synthetic tones",
                             "license": "synthetic fixture; no human recordings",
                             "rights_evidence": "generated locally for pipeline testing",
