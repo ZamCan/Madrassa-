@@ -1,0 +1,2 @@
+# Separate experimental environment; do not combine with the Neuro Torch pins.
+numpy==2.3.5

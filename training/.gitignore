@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.flac
+*.npz
+*.npy
+*.pt
+*.pth
+*.onnx
+*.jsonl
+data/
+runs/
+checkpoints/
