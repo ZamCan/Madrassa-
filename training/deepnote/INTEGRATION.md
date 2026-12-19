@@ -29,3 +29,16 @@ The branch does not take older Android UI, Gradle/ONNX dependency changes or ear
 6. Compare Deepnote results to local results; record code SHA, environment, manifest hash, run ID, held-out results, and limitations. Keep Android release disabled pending calibrated real data, ONNX export and parity tests, APK builds, device checks and scholarly review. Report failures honestly.
 
 This notebook template is a locally executed, reproducible handoff, not a live Deepnote sync. The implemented local runner (training/neuro_flow.py) validates one four-way split manifest across all tracks, verifies three independent candidate hashes, and writes a release-ineligible aggregate envelope only after every track completes. The online transport/release layer remains gated. Do not mark the cloud gate passed until a real hosted run completes with recorded outputs.
+
+### VoiceBox follow-up (2026-12-19)
+
+The existing offline Android reminder, educational audio and verified cinematic
+playback paths are coordinated separately from Neuro inference.
+See [VoiceBox stage 1](../../docs/VOICEBOX_STAGE_1.md). The notebook now runs a
+third synthetic replica and exercises the private real-data preflight tests.
+The preflight checks the independently frozen manifest digest and split
+population without training or publishing. Do not pass a real manifest to
+the synthetic notebook. No Deepnote workspace connection has been verified:
+the connector still reports API v2 is unavailable and browser sign-in requires
+additional Google verification. Existing Android playbacks must not depend on
+Deepnote or a website.

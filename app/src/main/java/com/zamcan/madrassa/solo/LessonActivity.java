@@ -143,6 +143,9 @@ public class LessonActivity extends Activity {
         }
 
         audioPlayer = new SoloAudioPlayer();
+        audioPlayer.setOnStoppedListener(() -> {
+            if (audioButton != null) audioButton.setText(getString(R.string.solo_lesson_listen));
+        });
         buildUi(root);
         showStep(0);
 

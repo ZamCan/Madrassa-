@@ -7,7 +7,8 @@ import android.content.res.AssetFileDescriptor;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.media.MediaPlayer;
-import android.media.AudioAttributes;
+import android.media.AudioManager;
+import com.zamcan.madrassa.voice.VoiceAudioFocus;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -35,6 +36,8 @@ public final class CinematicQuranActivity extends Activity {
     private SeekBar seek;
     private LinearLayout scene;
     private MediaPlayer player;
+    private VoiceAudioFocus focus;
+    private boolean checkingAudio;
     private int surah=1, ayah=1, generation=0;
     private boolean ready, loading, resumed, looping, dark, dragging;
     private String language="sw", reciter="";
@@ -91,6 +94,7 @@ public final class CinematicQuranActivity extends Activity {
     }
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        focus=new VoiceAudioFocus(this);
         language=getPreferences(MODE_PRIVATE).getString("language","sw");
         dark=getPreferences(MODE_PRIVATE).getBoolean("dark",false);
         if(state!=null){surah=state.getInt("surah",1);ayah=state.getInt("ayah",1);}
@@ -123,7 +127,7 @@ public final class CinematicQuranActivity extends Activity {
     private void render(boolean fade){
         paint();if(loading)return;heading.setText(QuranKnowledgeCatalog.surahName(surah)+"  ·  "+current());
         String a=arabic.get(current());if(a==null){setControls(false);verse.setText("");meaning.setText("");attribution.setText("");status.setText(l("Verified Quran corpus unavailable.","Qur'ani iliyothibitishwa haipatikani.","المصحف الموثق غير متاح."));return;}
-        setControls(true);play.setEnabled(tracks.containsKey(current()));
+        setControls(true);play.setEnabled(!checkingAudio&&tracks.containsKey(current()));
         StringBuilder m=new StringBuilder(),credit=new StringBuilder();
         for(String c:new String[]{"sw","en"})if(language.equals(c)||language.equals("both")){if(m.length()>0)m.append("\n\n");String t=translations.get(c+":"+current());m.append(t==null?(c.equals("sw")?"Tafsiri haipatikani":"Translation unavailable"):t);if(editions.containsKey(c)){if(credit.length()>0)credit.append(" · ");credit.append(editions.get(c));}}
         verse.setText(a);meaning.setText(m.toString());attribution.setText(credit.toString());
@@ -131,21 +135,51 @@ public final class CinematicQuranActivity extends Activity {
         status.setText(tracks.containsKey(current())?reciter:l("Verified recitation not installed for this ayah.","Kisomo kilichothibitishwa hakipo kwa aya hii.","لا توجد تلاوة موثقة لهذه الآية."));
     }
     private void move(int by){if(loading)return;int dest=ayah+by;int s=surah;if(dest<1){if(s<=1)return;s--;dest=1;while(arabic.containsKey(key(s,dest+1)))dest++;}else if(!arabic.containsKey(key(s,dest))){if(s>=114)return;s++;dest=1;}if(!arabic.containsKey(key(s,dest)))return;boolean was=ready&&player!=null&&player.isPlaying();stop();surah=s;ayah=dest;render(true);if(was)start();}
-    private void toggle(){if(loading)return;if(ready&&player!=null){if(player.isPlaying()){player.pause();play.setText(l("Play","Cheza","تشغيل"));}else{player.start();play.setText(l("Pause","Sitisha","إيقاف مؤقت"));}return;}start();}
+    private void toggle(){
+        if(loading||checkingAudio)return;
+        if(ready&&player!=null){
+            if(player.isPlaying())pausePlayback();
+            else resumePlayback();
+            return;
+        }
+        start();
+    }
+    private void pausePlayback(){
+        if(ready&&player!=null&&player.isPlaying())player.pause();
+        focus.release();
+        play.setText(l("Play","Cheza","تشغيل"));
+    }
+    private void resumePlayback(){
+        if(!ready||player==null||!resumed)return;
+        if(!focus.acquire(VoiceAudioFocus.mediaAttributes(),AudioManager.AUDIOFOCUS_GAIN,
+                this::pausePlayback)){
+            status.setText(l("Audio focus unavailable.","Sauti inatumiwa na programu nyingine.","الصوت غير متاح الآن."));
+            play.setText(l("Play","Cheza","تشغيل"));
+            return;
+        }
+        try{
+            player.start();
+            play.setText(l("Pause","Sitisha","إيقاف مؤقت"));
+            status.setText(reciter);
+        }catch(RuntimeException failure){
+            stop();
+            status.setText(l("Audio unavailable.","Sauti haipatikani.","الصوت غير متاح."));
+        }
+    }
     private void start(){
-        Track track=tracks.get(current());if(track==null||!resumed)return;stop();final int token=generation;play.setEnabled(false);status.setText(l("Checking audio…","Inakagua sauti…","جارٍ التحقق من الصوت…"));
+        Track track=tracks.get(current());if(track==null||!resumed)return;stop();final int token=generation;checkingAudio=true;play.setEnabled(false);status.setText(l("Checking audio…","Inakagua sauti…","جارٍ التحقق من الصوت…"));
         io.execute(()->{try(InputStream in=getAssets().open(track.asset)){QuranAssetIntegrity.verify(in,track.hash);handler.post(()->{if(token==generation&&resumed&&!isDestroyed())prepare(track);});}
-        catch(Exception e){handler.post(()->{if(token==generation&&resumed){play.setEnabled(true);status.setText(l("Audio failed integrity check or is missing.","Sauti haipo au haijathibitishwa.","الصوت غير متاح أو غير موثق."));}});}});
+        catch(Exception e){handler.post(()->{if(token==generation&&resumed){checkingAudio=false;play.setEnabled(true);status.setText(l("Audio failed integrity check or is missing.","Sauti haipo au haijathibitishwa.","الصوت غير متاح أو غير موثق."));}});}});
     }
     private void prepare(Track track){
-        try{MediaPlayer p=new MediaPlayer();player=p;p.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+        try{MediaPlayer p=new MediaPlayer();player=p;p.setAudioAttributes(VoiceAudioFocus.mediaAttributes());
             try(AssetFileDescriptor fd=getAssets().openFd(track.asset)){p.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());}
-            p.setOnPreparedListener(m->{if(player!=m||!resumed)return;ready=true;seek.setMax(m.getDuration());seek.setEnabled(true);play.setEnabled(true);m.start();play.setText(l("Pause","Sitisha","إيقاف مؤقت"));status.setText(reciter);});
+            p.setOnPreparedListener(m->{if(player!=m||!resumed)return;ready=true;checkingAudio=false;seek.setMax(m.getDuration());seek.setEnabled(true);play.setEnabled(true);resumePlayback();});
             p.setOnCompletionListener(m->{if(player!=m)return;stop();if(looping){start();return;}if(arabic.containsKey(key(surah,ayah+1))){ayah++;render(true);start();}else render(false);});
             p.setOnErrorListener((m,w,e)->{if(player==m){stop();render(false);status.setText(l("Audio could not be played.","Sauti haikuweza kuchezwa.","تعذر تشغيل الصوت."));}return true;});p.prepareAsync();
         }catch(Exception e){stop();render(false);status.setText(l("Audio unavailable.","Sauti haipatikani.","الصوت غير متاح."));}
     }
-    private void stop(){generation++;ready=false;if(player!=null){player.release();player=null;}seek.setEnabled(false);seek.setProgress(0);play.setText(l("Play","Cheza","تشغيل"));play.setEnabled(tracks.containsKey(current()));}
+    private void stop(){generation++;ready=false;checkingAudio=false;dragging=false;focus.release();if(player!=null){MediaPlayer old=player;player=null;old.release();}seek.setEnabled(false);seek.setProgress(0);play.setText(l("Play","Cheza","تشغيل"));play.setEnabled(tracks.containsKey(current()));}
     private final Runnable ticker=new Runnable(){public void run(){if(!resumed)return;if(ready&&player!=null&&!dragging)seek.setProgress(player.getCurrentPosition());handler.postDelayed(this,250);}};
     @Override protected void onStart(){super.onStart();resumed=true;handler.post(ticker);}
     @Override protected void onStop(){resumed=false;handler.removeCallbacks(ticker);stop();super.onStop();}

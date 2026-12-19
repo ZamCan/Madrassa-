@@ -51,7 +51,8 @@ public final class SalahAlarmScheduler {
         cancelDay(context, date);
 
         List<PrayerTime> schedule =
-                PrayerTimesCalculator.calculate(date, location);
+                PrayerTimesCalculator.calculate(date, location,
+                        new AdhanSettingsStore(context).load().calculationSettings);
 
         int offsetSeconds = (int) Math.round(
                 location.utcOffsetHours * 3600.0
