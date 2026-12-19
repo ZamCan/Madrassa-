@@ -25,6 +25,7 @@ public final class QuranAudioLibraryActivity extends Activity {
     }
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        player.setOnStoppedListener(this::clearActive);
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(getColor(R.color.edunoor_background));
         LinearLayout root = new LinearLayout(this);
@@ -59,10 +60,10 @@ public final class QuranAudioLibraryActivity extends Activity {
                     root.addView(row,params);
                     row.setOnClickListener(v -> {
                         if (player.isPlaying(file)) {
-                            player.stop(); row.setText(row.getText().toString().replace("■","▶"));
+                            player.stop();
                         } else if (player.play(this,file)) {
-                            if (active != null) active.setSelected(false);
                             active=row; row.setSelected(true);
+                            row.setText(row.getText().toString().replace("▶","■"));
                         } else {
                             android.widget.Toast.makeText(this,"Audio unavailable",android.widget.Toast.LENGTH_SHORT).show();
                         }
@@ -74,6 +75,12 @@ public final class QuranAudioLibraryActivity extends Activity {
         }
         scroll.addView(root);
         setContentView(scroll);
+    }
+    private void clearActive() {
+        if (active == null) return;
+        active.setSelected(false);
+        active.setText(active.getText().toString().replace("■","▶"));
+        active = null;
     }
     @Override protected void onStop() { player.release(); super.onStop(); }
 }

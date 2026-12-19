@@ -49,6 +49,7 @@ import java.util.Locale;
 public final class IslamicToolsActivity extends Activity {
 
     private static final int REQUEST_LOCATION = 71;
+    private static final int REQUEST_REMINDER_NOTIFICATION = 72;
     private SensorManager compassSensors;
     private Sensor rotationSensor;
     private QiblaCompassView compassView;
@@ -296,6 +297,12 @@ public final class IslamicToolsActivity extends Activity {
                 getColor(R.color.edunoor_muted),
                 false
         );
+        String locale = LanguageManager.getLanguage(this);
+        notice.append("\n" + ("ar".equals(locale)
+                ? "قد يظهر تذكير نصي فقط عند عدم توفر صوت محلي."
+                : "en".equals(locale)
+                ? "A text notification may be used when offline speech is unavailable."
+                : "Arifa ya maandishi inaweza kutumika ikiwa sauti ya ndani haipatikani."));
         notice.setPadding(0, dp(4), 0, dp(8));
         card.addView(notice);
 
@@ -501,6 +508,14 @@ public final class IslamicToolsActivity extends Activity {
         settingsStore.save(settings);
         if (enabled) {
             locationStore.save(location);
+            // Reminders are opt-in. On recent Android versions a neutral
+            // notification is the fallback when background speech is denied.
+            if (android.os.Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        REQUEST_REMINDER_NOTIFICATION);
+            }
         }
 
         if (!enabled) {
