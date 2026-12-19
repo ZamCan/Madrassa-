@@ -5,8 +5,10 @@ import json
 from pathlib import Path
 import numpy as np
 from acoustic_baseline import (
-    SEQUENCE_ENGINE, SPLITS, digest_file, read_audio, validate_manifest,
+    SEQUENCE_ENGINE, SPLITS, CALIBRATED_SPLITS, digest_file, read_audio, validate_manifest,
 )
+
+from confidence_gate import verify_exact_gate, exact_selective_metrics
 
 BLANK = 0
 VERSION = "context-log-band-ctc-mlp-v2"
@@ -112,6 +114,36 @@ def edit_distance(a, b):
     return prev[-1]
 
 
+def alignment_counts(reference, observed):
+    """Minimum-edit token comparison; not time alignment or pronunciation grading."""
+    rows=[[(i,0,0) for i in range(len(observed)+1)]]
+    for i, token in enumerate(reference,1):
+        row=[(0,i,0)]
+        for j, other in enumerate(observed,1):
+            ins,delete,sub=rows[-1][j-1]
+            diag=(ins,delete,sub+int(token!=other))
+            ins,delete,sub=row[-1]
+            insertion=(ins+1,delete,sub)
+            ins,delete,sub=rows[-1][j]
+            deletion=(ins,delete+1,sub)
+            row.append(min((diag,insertion,deletion),key=sum))
+        rows.append(row)
+    return dict(zip(("insertions","deletions","substitutions"),rows[-1][-1]))
+
+
+def sequence_scores(records, params):
+    """Score entire nonempty beam hypothesis using exact CTC path probability."""
+    scores, exact = [], []
+    for x, target in records:
+        _, logits = forward(x,params)
+        pred=beam_decode(logits)
+        # Empty hypotheses are never accepted, even if the blank path is likely.
+        score=float(np.exp(-ctc_loss_gradient(logits,pred)[0])) if pred else 0.
+        scores.append(min(1.,score))
+        exact.append(pred==target)
+    return scores,exact
+
+
 def frame_features(path):
     audio = read_audio(path)
     frames = np.lib.stride_tricks.sliding_window_view(audio, 400)[::160]
@@ -134,11 +166,15 @@ def forward(x, params):
 def evaluate(records, params, *, beam=False):
     total_error, total_tokens, exact, loss = 0, 0, 0, 0.
     repeats = [0, 0]
+    edits = {"insertions":0,"deletions":0,"substitutions":0}
     for x, target in records:
         _, logits = forward(x, params)
         pred = beam_decode(logits) if beam else greedy_decode(logits)
         nll, _ = ctc_loss_gradient(logits, target)
-        total_error += edit_distance(target, pred)
+        counts=alignment_counts(target,pred)
+        for kind,count in counts.items():
+            edits[kind]+=count
+        total_error += sum(counts.values())
         total_tokens += len(target)
         exact += pred == target
         loss += nll
@@ -148,19 +184,19 @@ def evaluate(records, params, *, beam=False):
     return {"clips": len(records), "reference_tokens": total_tokens,
             "token_error_rate": total_error / total_tokens,
             "sequence_exact_match": exact / len(records),
-            "mean_ctc_nll": loss / len(records),
+            "mean_ctc_nll": loss / len(records), "alignment_counts":edits,
             "repeated_token_exact": repeats[0], "repeated_token_clips": repeats[1]}
 
 
 def train(manifest: Path, audio_root: Path, output: Path, *, synthetic: bool,
           epochs: int = 35, seed: int = 42, learning_rate: float = .005,
-          evaluate_test: bool = False):
+          evaluate_test: bool = False, calibrate: bool = False):
     if output.exists():
         raise ValueError("Output already exists; use a new run directory")
     if not 1 <= epochs <= 1000 or not 0 < learning_rate <= .2:
         raise ValueError("Invalid training configuration")
     clips = validate_manifest(manifest, audio_root, synthetic=synthetic,
-                              engines=(SEQUENCE_ENGINE,))
+                              engines=(SEQUENCE_ENGINE,), require_calibration=calibrate)
     labels = ["__blank__"] + sorted({t for c in clips if c.split == "train" for t in c.tokens})
     label_ids = {label: i for i, label in enumerate(labels)}
 
@@ -232,12 +268,23 @@ def train(manifest: Path, audio_root: Path, output: Path, *, synthetic: bool,
         "train": evaluate(train_data,best), "test": None, "history": history,
         "limitations": ["Experimental frame MLP/CTC with greedy/prefix beam decoding, no acoustic language model",
                         "No calibrated confidence, independent real-recitation or device validation"],
-        "speakers":{s:len({c.speaker_id for c in clips if c.split==s}) for s in SPLITS},
+        "speakers":{s:len({c.speaker_id for c in clips if c.split==s}) for s in (CALIBRATED_SPLITS if calibrate else SPLITS)},
     }
+    if calibrate:
+        cal_data=norm(data("calibration"))
+        scores,exact=sequence_scores(cal_data,best)
+        speakers=[c.speaker_id for c in clips if c.split=="calibration"]
+        gate=verify_exact_gate(scores,exact,speakers)
+        report["confidence_experiment"]={**gate,"score":"whole-hypothesis CTC probability; not calibrated posterior"}
     if evaluate_test:
         test_data=norm(data("test"))
         report["test"]=evaluate(test_data,best)
         report["test_beam"]=evaluate(test_data,best,beam=True)
+        if calibrate:
+            scores,exact=sequence_scores(test_data,best)
+            speakers=[c.speaker_id for c in clips if c.split=="test"]
+            report["confidence_experiment"]["test_selective"]=exact_selective_metrics(
+                scores,exact,speakers,gate["threshold"])
     (output/"metrics.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
 
@@ -257,7 +304,7 @@ def main():
     a=parser.parse_args()
     result=train(a.manifest,a.audio_root,a.output,synthetic=a.synthetic,
                  epochs=a.epochs,seed=a.seed,learning_rate=a.learning_rate,
-                 evaluate_test=a.evaluate_test)
+                 evaluate_test=a.evaluate_test,calibrate=a.calibrate)
     print(json.dumps({k:v for k,v in result.items() if k!="history"},indent=2))
 
 if __name__=="__main__":

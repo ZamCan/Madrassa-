@@ -1,6 +1,6 @@
 # EduNoor Neuro — integration and Deepnote execution
 
-**Status:** Main-based integration candidate. Local evidence exists (29 tests on the exact Neuro source from commit e71046582ca1623a5ddea78ec5aae018092609f8; two artificial-tone CTC runs). Deepnote MCP authorization was blocked; no hosted project or hosted run has been created or verified. No real recitation data, released model, public app, or Android integration is claimed.
+**Status (2026-12-19):** The coordinated research notebook was repaired and executed locally (35 passing tests, two complete three-track runs; see [Stage 3](../NEURO_STAGE_3.md)). Deepnote MCP returned HTTP 403 (workspace plan lacks API v2); no hosted run or project sync is verified. No real recitation data, released model, public app, or Android integration is claimed.
 
 ## Boundaries and network flow
 
@@ -17,7 +17,7 @@
 
 Flow: GitHub pinned source -> private ingestion and speaker-disjoint validation -> three independent model tracks -> frozen evaluation and independent calibration -> private candidate artifacts -> review-gated release registry -> offline Android runtime. Feedback returns only as authorized reviewed labels and aggregate error metrics, never implicit training data. External sites may link to a verified release status summary but do not receive recordings, credentials, learner records or unrestricted model endpoints. No external Site was identified in the accessible Site inventory; no external site was edited or connected.
 
-The branch does not take older Android UI, Gradle/ONNX dependency changes or earlier Android assets from the historical neuro-foundation branch. Those changes require separate build and physical device verification against current main. The Python research tree is isolated and leaves the existing Android, backend and database unchanged.
+The branch does not take older Android UI, Gradle/ONNX dependency changes or earlier Android assets from the historical neuro-foundation branch. Those changes require separate build and physical device verification against current main. The Python research tree is isolated. The only Android change in this integration is a narrow resource-string apostrophe correction for the pre-existing compilation failure; backend and database are unchanged.
 
 ## Deepnote connection checklist
 
@@ -28,4 +28,4 @@ The branch does not take older Android UI, Gradle/ONNX dependency changes or ear
 5. For real data, follow ACOUSTIC_BASELINE.md and NEURO_STAGE_2.md. Do not import Quran Foundation material. Collect reviewed source rights and consent, original-recording groups, speaker-disjoint splits, qualified Tajweed annotations and permitted-use evidence. Freeze test/calibration sets before training; never publish real checkpoints without independent review.
 6. Compare Deepnote results to local results; record code SHA, environment, manifest hash, run ID, held-out results, and limitations. Keep Android release disabled pending calibrated real data, ONNX export and parity tests, APK builds, device checks and scholarly review. Report failures honestly.
 
-This notebook template is a reproducible handoff, not a live Deepnote sync. Do not mark the cloud gate passed until a real hosted run completes with recorded outputs.
+This notebook template is a locally executed, reproducible handoff, not a live Deepnote sync. The implemented local runner (training/neuro_flow.py) validates one four-way split manifest across all tracks, verifies three independent candidate hashes, and writes a release-ineligible aggregate envelope only after every track completes. The online transport/release layer remains gated. Do not mark the cloud gate passed until a real hosted run completes with recorded outputs.

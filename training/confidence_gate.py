@@ -55,27 +55,40 @@ def selective_metrics(prob, truth, speakers, threshold):
     """No row-level independence assumption; aggregate errors by speaker."""
     truth=np.asarray(truth)
     prob=np.asarray(prob)
+    if prob.ndim != 2 or len(prob) != len(truth) or not np.isfinite(prob).all():
+        raise ValueError("Invalid probability records")
+    return exact_selective_metrics(prob.max(1), prob.argmax(1)==truth, speakers, threshold)
+
+
+def exact_selective_metrics(scores, exact, speakers, threshold):
+    """Apply an unchanged threshold to whole-record confidence and correctness."""
+    scores=np.asarray(scores,dtype=float)
+    exact=np.asarray(exact,dtype=bool)
     speakers=np.asarray(speakers)
-    if len(truth)==0 or len(prob)!=len(truth) or len(speakers)!=len(truth):
-        raise ValueError("Mismatched evaluation records")
-    accept=np.zeros(len(truth),dtype=bool) if threshold is None else prob.max(1)>=threshold
-    wrong=prob.argmax(1)!=truth
+    if (scores.ndim!=1 or exact.shape!=scores.shape or speakers.shape!=scores.shape
+        or not len(scores) or not np.isfinite(scores).all()
+        or np.any((scores<0)|(scores>1))):
+        raise ValueError("Invalid exact-match confidence records")
+    if threshold is not None and not .5 <= threshold <= 1:
+        raise ValueError("Invalid threshold")
+    accept=np.zeros(len(scores),dtype=bool) if threshold is None else scores>=threshold
+    wrong=~exact
     accepted_speakers=np.unique(speakers[accept])
     failed=sum(bool(np.any(wrong & accept & (speakers==s))) for s in accepted_speakers)
     n=len(accepted_speakers)
-    return {"samples":int(len(truth)), "accepted":int(accept.sum()),
+    return {"samples":int(len(scores)), "accepted":int(accept.sum()),
             "coverage":float(accept.mean()),"accepted_errors":int((wrong&accept).sum()),
             "accepted_clip_accuracy":float(1-wrong[accept].mean()) if accept.any() else None,
             "accepted_speakers":n,"accepted_speakers_with_error":failed,
             "speaker_error_upper_95":binomial_upper(failed,n) if n else None}
 
 
-def verify_gate(logits, truth, speakers, *, temperature, proposed_threshold=.95,
-                max_speaker_error=.10, min_speakers=30):
-    """Evaluate a preregistered threshold once; fail closed when evidence is weak."""
+def verify_exact_gate(scores, exact, speakers, *, proposed_threshold=.95,
+                      max_speaker_error=.10, min_speakers=30):
+    """Frozen speaker-level exact-match gate, separate from model selection."""
     if not .5 <= proposed_threshold <= 1 or not 0 < max_speaker_error < 1 or min_speakers < 1:
         raise ValueError("Invalid gate policy")
-    report=selective_metrics(probabilities(logits,temperature),truth,speakers,proposed_threshold)
+    report=exact_selective_metrics(scores,exact,speakers,proposed_threshold)
     passed=(report["accepted_speakers"]>=min_speakers
             and report["speaker_error_upper_95"] is not None
             and report["speaker_error_upper_95"]<=max_speaker_error)
@@ -83,3 +96,12 @@ def verify_gate(logits, truth, speakers, *, temperature, proposed_threshold=.95,
             "proposed_threshold":proposed_threshold,"max_speaker_error":max_speaker_error,
             "min_accepted_speakers":min_speakers,"calibration":report,
             "release_eligible":False}
+
+
+def verify_gate(logits, truth, speakers, *, temperature, proposed_threshold=.95,
+                max_speaker_error=.10, min_speakers=30):
+    """Evaluate a preregistered threshold once; fail closed when evidence is weak."""
+    prob=probabilities(logits,temperature)
+    return verify_exact_gate(prob.max(1),prob.argmax(1)==np.asarray(truth),speakers,
+                             proposed_threshold=proposed_threshold,
+                             max_speaker_error=max_speaker_error,min_speakers=min_speakers)

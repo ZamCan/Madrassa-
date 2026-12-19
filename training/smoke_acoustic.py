@@ -12,9 +12,9 @@ import numpy as np
 from acoustic_baseline import RATE, ENGINES, SPLITS, CALIBRATED_SPLITS, digest_file, run
 
 
-def generate(root: Path, *, calibrate: bool = False) -> Path:
+def generate(root: Path, *, calibrate: bool = False, seed: int = 827) -> Path:
     root.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(827)
+    rng = np.random.default_rng(seed)
     records = []
     for engine_index, engine in enumerate(ENGINES):
         for split in (CALIBRATED_SPLITS if calibrate else SPLITS):

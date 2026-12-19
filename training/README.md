@@ -9,3 +9,11 @@ See [ACOUSTIC_BASELINE.md](ACOUSTIC_BASELINE.md) for the independent recitation-
 ## Stage 2
 
 See [NEURO_STAGE_2.md](NEURO_STAGE_2.md) for ordered CTC sequence recognition, independent calibration speakers, fail-closed selective prediction, source-recording grouping, 29 passing tests and two reproducible synthetic CTC runs. Real recitation and Tajweed data remain gated by independent rights and annotation review.
+
+## Stage 3: coordinated engine research
+See [NEURO_STAGE_3.md](NEURO_STAGE_3.md) for the 35-test validation, two fresh
+synthetic-only coordinated runs, token alignment, independent whole-sequence
+confidence gate, and source/checkpoint-verified run envelope.
+Execute the repaired [notebook](deepnote/Neuro_Training.ipynb) with
+`python training/check_notebook.py` from the repository root (pinned NumPy
+2.3.5). None of these candidates is eligible for deployment.

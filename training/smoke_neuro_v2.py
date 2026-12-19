@@ -5,17 +5,17 @@ import tempfile
 from pathlib import Path
 import wave
 import numpy as np
-from acoustic_baseline import RATE, SPLITS, SEQUENCE_ENGINE, digest_file, run
+from acoustic_baseline import RATE, SPLITS, CALIBRATED_SPLITS, SEQUENCE_ENGINE, digest_file, run
 from sequence_ctc import train
 from smoke_acoustic import generate as generate_clips
 
 PATTERNS = ((0,1),(1,0),(0,0),(1,1),(0,1,0),(1,0,1),(0,0,1),(1,1,0))
 
-def generate_sequences(root: Path, *, seed: int=729):
+def generate_sequences(root: Path, *, seed: int=729, calibrate: bool=False):
     root.mkdir(parents=True)
     rng=np.random.default_rng(seed)
     rows=[]
-    for split in SPLITS:
+    for split in (CALIBRATED_SPLITS if calibrate else SPLITS):
         for sp in range(6 if split=="train" else 3):
             speaker=f"sequence-{split}-{sp}"
             for idx,pattern in enumerate(PATTERNS):

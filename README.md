@@ -59,4 +59,4 @@ second Android device before the next major stage is called complete.
 
 ## Neuro research (experimental only)
 
-The isolated [training research tree](training/README.md) contains independently trained clip and sequence prototypes, synthetic verification and strict rights/validation gates. The [Deepnote integration handoff](training/deepnote/INTEGRATION.md) includes a portable notebook; hosted access and real-data training are pending. No model is enabled in Android and no production claim is made.
+The isolated [training research tree](training/README.md) contains independently trained clip and sequence prototypes, a coordinated synthetic-only research runner with a shared validated manifest and checksum-verified evidence, and strict rights/validation gates. See the [Stage 3 evidence](training/NEURO_STAGE_3.md). The [Deepnote integration handoff](training/deepnote/INTEGRATION.md) includes a portable notebook; hosted access and real-data training are pending. No model is enabled in Android and no production claim is made.
