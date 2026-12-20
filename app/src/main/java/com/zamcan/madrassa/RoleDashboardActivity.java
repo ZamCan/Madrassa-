@@ -545,7 +545,10 @@ public final class RoleDashboardActivity extends Activity {
             ));
         }
 
-        if (snapshot.ustadh) addSummary(snapshot);
+        if (snapshot.ustadh) {
+            addSummary(snapshot);
+            EduNoorCard.section(content, R.string.nav_records);
+        }
 
         if (snapshot.ustadh) {
             addAction(
@@ -587,6 +590,7 @@ public final class RoleDashboardActivity extends Activity {
             renderParentActions(snapshot);
         }
 
+        EduNoorCard.section(content, R.string.nav_tools);
         addAction(
                 getString(R.string.dashboard_salah_qibla),
                 getString(R.string.dashboard_salah_subtitle),
@@ -604,6 +608,7 @@ public final class RoleDashboardActivity extends Activity {
                 ))
         );
 
+        EduNoorCard.section(content, R.string.nav_accounts);
         addAction(getString(R.string.manage_contact), getString(R.string.manage_contact_detail),
                 this::showSchoolContact);
 
@@ -974,13 +979,12 @@ public final class RoleDashboardActivity extends Activity {
                 this,
                 "",
                 title,
-                subtitle,
+                title.equals(getString(R.string.dashboard_progress)) ? subtitle : "",
                 "›"
         );
         card.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams params =
                 new LinearLayout.LayoutParams(-1, -2);
-        params.topMargin = dp(8);
         content.addView(card, params);
     }
 

@@ -5,6 +5,8 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.view.View;
+import android.view.MotionEvent;
+import com.zamcan.madrassa.domain.salah.CompassHeading;
 import com.zamcan.madrassa.R;
 
 /** Native compass dial and Qibla pointer share the current true-north sensor heading. */
@@ -15,6 +17,45 @@ public final class QiblaCompassView extends View {
     private double bearing = Double.NaN;
     private double heading;
     private boolean reliable;
+    private float lastAngle;
+    private boolean dragged;
+    public interface OnRotate { void rotate(float degrees); }
+    private OnRotate onRotate;
+    public void setOnRotate(OnRotate listener) { onRotate = listener; }
+    public float heading() { return (float) heading; }
+
+    @Override public boolean onTouchEvent(MotionEvent event) {
+        float x = event.getX() - getWidth() / 2f, y = event.getY() - getHeight() / 2f;
+        float radius = Math.min(getWidth(),getHeight()) * .46f;
+        float angle = (float) Math.toDegrees(Math.atan2(y,x));
+        double distance = Math.hypot(x,y);
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                if (onRotate == null || distance > radius || distance < radius * .15f) return false;
+                lastAngle = angle;
+                dragged = false;
+                getParent().requestDisallowInterceptTouchEvent(true);
+                return true;
+            case MotionEvent.ACTION_MOVE:
+                if (distance < radius * .15f) { lastAngle = Float.NaN; return true; }
+                if (!Float.isFinite(lastAngle)) { lastAngle = angle; return true; }
+                if (!dragged && Math.abs(CompassHeading.delta(lastAngle, angle)) < 2) return true;
+                dragged = true;
+                onRotate.rotate(CompassHeading.drag(heading(), lastAngle, angle));
+                lastAngle = angle;
+                return true;
+            case MotionEvent.ACTION_UP:
+                if (!dragged) performClick();
+                getParent().requestDisallowInterceptTouchEvent(false);
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                getParent().requestDisallowInterceptTouchEvent(false);
+                return true;
+            default: return true;
+        }
+    }
+
+    @Override public boolean performClick() { super.performClick(); return true; }
 
     public QiblaCompassView(Context context) {
         super(context);
@@ -25,7 +66,9 @@ public final class QiblaCompassView extends View {
     public void setBearing(double degrees) { bearing = degrees; invalidate(); }
 
     public void setHeading(double degrees, boolean accurate) {
-        if (accurate) heading = degrees;
+        // Accuracy controls the warning and tint, never whether a valid sample moves.
+        if (!Double.isFinite(degrees)) return;
+        heading = degrees;
         reliable = accurate;
         invalidate();
     }
@@ -41,6 +84,10 @@ public final class QiblaCompassView extends View {
         paint.setStrokeWidth(r * .012f);
         paint.setColor(getContext().getColor(R.color.edunoor_gold_deep));
         canvas.drawCircle(x, y, r, paint);
+        paint.setColor(getContext().getColor(R.color.edunoor_emerald_primary));
+        paint.setStrokeWidth(r * .035f);
+        canvas.drawLine(x, y - r * 1.06f, x, y - r * .97f, paint);
+        paint.setStrokeWidth(r * .012f);
         canvas.save();
         canvas.rotate((float)-heading, x, y);
         for (int tick = 0; tick < 72; tick++) {
@@ -62,7 +109,7 @@ public final class QiblaCompassView extends View {
             canvas.save();
             canvas.rotate((float)(bearing - heading), x, y);
             paint.setColor(getContext().getColor(R.color.edunoor_gold_deep));
-            paint.setAlpha(reliable ? 255 : 100);
+            paint.setAlpha(reliable ? 255 : 165);
             pointer.reset();
             pointer.moveTo(x, y - r * .57f);
             pointer.lineTo(x + r * .16f, y + r * .18f);

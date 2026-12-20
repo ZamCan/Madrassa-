@@ -20,6 +20,9 @@ public final class RecitationQueue {
     }
     public int index() { return index; }
     public int chapter() { return chapterOf(index); }
+    public boolean completed(boolean repeat) {
+        return repeat || advance(false);
+    }
     public boolean advance(boolean userRequested) {
         if (!userRequested && !continuous) return false;
         int next = chapters ? starts[chapter()] + counts[chapter()] : index + 1;

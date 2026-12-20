@@ -20,7 +20,7 @@ public final class QuranPlaybackService extends Service {
     public static final String PAUSE = "com.zamcan.madrassa.QURAN_PAUSE";
     public static final String RESUME = "com.zamcan.madrassa.QURAN_RESUME";
     public static final String STOP = "com.zamcan.madrassa.QURAN_STOP";
-    private static final String NEXT = "com.zamcan.madrassa.QURAN_NEXT", PREVIOUS = "com.zamcan.madrassa.QURAN_PREVIOUS";
+    public static final String NEXT = "com.zamcan.madrassa.QURAN_NEXT", PREVIOUS = "com.zamcan.madrassa.QURAN_PREVIOUS";
     private static final String CHANNEL = "edunoor_quran_media";
     private static final int NOTIFICATION = 631;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -29,7 +29,7 @@ public final class QuranPlaybackService extends Service {
     private final LocalBinder binder = new LocalBinder();
     private final Runnable pauseTimeout = () -> end(0);
     private static QuranPlaybackService instance;
-    private boolean loading;
+    private boolean loading, repeat;
     private QuranCorpus corpus;
     private PublishedTranslation translation;
     private RecitationQueue queue;
@@ -52,11 +52,12 @@ public final class QuranPlaybackService extends Service {
     private long speechRequest;
     public interface Listener { void changed(Snapshot state); }
     public static final class Snapshot {
-        public final boolean active, paused, preparing, translating, recording;
+        public final boolean active, paused, preparing, translating, recording, repeat;
         public final int index, position, duration, error;
         public final String language;
         Snapshot(boolean active, boolean paused, boolean preparing, boolean translating, boolean recording,
-                 int index, int position, int duration, int error, String language) {
+                 int index, int position, int duration, int error, String language, boolean repeat) {
+            this.repeat=repeat;
             this.active=active; this.paused=paused; this.preparing=preparing; this.translating=translating;
             this.recording=recording; this.index=index; this.position=position; this.duration=duration;
             this.error=error; this.language=language;
@@ -66,11 +67,14 @@ public final class QuranPlaybackService extends Service {
         public void add(Listener listener) { listeners.add(listener); listener.changed(snapshot()); }
         public void remove(Listener listener) { listeners.remove(listener); }
         public Snapshot state() { return snapshot(); }
+        public void repeat(boolean enabled) {
+            if (loading || queue != null) { repeat = enabled; publish(); }
+        }
         public void seek(int milliseconds) { if(prepared && player!=null && !translating){player.seekTo(Math.max(0,Math.min(milliseconds,player.getDuration())));publish();} }
     }
-    public static void start(Context context, int index, boolean follow, boolean recording, boolean network, String language, String recordingLanguage) {
+    public static void start(Context context, int index, boolean follow, boolean recording, boolean network, String language, String recordingLanguage, boolean repeat) {
         context.startForegroundService(new Intent(context, QuranPlaybackService.class).setAction(PLAY)
-                .putExtra("index", index).putExtra("follow", follow).putExtra("recording", recording)
+                .putExtra("repeat",repeat).putExtra("index", index).putExtra("follow", follow).putExtra("recording", recording)
                 .putExtra("network", network).putExtra("language", language).putExtra("recordingLanguage",recordingLanguage));
     }
     public static void stop(Context context) {
@@ -134,6 +138,7 @@ public final class QuranPlaybackService extends Service {
         releasePlayer(); stopSpeech(); main.removeCallbacks(pauseTimeout);
         loading=true; error = 0; paused = false; queue = null;
         reciter=Reciter.current(this);
+        repeat=intent.getBooleanExtra("repeat",false);
         remaining=Math.min(3,Math.max(1,intent.getIntExtra("repetitions",1)));
         recording = intent.getBooleanExtra("recording", false);
         recordedLanguage="sw".equals(intent.getStringExtra("recordingLanguage"))?"sw":"en";
@@ -153,7 +158,7 @@ public final class QuranPlaybackService extends Service {
                 RecitationQueue plan = new RecitationQueue(starts, counts, index, chapterAudio, follow);
                 main.post(() -> {
                     if (destroyed || token != generation) return;
-                    boolean wait=paused; corpus=loaded; translation=meaning; queue=plan; prepareCurrent(); if(wait)pause();
+                    corpus=loaded; translation=meaning; queue=plan; prepareCurrent();
                 });
             } catch (Exception failure) { main.post(() -> { if (!destroyed && token==generation) end(R.string.quran_audio_failed); }); }
         });
@@ -161,7 +166,7 @@ public final class QuranPlaybackService extends Service {
     private void prepareCurrent() {
         if (queue == null || destroyed) return;
         loading=false; ++generation; final int token=generation;
-        releasePlayer(); stopSpeech(); paused=false;
+        releasePlayer(); stopSpeech();
         MediaPlayer next = new MediaPlayer(); player=next;
         try {
             next.setAudioAttributes(attributes()); next.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
@@ -204,11 +209,19 @@ public final class QuranPlaybackService extends Service {
             next.prepareAsync(); publish();
         } catch (Exception unavailable) { end(R.string.quran_audio_failed); }
     }
-    private void advance() { if(queue != null && --remaining>0) { prepareCurrent(); return; } if (queue != null && queue.advance(false)) prepareCurrent(); else end(0); }
-    private void skip(boolean previous) {
-        if (queue == null) { end(0); return; }
-        if (previous ? queue.previous() : queue.advance(true)) prepareCurrent();
+    private void advance() {
+        if (queue == null) return;
+        if (remaining > 1) { remaining--; prepareCurrent(); return; }
+        if (queue.completed(repeat)) prepareCurrent();
         else end(0);
+    }
+    private void skip(boolean previous) {
+        if (queue == null) { if (!loading) end(0); return; }
+        if (previous ? queue.previous() : queue.advance(true)) {
+            remaining = 1;
+            // prepareCurrent preserves pause, including when skipping from the lock screen.
+            prepareCurrent();
+        }
     }
     private boolean gainFocus() { return audio.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED; }
     private void pause() {
@@ -226,6 +239,7 @@ public final class QuranPlaybackService extends Service {
         main.removeCallbacks(pauseTimeout); main.postDelayed(pauseTimeout,120000); publish();
     }
     private void resume() {
+        if (loading) { paused=false; main.removeCallbacks(pauseTimeout); publish(); return; }
         if (queue==null) { end(0); return; }
         if (!gainFocus()) { end(R.string.quran_audio_failed); return; }
         main.removeCallbacks(pauseTimeout); paused=false;
@@ -278,7 +292,7 @@ public final class QuranPlaybackService extends Service {
     private Snapshot snapshot() {
         int position=0,duration=0;
         try { if (prepared && player!=null) { position=player.getCurrentPosition(); duration=player.getDuration(); } } catch (RuntimeException ignored) { }
-        return new Snapshot(queue!=null || loading,paused,!prepared,translating,recording,queue==null?-1:queue.index(),position,duration,error,language);
+        return new Snapshot(queue!=null || loading,paused,!prepared,translating,recording,queue==null?-1:queue.index(),position,duration,error,language,repeat);
     }
     private void publish() {
         Snapshot state=snapshot();

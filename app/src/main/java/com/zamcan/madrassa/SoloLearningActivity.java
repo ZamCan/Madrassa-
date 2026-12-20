@@ -48,93 +48,133 @@ public final class SoloLearningActivity extends Activity {
         title.setGravity(Gravity.CENTER);
         title.setTextColor(getColor(R.color.edunoor_walnut));
         title.setTextSize(21);
-        title.setText(R.string.solo_learning_title);
+        title.setText(R.string.nav_study);
         title.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         root.addView(header);
 
+        android.widget.EditText search = new android.widget.EditText(this);
+        search.setHint(R.string.nav_find);
+        search.setTextSize(16);
+        search.setTextColor(getColor(R.color.edunoor_walnut));
+        search.setHintTextColor(getColor(R.color.edunoor_muted));
+        search.setSingleLine();
+        search.setMinHeight(dp(48));
+        search.setBackgroundResource(R.drawable.edunoor_canvas);
+        search.setPaddingRelative(dp(14),dp(8),dp(10),dp(8));
+        search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        root.addView(search);
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+                | android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+
+        LinearLayout tabs = new LinearLayout(this);
+        tabs.setBaselineAligned(false);
+        tabs.setPadding(0,dp(8),0,dp(6));
+        root.addView(tabs);
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
-        body.setPadding(0, dp(10), 0, dp(10));
         android.widget.ScrollView shelf = new android.widget.ScrollView(this);
-        shelf.setFillViewport(true);
-        shelf.setVerticalScrollBarEnabled(false);
         shelf.addView(body, new android.widget.ScrollView.LayoutParams(-1, -2));
         root.addView(shelf, new LinearLayout.LayoutParams(-1, 0, 1));
-
-        LinearLayout tabs=new LinearLayout(this);
-        tabs.setBaselineAligned(false);
-        root.addView(tabs,1);
-        int[] sections={R.string.study_practice,R.string.study_listen,R.string.study_library};
-        for(int i=0;i<sections.length;i++){
+        int[] sections = {R.string.nav_practice,R.string.nav_listen,R.string.nav_library};
+        for (int i=0; i<sections.length; i++) {
             final int tab=i;
             TextView choice=EduNoorButton.secondary(this,getString(sections[i]));
-            choice.setMinHeight(dp(48));
-            choice.setOnClickListener(v->{getPreferences(0).edit().putInt("tab",tab).apply();showShelf(body,tabs,tab);shelf.scrollTo(0,0);});
+            choice.setOnClickListener(v -> {
+                getPreferences(0).edit().putInt("tab",tab).apply();
+                search.setText("");
+                search.clearFocus();
+            });
             tabs.addView(choice,new LinearLayout.LayoutParams(0,-2,1));
         }
-        showShelf(body,tabs,getPreferences(0).getInt("tab",0));
-
-        LinearLayout tools = new LinearLayout(this);
-        addTool(tools, R.string.solo_qibla, IslamicToolsActivity.SECTION_QIBLA);
-        addTool(tools, R.string.solo_salah, IslamicToolsActivity.SECTION_SALAH);
-        root.addView(tools);
-        TextView reminder = EduNoorButton.secondary(this, getString(R.string.study_reminder));
-        reminder.setOnClickListener(v -> showStudyReminder());
-        root.addView(reminder);
+        buildDirectory();
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
+            public void onTextChanged(CharSequence s,int start,int before,int count) {
+                showShelf(body,tabs,sections,s.toString());
+                shelf.scrollTo(0,0);
+            }
+            public void afterTextChanged(android.text.Editable s) {}
+        });
+        search.setText(state == null ? "" : state.getString("query", ""));
+        directorySearch = search;
         setContentView(root);
     }
 
-    private void showShelf(LinearLayout body,LinearLayout tabs,int tab) {
-        body.removeAllViews();
-        for(int i=0;i<tabs.getChildCount();i++){
-            TextView t=(TextView)tabs.getChildAt(i);
-            t.setSelected(i==tab);
-            t.setTypeface(null,i==tab?android.graphics.Typeface.BOLD:android.graphics.Typeface.NORMAL);
-            t.setTextColor(getColor(i==tab?R.color.edunoor_white:R.color.edunoor_walnut));
-            t.setBackgroundResource(i==tab?R.drawable.quran_study_header:android.R.color.transparent);
-        }
-        if(tab==0){
-        addCard(body, R.drawable.gateway_study, "القرآن الكريم", R.string.solo_quran_detail,
-                () -> startActivity(new Intent(this, QuranReaderActivity.class)));
-        addCard(body, R.drawable.gateway_study, getString(R.string.hifz_practice),
-                R.string.hifz_shelf, () -> startActivity(new Intent(this,
-                        com.zamcan.madrassa.quran.HifzPracticeActivity.class)));
-        addCard(body,R.drawable.solo_hadith_book,getString(R.string.study_sunnah),R.string.study_detail,
-            ()->startActivity(new Intent(this,com.zamcan.madrassa.sources.SunnahActivity.class)));
-        addCard(body,R.drawable.gateway_teacher,getString(R.string.study_teacher),R.string.study_teacher_desc,
-            ()->startActivity(new Intent(this,com.zamcan.madrassa.academic.AcademicClassSessionActivity.class)));
-        addCard(body,R.drawable.solo_fiqh_book,getString(R.string.curriculum_title),R.string.curriculum_intro,
-            ()->startActivity(new Intent(this,com.zamcan.madrassa.solo.CurriculumActivity.class)));
-        addCard(body, R.drawable.solo_wudu_hands, getString(R.string.solo_guides),
-                R.string.solo_guides_detail, this::showGuides);
-        } else if(tab==1){
-        addCard(body, R.drawable.gateway_study, getString(R.string.quran_mp3),
-                R.string.quran_mp3_detail, () -> startActivity(new Intent(this, QuranReaderActivity.class)
-                        .putExtra(QuranReaderActivity.EXTRA_AUDIO, true)));
-        addCard(body, R.drawable.gateway_study, getString(R.string.solo_offline_recitation),
-                R.string.solo_offline_recitation_detail, this::showOfflineRecitation);
-        addCard(body,R.drawable.gateway_study,getString(R.string.study_cinema),R.string.study_cinema_desc,
-            ()->startActivity(new Intent(this,com.zamcan.madrassa.solo.CinematicQuranActivity.class)));
-        addCard(body, R.drawable.gateway_study, getString(R.string.hifz_practice),
-                R.string.hifz_shelf, () -> startActivity(new Intent(this,
-                        com.zamcan.madrassa.quran.HifzPracticeActivity.class)));
-        addCard(body, R.drawable.solo_fiqh_book, getString(R.string.tajwid_resources),
-                R.string.tajwid_resources_detail, this::showTajwidSources);
-        } else {
-        addCard(body, R.drawable.solo_tawheed_book, "أسماء الله الحسنى", R.string.solo_names_detail,
-                this::showNames);
-        addCard(body, R.drawable.solo_hadith_book, getString(R.string.hadith_published),
-                R.string.hadith_source_note, () -> startActivity(new Intent(this,
-                        com.zamcan.madrassa.sources.PublishedHadithActivity.class)));
-        addCard(body, R.drawable.solo_fiqh_book, getString(R.string.solo_books_title),
-                R.string.solo_local_books, this::showBooks);        addCard(body, R.drawable.gateway_study, getString(R.string.mushaf_publisher),
-                R.string.books_source_note, () -> com.zamcan.madrassa.sources.SourcePageActivity.open(
-                        this, "https://qurancomplex.gov.sa/mushaf-printing"));
-        addCard(body, R.drawable.solo_fiqh_book, getString(R.string.tajwid_resources),
-                R.string.tajwid_resources_detail, this::showTajwidSources);
+    private android.widget.EditText directorySearch;
+    @Override protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        state.putString("query",directorySearch.getText().toString());
+    }
+
+    private final List<Entry> directory = new ArrayList<>();
+    private static final class Entry {
+        final int group, icon, title;
+        final String keywords;
+        final Runnable action;
+        Entry(int group, int icon, int title, String keywords, Runnable action) {
+            this.group=group; this.icon=icon; this.title=title; this.keywords=keywords; this.action=action;
         }
     }
+    private void buildDirectory() {
+        int book=R.drawable.ic_noor_book, study=R.drawable.ic_noor_study, audio=R.drawable.ic_noor_listen;
+        directory.add(new Entry(0,book,R.string.nav_read,"quran قرآن",
+                () -> startActivity(new Intent(this,QuranReaderActivity.class))));
+        directory.add(new Entry(0,R.drawable.ic_noor_hifz,R.string.hifz_practice,"hifz حفظ",
+                () -> startActivity(new Intent(this,com.zamcan.madrassa.quran.HifzPracticeActivity.class))));
+        directory.add(new Entry(0,study,R.string.curriculum_title,"",
+                () -> startActivity(new Intent(this,com.zamcan.madrassa.solo.CurriculumActivity.class))));
+        directory.add(new Entry(0,R.drawable.ic_noor_school,R.string.study_teacher,"",
+                () -> startActivity(new Intent(this,com.zamcan.madrassa.academic.AcademicClassSessionActivity.class))));
+        directory.add(new Entry(0,book,R.string.study_sunnah,"hadith حديث",
+                () -> startActivity(new Intent(this,com.zamcan.madrassa.sources.SunnahActivity.class))));
+        directory.add(new Entry(0,study,R.string.solo_guides,"",this::showGuides));
+        directory.add(new Entry(0,R.drawable.ic_noor_calendar,R.string.study_reminder,"",this::showStudyReminder));
+        directory.add(new Entry(1,audio,R.string.nav_audio,"quran mp3 قرآن",
+                () -> startActivity(new Intent(this,QuranReaderActivity.class).putExtra(QuranReaderActivity.EXTRA_AUDIO,true))));
+        directory.add(new Entry(1,study,R.string.study_cinema,"quran قرآن",
+                () -> startActivity(new Intent(this,com.zamcan.madrassa.solo.CinematicQuranActivity.class))));
+        directory.add(new Entry(1,book,R.string.solo_offline_recitation,"",this::showOfflineRecitation));
+        directory.add(new Entry(1,audio,R.string.nav_clips,"mp3",
+                () -> startActivity(new Intent(this,com.zamcan.madrassa.solo.QuranAudioLibraryActivity.class))));
+        directory.add(new Entry(2,book,R.string.tajwid_resources,"tajwid tajweed تجويد",this::showTajwidSources));
+        directory.add(new Entry(2,book,R.string.nav_names,"أسماء الله الحسنى",this::showNames));
+        directory.add(new Entry(2,book,R.string.hadith_published,"hadith حديث",
+                () -> startActivity(new Intent(this,com.zamcan.madrassa.sources.PublishedHadithActivity.class))));
+        directory.add(new Entry(2,R.drawable.ic_noor_folder,R.string.solo_books_title,"pdf",this::showBooks));
+        directory.add(new Entry(2,book,R.string.mushaf_publisher,"quran قرآن",
+                () -> com.zamcan.madrassa.sources.SourcePageActivity.open(this,"https://qurancomplex.gov.sa/mushaf-printing")));
+        directory.add(new Entry(2,R.drawable.ic_noor_compass,R.string.nav_compass,"qibla salah",
+                () -> startActivity(IslamicToolsActivity.openAt(this,IslamicToolsActivity.SECTION_QIBLA))));
+    }
+    private void showShelf(LinearLayout body, LinearLayout tabs, int[] sections, String query) {
+        body.removeAllViews();
+        String filter=key(query);
+        int tab=getPreferences(0).getInt("tab",0);
+        for (int i=0; i<tabs.getChildCount(); i++) {
+            TextView t=(TextView)tabs.getChildAt(i);
+            boolean active=i==tab && filter.isEmpty();
+            t.setSelected(active);
+            t.setTextColor(getColor(active ? R.color.edunoor_white : R.color.edunoor_walnut));
+            t.setBackgroundResource(active ? R.drawable.quran_study_header : android.R.color.transparent);
+        }
+        int last=-1;
+        for (Entry entry:directory) {
+            String title=getString(entry.title);
+            if (filter.isEmpty() ? entry.group!=tab : !key(title+" "+entry.keywords).contains(filter)) continue;
+            if (!filter.isEmpty() && last!=entry.group) EduNoorCard.section(body,sections[entry.group]);
+            last=entry.group;
+            LinearLayout item=EduNoorCard.gateway(this,entry.icon,title,"");
+            item.setOnClickListener(v -> entry.action.run());
+            body.addView(item,new LinearLayout.LayoutParams(-1,-2));
+        }
+        if (last<0) EduNoorCard.section(body,R.string.study_no);
+    }
+    private static String key(String input) {
+        return java.text.Normalizer.normalize(input,java.text.Normalizer.Form.NFD)
+                .toLowerCase(java.util.Locale.ROOT).replaceAll("[\\p{M}’'ـ]","").trim();
+    }
+
     private void tajwidIndex(){
         try{
             String path="tajwid/lessons.json";
@@ -185,20 +225,6 @@ public final class SoloLearningActivity extends Activity {
         dialog.setButton(android.content.DialogInterface.BUTTON_NEUTRAL, getString(R.string.study_reminder_off),
                 (ignored, which) -> com.zamcan.madrassa.quran.StudyReminder.set(this, -1));
         dialog.show();
-    }
-
-    private void addCard(LinearLayout parent, int art, String title, int description, Runnable open) {
-        LinearLayout card = EduNoorCard.gateway(this, art, title, getString(description));
-        card.setOnClickListener(v -> open.run());
-        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(-1, -2);
-        layout.bottomMargin = dp(6);
-        parent.addView(card, layout);
-    }
-
-    private void addTool(LinearLayout row, int title, int section) {
-        TextView button = EduNoorButton.secondary(this, getString(title));
-        button.setOnClickListener(v -> startActivity(IslamicToolsActivity.openAt(this, section)));
-        row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
     }
 
     private void showOfflineRecitation() {

@@ -1,0 +1,32 @@
+<resources>
+    <string name="nav_brand">EduNoor</string>
+    <string name="nav_audio">Qur’an audio</string>
+    <string name="nav_read">Read Qur’an</string>
+    <string name="nav_study">Learn</string>
+    <string name="nav_adhan">Adhan</string>
+    <string name="nav_compass">Prayer and Qibla</string>
+    <string name="nav_practice">Practice</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_listen">Listen</string>
+    <string name="nav_find">Search lessons and tools</string>
+    <string name="nav_names">Names of Allah</string>
+    <string name="nav_clips">Learning clips</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="nav_records">School records</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_students">Students</string>
+    <string name="compass_manual_action">Rotate manually</string>
+    <string name="compass_live_action">Use phone compass</string>
+    <string name="compass_wait">Hold your phone flat, screen up.</string>
+    <string name="compass_low">Approx. %1$d° · Keep flat, away from magnets.</string>
+    <string name="compass_manual">Manual %1$d° · Drag the dial to align with true north.</string>
+    <string name="compass_missing_manual">No compass signal. Manual %1$d° · Align with true north.</string>
+    <string name="player_repeat_off">Repeat this track</string>
+    <string name="player_repeat_on">Turn repeat off</string>
+    <string name="player_back">Previous track</string>
+    <string name="player_forward">Next track</string>
+    <string name="player_play">Play</string>
+    <string name="player_index">Name, number or 2:255</string>
+    <string name="player_jump">Go to verse</string>
+    <string name="player_recording">Recorded meanings</string>
+</resources>

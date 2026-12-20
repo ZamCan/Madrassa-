@@ -73,6 +73,13 @@ public final class IslamicToolsActivity extends Activity {
     private com.zamcan.madrassa.ui.components.QiblaCompassView compassDial;
     private TextView compassStatus;
     private float bearing;
+    private boolean resumed, manual, missing;
+    private int section;
+    private final View[] panels = new View[4];
+    private final TextView[] tabs = new TextView[4];
+    private ScrollView scroll;
+    private TextView city, modeButton;
+    private android.widget.SeekBar manualHeading;
     private boolean exactAlarmAllowed;
 
     private int dp(float value) {
@@ -158,42 +165,44 @@ public final class IslamicToolsActivity extends Activity {
                 LinearLayout.LayoutParams.WRAP_CONTENT
         ));
 
-        TextView intro = text(
-                getString(R.string.islamic_tools_intro),
-                11,
-                getColor(R.color.edunoor_muted),
-                false
-        );
-        LinearLayout.LayoutParams introParams =
-                new LinearLayout.LayoutParams(-1, -2);
-        introParams.topMargin = dp(4);
-        root.addView(intro, introParams);
+        city = EduNoorButton.secondary(this, location.city);
+        city.setOnClickListener(v -> selectSection(3));
+        header.addView(city, new LinearLayout.LayoutParams(0, -2, 1));
 
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setBaselineAligned(false);
+        int[] names = {R.string.solo_qibla, R.string.solo_salah, R.string.nav_adhan, R.string.islamic_location_title};
+        for (int i = 0; i < tabs.length; i++) {
+            int target = i;
+            TextView tab = tabs[i] = EduNoorButton.secondary(this, getString(names[i]));
+            tab.setPadding(dp(2), dp(6), dp(2), dp(6));
+            tab.setMinHeight(dp(48));
+            tab.setOnClickListener(v -> selectSection(target));
+            bar.addView(tab, new LinearLayout.LayoutParams(0,-2,1));
+        }
+        root.addView(bar);
+        scroll = new ScrollView(this);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, dp(12), 0, 0);
-        scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(root);
-
-        buildLocationCard(content);
-        View[] sections = {buildQiblaCard(content), buildPrayerCard(content), buildAdhanCard(content)};
+        content.setPadding(0,dp(10),0,0);
+        scroll.addView(content, new ScrollView.LayoutParams(-1,-2));
+        root.addView(scroll, new LinearLayout.LayoutParams(-1,0,1));
+        panels[0] = buildQiblaCard(content);
+        panels[1] = buildPrayerCard(content);
+        panels[2] = buildAdhanCard(content);
+        panels[3] = buildLocationCard(content);
         buildCalendarCard(content);
-
+        setContentView(root);
         refreshCalculations();
-        int section = getIntent().getIntExtra(EXTRA_SECTION, -1);
-        if (savedInstanceState == null && section >= 0 && section < sections.length) {
-            scroll.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
-                @Override
-                public void onLayoutChange(View view, int left, int top, int right, int bottom,
-                                           int oldLeft, int oldTop, int oldRight, int oldBottom) {
-                    scroll.removeOnLayoutChangeListener(this);
-                    scroll.scrollTo(0, sections[section].getTop());
-                }
-            });
+        int initial = getIntent().getIntExtra(EXTRA_SECTION, SECTION_QIBLA);
+        if (savedInstanceState != null) {
+            initial = savedInstanceState.getInt(EXTRA_SECTION, initial);
+            if (savedInstanceState.getBoolean("manual")) {
+                missing = savedInstanceState.getBoolean("missing");
+                rotateManually(savedInstanceState.getFloat("heading"));
+            }
         }
+        selectSection(initial);
 
         exactAlarmAllowed = canScheduleExactAlarms();
         if (settings.enabled && !rescheduleReminders() && !canScheduleExactAlarms()) {
@@ -211,10 +220,56 @@ public final class IslamicToolsActivity extends Activity {
         boolean allowed = canScheduleExactAlarms();
         if (settings.enabled && allowed != exactAlarmAllowed) rescheduleReminders();
         exactAlarmAllowed = allowed;
-        if (compassSensor != null) {
-            compassStatus.setText(compassSensor.start()
-                    ? R.string.compass_calibrate : R.string.compass_unavailable);
+        resumed = true;
+        updateCompass();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt(EXTRA_SECTION, section);
+        out.putBoolean("manual", manual);
+        out.putBoolean("missing", missing);
+        out.putFloat("heading", compassDial.heading());
+    }
+
+    private void selectSection(int which) {
+        section = which >= 0 && which < panels.length ? which : SECTION_QIBLA;
+        for (int i=0; i<panels.length; i++) {
+            boolean active = section == i;
+            panels[i].setVisibility(active ? View.VISIBLE : View.GONE);
+            tabs[i].setSelected(active);
+            tabs[i].setTextColor(getColor(active ? R.color.edunoor_white : R.color.edunoor_walnut));
+            tabs[i].setBackgroundResource(active ? R.drawable.quran_study_header : android.R.color.transparent);
         }
+        scroll.scrollTo(0,0);
+        updateCompass();
+    }
+
+    private void updateCompass() {
+        compassSensor.stop();
+        if (!resumed || section != SECTION_QIBLA || manual) return;
+        missing = false;
+        manualHeading.setVisibility(View.GONE);
+        modeButton.setText(R.string.compass_manual_action);
+        compassDial.setHeading(compassDial.heading(), false);
+        compassStatus.setText(R.string.compass_wait);
+        if (!compassSensor.start()) sensorUnavailable();
+    }
+
+    private void sensorUnavailable() {
+        missing = true;
+        rotateManually(compassDial.heading());
+    }
+
+    private void rotateManually(float angle) {
+        if (!manual) compassSensor.stop();
+        manual = true;
+        compassDial.setHeading(angle, false);
+        int degrees = Math.round(angle) % 360;
+        manualHeading.setProgress(degrees);
+        manualHeading.setVisibility(View.VISIBLE);
+        modeButton.setText(R.string.compass_live_action);
+        compassStatus.setText(getString(missing ? R.string.compass_missing_manual : R.string.compass_manual, degrees));
     }
 
     private boolean canScheduleExactAlarms() {
@@ -224,6 +279,7 @@ public final class IslamicToolsActivity extends Activity {
 
     @Override
     protected void onPause() {
+        resumed = false;
         if (compassSensor != null) compassSensor.stop();
         super.onPause();
     }
@@ -233,7 +289,7 @@ public final class IslamicToolsActivity extends Activity {
         return AdhanPlaybackService.handleVolumeKey(this, event) || super.dispatchKeyEvent(event);
     }
 
-    private void buildLocationCard(LinearLayout content) {
+    private View buildLocationCard(LinearLayout content) {
         LinearLayout card = card();
         card.addView(sectionTitle(
                 getString(R.string.islamic_location_title),
@@ -280,18 +336,15 @@ public final class IslamicToolsActivity extends Activity {
         card.addView(region, new LinearLayout.LayoutParams(-1, -2));
 
         content.addView(card, cardParams());
+        return card;
     }
 
     private View buildQiblaCard(LinearLayout content) {
         LinearLayout card = card();
-        card.addView(sectionTitle(
-                getString(R.string.islamic_qibla_title),
-                getString(R.string.islamic_qibla_subtitle)
-        ));
         compassDial = new com.zamcan.madrassa.ui.components.QiblaCompassView(this);
-        LinearLayout.LayoutParams compassParams = new LinearLayout.LayoutParams(-1, dp(252));
+        LinearLayout.LayoutParams compassParams = new LinearLayout.LayoutParams(-1, dp(268));
         compassParams.gravity = Gravity.CENTER_HORIZONTAL;
-        compassParams.topMargin = dp(12);
+        compassParams.topMargin = dp(2);
         card.addView(compassDial, compassParams);
 
         qiblaValue = text("", 18,
@@ -302,14 +355,32 @@ public final class IslamicToolsActivity extends Activity {
         compassStatus = text("", 13, getColor(R.color.edunoor_muted), false);
         compassStatus.setGravity(Gravity.CENTER);
         card.addView(compassStatus);
+        manualHeading = new android.widget.SeekBar(this);
+        manualHeading.setMax(359);
+        manualHeading.setContentDescription(getString(R.string.compass_manual_action));
+        manualHeading.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        manualHeading.setVisibility(View.GONE);
+        manualHeading.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(android.widget.SeekBar bar, int degrees, boolean user) {
+                if (user) rotateManually(degrees);
+            }
+            public void onStartTrackingTouch(android.widget.SeekBar bar) {}
+            public void onStopTrackingTouch(android.widget.SeekBar bar) {}
+        });
+        card.addView(manualHeading, new LinearLayout.LayoutParams(-1,dp(48)));
+        modeButton = EduNoorButton.secondary(this, getString(R.string.compass_manual_action));
+        modeButton.setOnClickListener(v -> {
+            if (manual) { manual = false; updateCompass(); }
+            else rotateManually(compassDial.heading());
+        });
+        card.addView(modeButton, new LinearLayout.LayoutParams(-1,-2));
+        compassDial.setOnRotate(this::rotateManually);
         compassSensor = new TrueNorthCompass(this, (heading, reliable) -> {
             compassDial.setHeading(heading, reliable);
-            if (reliable) {
-                compassStatus.setText(getString(R.string.compass_live, Math.round(heading) % 360));
-            } else {
-                compassStatus.setText(R.string.compass_calibrate);
-            }
-        });
+            int degrees = Math.round(heading) % 360;
+            String status = getString(reliable ? R.string.compass_live : R.string.compass_low, degrees);
+            if (!status.contentEquals(compassStatus.getText())) compassStatus.setText(status);
+        }, this::sensorUnavailable);
         content.addView(card, cardParams());
         return card;
     }
@@ -322,13 +393,13 @@ public final class IslamicToolsActivity extends Activity {
         ));
         methodValue = text(
                 getString(R.string.islamic_method_default),
-                10.5f,
+                13,
                 getColor(R.color.edunoor_muted),
                 false
         );
         methodValue.setPadding(0, dp(5), 0, dp(6));
         card.addView(methodValue);
-        prayerValue = text("", 12,
+        prayerValue = text("", 16,
                 getColor(R.color.edunoor_ink_soft), false);
         prayerValue.setPadding(0, dp(4), 0, dp(8));
         card.addView(prayerValue);
@@ -392,9 +463,7 @@ public final class IslamicToolsActivity extends Activity {
     private void buildCalendarCard(LinearLayout content) {
         LinearLayout card = EduNoorCard.create(
                 this,
-                getString(R.string.islamic_calendar_eyebrow),
-                getString(R.string.islamic_calendar_title),
-                getString(R.string.islamic_calendar_subtitle),
+                "", getString(R.string.calendar_title), "",
                 "›"
         );
         card.setOnClickListener(v -> startActivity(new Intent(
@@ -424,12 +493,14 @@ public final class IslamicToolsActivity extends Activity {
         group.setOrientation(LinearLayout.VERTICAL);
         group.addView(text(title, 16,
                 getColor(R.color.edunoor_walnut), true));
-        group.addView(text(subtitle, 10.5f,
-                getColor(R.color.edunoor_muted), false));
+        if (title.equals(getString(R.string.islamic_adhan_title))) {
+            group.addView(text(subtitle, 13, getColor(R.color.edunoor_muted), false));
+        }
         return group;
     }
 
     private void refreshCalculations() {
+        city.setText(location.city);
         if (locationValue != null) {
             locationValue.setText(getString(
                     R.string.islamic_location_value,
@@ -446,7 +517,7 @@ public final class IslamicToolsActivity extends Activity {
             );
             compassSensor.useLocation(location);
             compassDial.setBearing(bearing);
-            qiblaValue.setText(getString(R.string.islamic_qibla_value,
+            qiblaValue.setText(getString(R.string.solo_qibla) + "  ·  " + getString(R.string.islamic_qibla_value,
                     bearing, QiblaCalculator.cardinal(bearing)));
         } catch (IllegalArgumentException error) {
             compassDial.setBearing(Double.NaN);

@@ -117,9 +117,9 @@ public final class EduNoorButton {
         );
 
         button.setPadding(
-                dp(context, 18),
+                dp(context, 10),
                 dp(context, 8),
-                dp(context, 18),
+                dp(context, 10),
                 dp(context, 8)
         );
 
@@ -144,6 +144,7 @@ public final class EduNoorButton {
             button.setTextColor(walnut);
         }
 
+        button.setMinHeight(Math.max(button.getMinHeight(), dp(context, 48)));
         button.setBackground(background);
 
         button.setClickable(true);

@@ -87,229 +87,64 @@ public final class EduNoorCard {
         );
     }
 
-    public static LinearLayout gateway(Context context, int artwork, String title, String subtitle) {
-        LinearLayout card = new LinearLayout(context);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPaddingRelative(dp(context, 10), dp(context, 9), dp(context, 12), dp(context, 9));
+    /** Compact navigation rows leave lesson art and explanations inside the destination. */
+    public static LinearLayout gateway(Context c, int artwork, String title, String subtitle) {
+        return row(c, artwork, "", title, "", null);
+    }
 
-        GradientDrawable background = new GradientDrawable();
-        background.setColor(context.getColor(R.color.edunoor_surface));
-        background.setCornerRadius(dp(context, 16));
-        background.setStroke(dp(context, 1), context.getColor(R.color.edunoor_border));
-        card.setBackground(background);
+    public static LinearLayout create(Context c, String eyebrow, String title, String description, String trailing) {
+        return row(c, 0, eyebrow, title, description, trailing);
+    }
 
-        ImageView image = new ImageView(context);
-        image.setImageResource(artwork);
-        image.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        GradientDrawable imageShape = new GradientDrawable();
-        imageShape.setColor(context.getColor(R.color.edunoor_surface_warm));
-        imageShape.setCornerRadius(dp(context, 10));
-        image.setBackground(imageShape);
-        image.setClipToOutline(true);
-        image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        card.addView(image, new LinearLayout.LayoutParams(dp(context, 74), dp(context, 60)));
+    public static void section(LinearLayout parent, int label) {
+        Context c = parent.getContext();
+        TextView heading = text(c, c.getString(label), 14, c.getColor(R.color.edunoor_emerald_primary), true);
+        heading.setPaddingRelative(dp(c, 8), dp(c, 18), dp(c, 8), dp(c, 6));
+        if (android.os.Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
+        parent.addView(heading);
+    }
 
-        LinearLayout words = new LinearLayout(context);
+    private static LinearLayout row(Context c, int art, String eyebrow, String title, String detail, String trailing) {
+        LinearLayout row = new LinearLayout(c);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(dp(c,56));
+        row.setPaddingRelative(dp(c,10), dp(c,10), dp(c,8), dp(c,10));
+        GradientDrawable line = new GradientDrawable();
+        line.setColor(c.getColor(R.color.edunoor_border));
+        android.graphics.drawable.InsetDrawable divider = new android.graphics.drawable.InsetDrawable(
+                line, 0f, .989f, 0f, 0f);
+        row.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x18155941), divider,
+                new android.graphics.drawable.ColorDrawable(android.graphics.Color.WHITE)));
+        if (art != 0) {
+            ImageView icon = new ImageView(c);
+            icon.setImageResource(art);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            row.addView(icon,new LinearLayout.LayoutParams(dp(c,30),dp(c,30)));
+        }
+        LinearLayout words = new LinearLayout(c);
         words.setOrientation(LinearLayout.VERTICAL);
-        words.setPaddingRelative(dp(context, 12), 0, dp(context, 7), 0);
-        words.addView(text(context, title, 16, context.getColor(R.color.edunoor_walnut), true),
-                wrapContent());
-        words.addView(text(context, subtitle, 13, context.getColor(R.color.edunoor_muted), false),
-                wrapContent());
-        card.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
-
-        ImageView arrow = new ImageView(context);
-        arrow.setImageResource(R.drawable.ic_chevron_end);
-        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        card.addView(arrow, new LinearLayout.LayoutParams(dp(context, 18), dp(context, 18)));
-        pressEffect(card);
-        return card;
-    }
-
-    private static LinearLayout.LayoutParams wrapContent() {
-        return new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-    }
-
-    public static LinearLayout create(
-            Context context,
-            String eyebrow,
-            String title,
-            String description,
-            String trailing
-    ) {
-
-        int surface =
-                context.getColor(
-                        R.color.edunoor_surface
-                );
-
-        int walnut =
-                context.getColor(
-                        R.color.edunoor_walnut
-                );
-
-        int muted =
-                context.getColor(
-                        R.color.edunoor_muted
-                );
-
-        int gold =
-                context.getColor(
-                        R.color.edunoor_gold
-                );
-
-        int border =
-                context.getColor(
-                        R.color.edunoor_border
-                );
-
-        LinearLayout card =
-                new LinearLayout(context);
-
-        card.setOrientation(
-                LinearLayout.HORIZONTAL
-        );
-
-        card.setGravity(
-                Gravity.CENTER_VERTICAL
-        );
-
-        card.setPadding(
-                dp(context, 16),
-                dp(context, 11),
-                dp(context, 11),
-                dp(context, 11)
-        );
-
-        GradientDrawable background =
-                new GradientDrawable();
-
-        background.setColor(surface);
-        background.setCornerRadius(
-                context.getResources()
-                        .getDimensionPixelSize(
-                                R.dimen.card_radius
-                        )
-        );
-        background.setStroke(
-                dp(context, 1),
-                border
-        );
-
-        card.setBackground(background);
-
-        LinearLayout words =
-                new LinearLayout(context);
-
-        words.setOrientation(
-                LinearLayout.VERTICAL
-        );
-
-        words.setGravity(
-                Gravity.CENTER_VERTICAL
-        );
-
-        if (eyebrow != null &&
-                !eyebrow.trim().isEmpty()) {
-
-            TextView eyebrowView =
-                    text(
-                            context,
-                            eyebrow,
-                            9.5f,
-                            gold,
-                            true
-                    );
-
-            LinearLayout.LayoutParams eyebrowParams =
-                    new LinearLayout.LayoutParams(
-                            -1,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                    );
-
-            eyebrowParams.bottomMargin = dp(context, 2);
-
-            words.addView(
-                    eyebrowView,
-                    eyebrowParams
-            );
+        words.setPaddingRelative(art == 0 ? 0 : dp(c,14),0,dp(c,8),0);
+        if (eyebrow != null && !eyebrow.isEmpty()) {
+            words.addView(text(c,eyebrow,12,c.getColor(R.color.edunoor_gold_deep),true));
         }
-
-        TextView titleView =
-                text(
-                        context,
-                        title,
-                        15,
-                        walnut,
-                        true
-                );
-
-        LinearLayout.LayoutParams titleParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
-        titleParams.topMargin = dp(context, 1);
-
-        words.addView(
-                titleView,
-                titleParams
-        );
-
-        if (description != null &&
-                !description.trim().isEmpty()) {
-
-            TextView descriptionView =
-                    text(
-                            context,
-                            description,
-                            10.5f,
-                            muted,
-                            false
-                    );
-
-            descriptionView.setMaxLines(3);
-
-            LinearLayout.LayoutParams descriptionParams =
-                    new LinearLayout.LayoutParams(
-                            -1,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                    );
-
-            descriptionParams.topMargin = dp(context, 3);
-
-            words.addView(
-                    descriptionView,
-                    descriptionParams
-            );
+        words.addView(text(c,title,16,c.getColor(R.color.edunoor_walnut),true));
+        if (detail != null && !detail.isEmpty()) {
+            words.addView(text(c,detail,14,c.getColor(R.color.edunoor_muted),false));
         }
-
-        card.addView(
-                words,
-                new LinearLayout.LayoutParams(
-                        0,
-                        -1,
-                        1
-                )
-        );
-
+        row.addView(words,new LinearLayout.LayoutParams(0,-2,1));
         if (trailing == null || "›".equals(trailing)) {
-            ImageView arrow = new ImageView(context);
+            ImageView arrow = new ImageView(c);
             arrow.setImageResource(R.drawable.ic_chevron_end);
             arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            card.addView(arrow, new LinearLayout.LayoutParams(dp(context, 18), dp(context, 18)));
-        } else {
-            TextView action = text(context, trailing, 11, gold, true);
-            action.setGravity(Gravity.CENTER);
-            card.addView(action, new LinearLayout.LayoutParams(dp(context, 38), -1));
+            row.addView(arrow,new LinearLayout.LayoutParams(dp(c,18),dp(c,18)));
+        } else if (!trailing.isEmpty()) {
+            TextView action = text(c,trailing,13,c.getColor(R.color.edunoor_emerald_primary),true);
+            action.setMaxWidth(dp(c,100));
+            row.addView(action,new LinearLayout.LayoutParams(-2,-2));
         }
-
-        pressEffect(card);
-
-        return card;
+        if (!"".equals(trailing)) pressEffect(row);
+        return row;
     }
 }

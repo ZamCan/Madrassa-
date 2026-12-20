@@ -8,6 +8,7 @@ import com.zamcan.madrassa.salah.LocationProfileStore;
 import com.zamcan.madrassa.domain.geography.LocationCatalog;
 import com.zamcan.madrassa.domain.geography.LocationProfile;
 import android.app.Activity;
+import com.zamcan.madrassa.quran.QuranReaderActivity;
 import android.os.Bundle;
 import android.content.Intent;
 import com.zamcan.madrassa.core.LanguageManager;
@@ -328,7 +329,7 @@ public class MainActivity extends Activity {
                 new int[]{getColor(R.color.edunoor_emerald_glass),
                         getColor(R.color.edunoor_emerald_primary)});
         background.setCornerRadius(dp(19));
-        background.setStroke(dp(1), getColor(R.color.edunoor_gold_deep));
+
         card.setBackground(background);
         TextView caption = text(getString(R.string.home_next_prayer), 13,
                 getColor(R.color.edunoor_gold_soft), true);
@@ -372,12 +373,14 @@ public class MainActivity extends Activity {
         LinearLayout wordmark = new LinearLayout(this);
         wordmark.setOrientation(LinearLayout.VERTICAL);
         wordmark.setPaddingRelative(dp(10), 0, dp(8), 0);
-        TextView name = text(getString(R.string.brand_title), 18, walnut, true);
+        TextView name = text(getString(R.string.nav_brand), 23, walnut, true);
         name.setGravity(Gravity.START);
         wordmark.addView(name);
-        TextView product = text(getString(R.string.splash_brand), 12, muted, false);
-        product.setGravity(Gravity.START);
-        wordmark.addView(product);
+        TextView date = text(EduNoorDateFormatter.formatHijri(
+                EduNoorCalendars.toHijri(DeenPrefs.adjustedToday(this)),
+                getResources().getStringArray(R.array.calendar_hijri_months)), 13, muted, false);
+        date.setGravity(Gravity.START);
+        wordmark.addView(date);
         header.addView(wordmark, new LinearLayout.LayoutParams(0, -2, 1));
 
         ImageView tools = new ImageView(this);
@@ -397,38 +400,35 @@ public class MainActivity extends Activity {
         scroll.setVerticalScrollBarEnabled(false);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, dp(22), 0, dp(16));
-        TextView greeting = text(getString(R.string.greeting), 23, walnut, true);
-        greeting.setTextDirection(View.TEXT_DIRECTION_RTL);
-        if (android.os.Build.VERSION.SDK_INT >= 28) {
-            greeting.setAccessibilityHeading(true);
-        }
-        LinearLayout opening = new LinearLayout(this);
-        opening.setOrientation(LinearLayout.VERTICAL);
-        opening.setPadding(dp(12), dp(14), dp(12), dp(14));
-        opening.setBackgroundResource(R.drawable.edunoor_canvas);
-        opening.addView(greeting);
+        content.setPadding(0, dp(12), 0, dp(16));
+        content.addView(buildPrayerCard(), new LinearLayout.LayoutParams(-1, -2));
 
-        String date = EduNoorDateFormatter.formatHijri(
-                EduNoorCalendars.toHijri(DeenPrefs.adjustedToday(this)),
-                getResources().getStringArray(R.array.calendar_hijri_months));
-        opening.addView(text(date, 13, muted, false));
-        content.addView(opening, new LinearLayout.LayoutParams(-1, -2));
-        LinearLayout.LayoutParams prayerParams = new LinearLayout.LayoutParams(-1, -2);
-        prayerParams.topMargin = dp(10);
-        content.addView(buildPrayerCard(), prayerParams);
-
-        LinearLayout.LayoutParams soloParams = new LinearLayout.LayoutParams(-1, -2);
-        soloParams.topMargin = dim(R.dimen.role_area_gap);
-        content.addView(gateway(R.drawable.gateway_study, R.string.solo_card_title,
-                R.string.solo_card_subtitle, SoloLearningActivity.class), soloParams);
-
-        LinearLayout school=EduNoorCard.gateway(this,R.drawable.gateway_teacher,
-                getString(R.string.study_school),getString(R.string.study_school_desc));
-        school.setOnClickListener(v->openSchool());
-        LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);
-        params.topMargin=dim(R.dimen.role_card_gap);
-        content.addView(school,params);
+        LinearLayout quick = new LinearLayout(this);
+        quick.setBaselineAligned(false);
+        quick.setPadding(0,dp(12),0,dp(4));
+        shortcut(quick, R.drawable.ic_noor_book, R.string.nav_read,
+                () -> startActivity(new Intent(this, QuranReaderActivity.class)));
+        shortcut(quick, R.drawable.ic_noor_listen, R.string.nav_audio,
+                () -> startActivity(new Intent(this, QuranReaderActivity.class)
+                        .putExtra(QuranReaderActivity.EXTRA_AUDIO, true)));
+        shortcut(quick, R.drawable.ic_noor_compass, R.string.solo_qibla,
+                () -> startActivity(IslamicToolsActivity.openAt(this, IslamicToolsActivity.SECTION_QIBLA)));
+        content.addView(quick);
+        LinearLayout directory = new LinearLayout(this);
+        directory.setOrientation(LinearLayout.VERTICAL);
+        directory.setBackgroundResource(R.drawable.edunoor_canvas);
+        directory.setPadding(dp(6), dp(2), dp(6), dp(2));
+        directory.addView(gateway(R.drawable.ic_noor_hifz, R.string.hifz_practice,
+                R.string.hifz_shelf, com.zamcan.madrassa.quran.HifzPracticeActivity.class));
+        directory.addView(gateway(R.drawable.ic_noor_study, R.string.nav_study,
+                R.string.solo_card_subtitle, SoloLearningActivity.class));
+        directory.addView(gateway(R.drawable.ic_noor_calendar, R.string.calendar_title,
+                R.string.islamic_calendar_subtitle, com.zamcan.madrassa.core.calendar.CalendarActivity.class));
+        LinearLayout school = EduNoorCard.gateway(this, R.drawable.ic_noor_school,
+                getString(R.string.study_school), "");
+        school.setOnClickListener(v -> openSchool());
+        directory.addView(school);
+        content.addView(directory);
         scroll.addView(content, new ScrollView.LayoutParams(-1, -2));
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
@@ -443,6 +443,33 @@ public class MainActivity extends Activity {
         root.addView(footer, new LinearLayout.LayoutParams(-1, -2));
 
         setContentView(root);
+    }
+
+    private void shortcut(LinearLayout bar, int icon, int name, Runnable open) {
+        LinearLayout item = new LinearLayout(this);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setGravity(Gravity.CENTER_HORIZONTAL);
+        item.setPadding(dp(2),dp(6),dp(2),dp(12));
+        item.setContentDescription(getString(name));
+        ImageView image = new ImageView(this);
+        image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        image.setImageResource(icon);
+        int inset = dp(12);
+        image.setPadding(inset,inset,inset,inset);
+        GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.OVAL);
+        boolean accent = name == R.string.nav_audio;
+        shape.setColor(getColor(accent ? R.color.edunoor_emerald_primary : R.color.edunoor_surface));
+        if (accent) image.setColorFilter(getColor(R.color.edunoor_white));
+        image.setBackground(shape);
+        item.addView(image,new LinearLayout.LayoutParams(dp(52),dp(52)));
+        TextView caption = text(getString(name),14,getColor(R.color.edunoor_walnut),true);
+        caption.setPadding(0,dp(7),0,0);
+        caption.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        item.addView(caption,new LinearLayout.LayoutParams(-1,-2));
+        pressEffect(item);
+        item.setOnClickListener(v -> open.run());
+        bar.addView(item,new LinearLayout.LayoutParams(0,-2,1));
     }
 
     private void openSchool() {

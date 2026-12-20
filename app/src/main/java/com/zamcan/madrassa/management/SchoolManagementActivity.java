@@ -73,9 +73,11 @@ public final class SchoolManagementActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(root);
         read(database -> () -> {
+            EduNoorCard.section(content, R.string.nav_accounts);
             action(R.string.manage_parent, R.string.manage_parent_detail, this::parentForm);
             action(R.string.manage_staff, R.string.manage_staff_detail, this::staffForm);
             action(R.string.manage_reset_parent, R.string.manage_reset_parent_detail, this::chooseParentReset);
+            EduNoorCard.section(content, R.string.nav_students);
             action(R.string.manage_admit, R.string.manage_admit_detail, this::chooseAdmissionParent);
             action(R.string.manage_programme, R.string.manage_programme_detail, this::programmeForm);
             action(R.string.manage_levels, R.string.manage_levels_detail, () -> chooseStudent(false, this::levelForm));
@@ -83,6 +85,7 @@ public final class SchoolManagementActivity extends Activity {
                     () -> chooseStudent(false, student -> archiveStudent(student, true)));
             action(R.string.manage_restore, R.string.manage_restore_detail,
                     () -> chooseStudent(true, student -> archiveStudent(student, false)));
+            EduNoorCard.section(content, R.string.nav_records);
             action(R.string.backup_title, R.string.backup_management_detail,
                     () -> startActivity(com.zamcan.madrassa.backup.BackupActivity.exportSchool(this,madrassaId,ustadhId)));
             action(R.string.manage_export, R.string.manage_export_detail, this::exportReport);
@@ -91,10 +94,10 @@ public final class SchoolManagementActivity extends Activity {
     }
 
     private void action(int title, int detail, Runnable action) {
-        LinearLayout card = EduNoorCard.create(this, "", getString(title), getString(detail), null);
+        LinearLayout card = EduNoorCard.create(this, "", getString(title), "", null);
         card.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        params.bottomMargin = dp(12);
+        params.bottomMargin = 0;
         content.addView(card, params);
     }
 
