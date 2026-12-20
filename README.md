@@ -95,3 +95,9 @@ publisher databases. Gradle debug and release assembly passed, as did all 10
 unit tests and the 30 manual security checks. Android lint reported zero errors
 and 87 warnings across the app. The signed preview was installed on an Android
 9 emulator. Physical-device and independent subject-matter review are pending.
+
+## 0.16 integration compatibility
+
+See [VoiceBox compatibility](docs/engineering/VOICEBOX_0.16_COMPATIBILITY.md)
+for the separately gated voice paths and the independent Neuro research
+boundary. Build success alone is not production or rights approval.

@@ -40,9 +40,9 @@ public final class QuranPlaybackService extends Service {
     private android.speech.tts.TextToSpeech voice;
     private Boolean voiceReady;
     private Runnable pendingSpeech;
-    private boolean destroyed, prepared, paused, translating, recording, network, resumeOnGain;
+    private boolean destroyed, prepared, paused, translating, recording, network;
     private String language = "", recordedLanguage="en";
-    private final BroadcastReceiver noisy=new BroadcastReceiver(){ @Override public void onReceive(Context context,Intent intent){pause(false);} };
+    private final BroadcastReceiver noisy=new BroadcastReceiver(){ @Override public void onReceive(Context context,Intent intent){pause();} };
     private int generation, error, remaining;
     private Reciter reciter=Reciter.ALAFASY;
     static void example(Context c,int index,int repetitions) {
@@ -90,7 +90,7 @@ public final class QuranPlaybackService extends Service {
         session = new MediaSession(this, "EduNoorQuran");
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { makeForeground(); resume(); }
-            @Override public void onPause() { pause(false); }
+            @Override public void onPause() { pause(); }
             @Override public void onStop() { end(0); }
             @Override public void onSkipToNext() { skip(false); }
             @Override public void onSkipToPrevious() { skip(true); }
@@ -105,8 +105,7 @@ public final class QuranPlaybackService extends Service {
         focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes)
                 .setWillPauseWhenDucked(true).setOnAudioFocusChangeListener(change -> {
                     if (change == AudioManager.AUDIOFOCUS_LOSS) end(0);
-                    else if (change < 0) pause(true);
-                    else if (change == AudioManager.AUDIOFOCUS_GAIN && resumeOnGain) resume();
+                    else if (change < 0) pause();
                 }, main).build();
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CHANNEL,
                 local().getString(R.string.quran_media_channel), NotificationManager.IMPORTANCE_LOW));
@@ -121,7 +120,7 @@ public final class QuranPlaybackService extends Service {
             makeForeground();
             String action = intent.getAction();
             if (PLAY.equals(action)) configure(intent);
-            else if (PAUSE.equals(action)) pause(false);
+            else if (PAUSE.equals(action)) pause();
             else if (RESUME.equals(action)) resume();
             else if (NEXT.equals(action)) skip(false);
             else if (PREVIOUS.equals(action)) skip(true);
@@ -133,7 +132,7 @@ public final class QuranPlaybackService extends Service {
         getSystemService(NotificationManager.class).cancel(633);
         final int token = ++generation;
         releasePlayer(); stopSpeech(); main.removeCallbacks(pauseTimeout);
-        loading=true; error = 0; paused = false; resumeOnGain = false; queue = null;
+        loading=true; error = 0; paused = false; queue = null;
         reciter=Reciter.current(this);
         remaining=Math.min(3,Math.max(1,intent.getIntExtra("repetitions",1)));
         recording = intent.getBooleanExtra("recording", false);
@@ -154,7 +153,7 @@ public final class QuranPlaybackService extends Service {
                 RecitationQueue plan = new RecitationQueue(starts, counts, index, chapterAudio, follow);
                 main.post(() -> {
                     if (destroyed || token != generation) return;
-                    boolean wait=paused; corpus=loaded; translation=meaning; queue=plan; prepareCurrent(); if(wait)pause(false);
+                    boolean wait=paused; corpus=loaded; translation=meaning; queue=plan; prepareCurrent(); if(wait)pause();
                 });
             } catch (Exception failure) { main.post(() -> { if (!destroyed && token==generation) end(R.string.quran_audio_failed); }); }
         });
@@ -162,7 +161,7 @@ public final class QuranPlaybackService extends Service {
     private void prepareCurrent() {
         if (queue == null || destroyed) return;
         loading=false; ++generation; final int token=generation;
-        releasePlayer(); stopSpeech(); paused=false; resumeOnGain=false;
+        releasePlayer(); stopSpeech(); paused=false;
         MediaPlayer next = new MediaPlayer(); player=next;
         try {
             next.setAudioAttributes(attributes()); next.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
@@ -176,12 +175,7 @@ public final class QuranPlaybackService extends Service {
                     try{next.setDataSource(this,Uri.parse(linked));supplied=true;}
                     catch(Exception revoked){next.reset();next.setAudioAttributes(attributes());next.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);}
                 }
-                if(!supplied && !recording && reciter==Reciter.ALAFASY){
-                    try { Pack.verify(this,"solo/audio/"+name); } catch(java.io.FileNotFoundException absent){}
-                    try(android.content.res.AssetFileDescriptor asset=getAssets().openFd("solo/audio/"+name)){
-                        next.setDataSource(asset.getFileDescriptor(),asset.getStartOffset(),asset.getLength());supplied=true;
-                    }catch(java.io.IOException absent){ }
-                }
+                // Educational clips are not a verified named-reciter source.
                 if(!supplied){
                     if(recording && "sw".equals(recordedLanguage)){end(R.string.quran_sw_local_notice);return;}
                     if(!recording && reciter==Reciter.LOCAL){end(R.string.voice_local_only);return;}
@@ -217,24 +211,24 @@ public final class QuranPlaybackService extends Service {
         else end(0);
     }
     private boolean gainFocus() { return audio.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED; }
-    private void pause(boolean temporaryLoss) {
+    private void pause() {
         if (queue==null) {
-            if(loading){paused=true;resumeOnGain=false;main.removeCallbacks(pauseTimeout);main.postDelayed(pauseTimeout,120000);publish();}
+            if(loading){paused=true;main.removeCallbacks(pauseTimeout);main.postDelayed(pauseTimeout,120000);publish();}
             else end(0);
             return;
         }
-        if (paused) { if (!temporaryLoss) {resumeOnGain=false;audio.abandonAudioFocusRequest(focus);} return; }
-        resumeOnGain=temporaryLoss; paused=true;
+        if (paused) { audio.abandonAudioFocusRequest(focus); return; }
+        paused=true;
         if (translating) { if (voice!=null) voice.stop(); pendingSpeech=null; ++speechRequest; }
         else if (prepared && player!=null) player.pause();
-        // Explicit pause releases audio focus; transient interruption retains it for the gain event.
-        if (!temporaryLoss) audio.abandonAudioFocusRequest(focus);
+        // All interruptions release the lease; only explicit Play resumes speech.
+        audio.abandonAudioFocusRequest(focus);
         main.removeCallbacks(pauseTimeout); main.postDelayed(pauseTimeout,120000); publish();
     }
     private void resume() {
         if (queue==null) { end(0); return; }
         if (!gainFocus()) { end(R.string.quran_audio_failed); return; }
-        main.removeCallbacks(pauseTimeout); paused=false; resumeOnGain=false;
+        main.removeCallbacks(pauseTimeout); paused=false;
         if (translating) speakTranslation();
         else if (prepared && player!=null) player.start();
         publish();
@@ -248,7 +242,7 @@ public final class QuranPlaybackService extends Service {
             java.util.Set<android.speech.tts.Voice> available=voice.getVoices();
             android.speech.tts.Voice installed=available==null ? null : available.stream()
                     .filter(v -> !v.isNetworkConnectionRequired() && language.equals(v.getLocale().getLanguage())
-                            && (v.getFeatures()==null || !v.getFeatures().contains("notInstalled")))
+                            && (v.getFeatures()!=null && !v.getFeatures().contains(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)))
                     .max(java.util.Comparator.comparingInt(android.speech.tts.Voice::getQuality)).orElse(null);
             if (!Boolean.TRUE.equals(voiceReady) || installed==null
                     || voice.setVoice(installed)!=android.speech.tts.TextToSpeech.SUCCESS) { end(R.string.quran_voice_missing); return; }
@@ -334,7 +328,7 @@ public final class QuranPlaybackService extends Service {
         else startForeground(NOTIFICATION,notice);
     }
     private void end(int reason) {
-        ++generation; loading=false; error=reason; releasePlayer(); stopSpeech(); paused=false; resumeOnGain=false;
+        ++generation; loading=false; error=reason; releasePlayer(); stopSpeech(); paused=false;
         audio.abandonAudioFocusRequest(focus); queue=null; publish();
         main.removeCallbacks(pauseTimeout); session.setActive(false); stopForeground(STOP_FOREGROUND_REMOVE);
         if(reason!=0){

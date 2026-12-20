@@ -55,13 +55,12 @@ public final class CinematicQuranActivity extends Activity {
     private String current(){return key(surah,ayah);}
     private void load() throws Exception {
         Map<String,String> files=new HashMap<>();
-        com.zamcan.madrassa.quran.StudyCorpus.load(this,arabic,translations,editions,files);
+        reciter=com.zamcan.madrassa.quran.StudyCorpus.load(this,arabic,translations,editions,files);
         for(Map.Entry<String,String> entry:files.entrySet()){
             String[] ref=entry.getKey().split(":");
-            String name=String.format(Locale.ROOT,"solo/audio/%03d%03d.mp3", Integer.parseInt(ref[0]),Integer.parseInt(ref[1]));
+            String name=RecitationProvenance.cinematicAsset(Integer.parseInt(ref[0]),Integer.parseInt(ref[1]));
             tracks.put(entry.getKey(),new Track(name,entry.getValue()));
         }
-        reciter=l("Bundled audio","Sauti ya kifaa","صوت مرفق");
     }
     @Override public void onCreate(Bundle state){
         super.onCreate(state);

@@ -685,7 +685,7 @@ public final class QuranReaderActivity extends Activity {
             android.speech.tts.Voice installed = available == null ? null : available.stream()
                     .filter(item -> !item.isNetworkConnectionRequired()
                             && item.getLocale().getLanguage().equals(locale.getLanguage())
-                            && (item.getFeatures() == null || !item.getFeatures().contains("notInstalled")))
+                            && (item.getFeatures() != null && !item.getFeatures().contains(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)))
                     .max(java.util.Comparator.comparingInt(android.speech.tts.Voice::getQuality))
                     .orElse(null);
             if (installed == null || voice.setVoice(installed) != android.speech.tts.TextToSpeech.SUCCESS) {

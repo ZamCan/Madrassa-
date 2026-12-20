@@ -57,9 +57,6 @@ enum Reciter {
     }
     boolean available(Context c,String file) {
         if(this==LOCAL) return c.getSharedPreferences("quran_audio_links",0).contains(file);
-        if(local(c,file).isFile()) return true;
-        if(this==ALAFASY) try(java.io.InputStream in=c.getAssets().open("solo/audio/"+file)){ return true; }
-        catch(java.io.IOException ignored){}
-        return false;
+        return local(c,file).isFile(); // The media service validates the cached digest before playback.
     }
 }
