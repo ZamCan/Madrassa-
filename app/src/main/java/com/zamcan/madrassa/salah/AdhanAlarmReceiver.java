@@ -1,6 +1,11 @@
 package com.zamcan.madrassa.salah;
 
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.BroadcastReceiver;
+import com.zamcan.madrassa.core.LanguageManager;
+import com.zamcan.madrassa.domain.salah.AdhanVoiceEngine;
 import android.content.Context;
 import android.content.Intent;
 
@@ -105,11 +110,37 @@ public final class AdhanAlarmReceiver extends BroadcastReceiver {
                 return;
             }
 
+            notifyReminder(context, prayer);
             if (settings.spokenReminder) {
                 AdhanPlaybackService.play(context);
             }
         } catch (RuntimeException ignored) {
             // A bad/stale location must never crash the receiver.
+        }
+    }
+
+    /** Neutral text remains available even if Android denies foreground media playback. */
+    private static void notifyReminder(Context context, PrayerTime.Prayer prayer) {
+        try {
+            NotificationManager manager = context.getSystemService(NotificationManager.class);
+            if (manager == null || !manager.areNotificationsEnabled()) return;
+            String language = LanguageManager.getLanguage(context);
+            String name = "ar".equals(language) ? "تذكير الصلاة"
+                    : "en".equals(language) ? "Prayer reminders" : "Vikumbusho vya swala";
+            String[] names = LanguageManager.wrap(context).getResources()
+                    .getStringArray(com.zamcan.madrassa.R.array.prayer_names);
+            String prayerName = prayer.ordinal() < names.length ? names[prayer.ordinal()] : prayer.name();
+            String text = AdhanVoiceEngine.reminderText(language, prayer, prayerName);
+            String id = "edunoor_prayer_reminders";
+            manager.createNotificationChannel(new NotificationChannel(id, name,
+                    NotificationManager.IMPORTANCE_LOW));
+            manager.notify(70 + prayer.ordinal(), new Notification.Builder(context, id)
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
+                    .setContentTitle(name).setContentText(text)
+                    .setStyle(new Notification.BigTextStyle().bigText(text))
+                    .setCategory(Notification.CATEGORY_REMINDER).setAutoCancel(true).build());
+        } catch (RuntimeException ignored) {
+            // The user's notification settings and platform restrictions are respected.
         }
     }
 
