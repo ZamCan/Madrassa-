@@ -1,0 +1,817 @@
+{
+  "version": 10,
+  "tables": {
+    "madrassas": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "type": {
+        "type": "TEXT",
+        "required": true
+      },
+      "administration_type": {
+        "type": "TEXT",
+        "required": true
+      },
+      "region": {
+        "type": "TEXT",
+        "required": true
+      },
+      "district": {
+        "type": "TEXT",
+        "required": true
+      },
+      "ward": {
+        "type": "TEXT",
+        "required": true
+      },
+      "area": {
+        "type": "TEXT",
+        "required": true
+      },
+      "nearby_landmark": {
+        "type": "TEXT",
+        "required": false
+      },
+      "masjid_name": {
+        "type": "TEXT",
+        "required": false
+      },
+      "masjid_location": {
+        "type": "TEXT",
+        "required": false
+      },
+      "head_ustadh_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "phone": {
+        "type": "TEXT",
+        "required": true
+      },
+      "secondary_phone": {
+        "type": "TEXT",
+        "required": false
+      },
+      "email": {
+        "type": "TEXT",
+        "required": true
+      },
+      "ustadh_count": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "approval_status": {
+        "type": "TEXT",
+        "required": false
+      },
+      "rejection_reason": {
+        "type": "TEXT",
+        "required": false
+      },
+      "submitted_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "approved_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "madrassa_phones": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "phone": {
+        "type": "TEXT",
+        "required": true
+      },
+      "label": {
+        "type": "TEXT",
+        "required": false
+      },
+      "primary_phone": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "verified_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "ustadhs": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "full_name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "phone": {
+        "type": "TEXT",
+        "required": true
+      },
+      "email": {
+        "type": "TEXT",
+        "required": false
+      },
+      "head_ustadh": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "parents": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "full_name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "phone": {
+        "type": "TEXT",
+        "required": true
+      },
+      "first_login": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "credentials": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "account_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "role": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "password_hash": {
+        "type": "TEXT",
+        "required": true
+      },
+      "password_salt": {
+        "type": "TEXT",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "first_login": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "updated_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "last_login_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "pending_registration_credentials": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "role": {
+        "type": "TEXT",
+        "required": true
+      },
+      "password_hash": {
+        "type": "TEXT",
+        "required": true
+      },
+      "password_salt": {
+        "type": "TEXT",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "updated_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "class_groups": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "code": {
+        "type": "TEXT",
+        "required": false
+      },
+      "name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "teacher_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "order_index": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "programmes": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "category": {
+        "type": "TEXT",
+        "required": false
+      },
+      "default_programme": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "students": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "parent_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "full_name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "parent_guardian_name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "main_phone": {
+        "type": "TEXT",
+        "required": true
+      },
+      "emergency_phone": {
+        "type": "TEXT",
+        "required": false
+      },
+      "class_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "quran_level": {
+        "type": "TEXT",
+        "required": true
+      },
+      "hifz_level": {
+        "type": "TEXT",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "parent_student_links": {
+      "parent_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "student_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "student_programmes": {
+      "student_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "programme_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "courses": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "programme_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "level_number": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "academic_units": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "course_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "order_index": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "lessons": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "unit_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "content_type": {
+        "type": "TEXT",
+        "required": true
+      },
+      "order_index": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "learning_materials": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "programme_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "title": {
+        "type": "TEXT",
+        "required": true
+      },
+      "author": {
+        "type": "TEXT",
+        "required": false
+      },
+      "type": {
+        "type": "TEXT",
+        "required": true
+      },
+      "content": {
+        "type": "TEXT",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "assignments": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "programme_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "course_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "unit_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "lesson_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "title": {
+        "type": "TEXT",
+        "required": true
+      },
+      "description": {
+        "type": "TEXT",
+        "required": false
+      },
+      "max_points": {
+        "type": "REAL",
+        "required": true
+      },
+      "due_date": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "assessments": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "student_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "assignment_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "programme_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "score": {
+        "type": "REAL",
+        "required": true
+      },
+      "feedback": {
+        "type": "TEXT",
+        "required": false
+      },
+      "status": {
+        "type": "TEXT",
+        "required": true
+      },
+      "recorded_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "recorded_by": {
+        "type": "TEXT",
+        "required": false
+      }
+    },
+    "learning_progress": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "learner_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "lesson_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "status": {
+        "type": "TEXT",
+        "required": true
+      },
+      "updated_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "attendance": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "student_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "class_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "date": {
+        "type": "TEXT",
+        "required": true
+      },
+      "status": {
+        "type": "TEXT",
+        "required": true
+      },
+      "note": {
+        "type": "TEXT",
+        "required": false
+      },
+      "recorded_by": {
+        "type": "TEXT",
+        "required": false
+      }
+    },
+    "fees": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "student_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "type": {
+        "type": "TEXT",
+        "required": true
+      },
+      "amount": {
+        "type": "REAL",
+        "required": true
+      },
+      "deadline": {
+        "type": "TEXT",
+        "required": false
+      },
+      "status": {
+        "type": "TEXT",
+        "required": true
+      },
+      "submitted_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "confirmed_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "locked_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "submitted_by": {
+        "type": "TEXT",
+        "required": false
+      },
+      "confirmed_by": {
+        "type": "TEXT",
+        "required": false
+      }
+    },
+    "sms_messages": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "recipient": {
+        "type": "TEXT",
+        "required": true
+      },
+      "message": {
+        "type": "TEXT",
+        "required": true
+      },
+      "type": {
+        "type": "TEXT",
+        "required": true
+      },
+      "provider": {
+        "type": "TEXT",
+        "required": false
+      },
+      "status": {
+        "type": "TEXT",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "sent_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "delivered_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "content_shares": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "content_type": {
+        "type": "TEXT",
+        "required": true
+      },
+      "content_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "scope": {
+        "type": "TEXT",
+        "required": true
+      },
+      "target_id": {
+        "type": "TEXT",
+        "required": false
+      },
+      "created_by": {
+        "type": "TEXT",
+        "required": false
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "updated_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "student_groups": {
+      "id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "madrassa_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "name": {
+        "type": "TEXT",
+        "required": true
+      },
+      "description": {
+        "type": "TEXT",
+        "required": false
+      },
+      "active": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      },
+      "updated_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    },
+    "student_group_members": {
+      "group_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "student_id": {
+        "type": "TEXT",
+        "required": true
+      },
+      "created_at": {
+        "type": "INTEGER",
+        "required": true
+      }
+    }
+  }
+}

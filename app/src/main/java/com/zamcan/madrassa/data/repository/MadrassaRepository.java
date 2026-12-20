@@ -18,7 +18,11 @@ public class MadrassaRepository implements MadrassaStore {
     private final EduNoorDatabase database;
 
     public MadrassaRepository(Context context) {
-        database = new EduNoorDatabase(context);
+        this(new EduNoorDatabase(context));
+    }
+
+    public MadrassaRepository(EduNoorDatabase database) {
+        this.database = database;
     }
 
     public boolean save(Madrassa madrassa) {

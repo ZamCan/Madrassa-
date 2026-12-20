@@ -45,8 +45,6 @@ public final class AdhanVoiceEngine {
                     + name
                     + " prayer.";
         }
-        return "Ndio saa ya "
-                + name
-                + " kwa kielelezo cha eneo lako.";
+        return "Umefika wakati wa swala ya " + name + ".";
     }
 }

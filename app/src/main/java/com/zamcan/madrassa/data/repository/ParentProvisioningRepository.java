@@ -18,19 +18,13 @@ public final class ParentProvisioningRepository
     private final DatabaseTransactionRunner transactionRunner;
 
     public ParentProvisioningRepository(Context context) {
-        if (context == null) {
-            throw new IllegalArgumentException(
-                    "context is required"
-            );
-        }
+        this(new EduNoorDatabase(context));
+    }
 
-        this.database =
-                new EduNoorDatabase(
-                        context.getApplicationContext()
-                );
-
-        this.transactionRunner =
-                new DatabaseTransactionRunner(database);
+    public ParentProvisioningRepository(EduNoorDatabase database) {
+        if (database == null) throw new IllegalArgumentException("database is required");
+        this.database = database;
+        this.transactionRunner = new DatabaseTransactionRunner(database);
     }
 
     @Override

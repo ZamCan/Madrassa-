@@ -29,7 +29,7 @@
     <string name="phone_number">Namba ya simu</string>
     <string name="password">Nenosiri</string>
     <string name="login">INGIA</string>
-    <string name="forgot_password">Umesahau nenosiri? RESET</string>
+    <string name="forgot_password">Umesahau nenosiri?</string>
     <string name="parent_phone_hint">Tumia namba ya simu iliyosajiliwa na Madrassa.</string>
     <string name="enter_phone">Ingiza namba ya simu</string>
     <string name="enter_password">Ingiza nenosiri</string>
@@ -59,7 +59,7 @@
     <string name="parent_password_requirement">Angalau herufi 6, herufi na namba</string>
 
     <!-- 3F-A6 Solo Learning -->
-    <string name="solo_learning_title">SOLO LEARNING</string>
+    <string name="solo_learning_title">Jifunze mwenyewe</string>
     <string name="solo_learning_subtitle">Jifunze Qur’an na elimu ya Kiislamu</string>
     <string name="solo_learning_welcome">Jifunze kwa utulivu</string>
     <string name="solo_card_title">Solo Learning</string>
@@ -163,8 +163,8 @@
 
 <!-- V7.3 shared dialog copy (utility bar + state dialogs) -->
 <string name="dialog_ok">SAWA</string>
-<string name="privacy_message">Taarifa zako zinatunzwa kwa usalama na Madrassa — EduNoor.</string>
-<string name="terms_message">Masharti ya Madrassa — EduNoor yataonyeshwa hapa.</string>
+<string name="privacy_message">Taarifa za shule huhifadhiwa kwenye kifaa. Ukiunganisha huduma ya shule na kupakia, taarifa za shule iliyochaguliwa (wanafunzi, mawasiliano, mahudhurio, ada na alama fiche za nywila) hutumwa kwa seva uliyosanidi. Kuingia na nambari za barua pepe hutumia Appwrite. SMS za hiari hutumwa kupitia mtoa huduma wa shule. Kupakua vitabu, tafsiri na sauti huwasiliana na wachapishaji. Eneo hutumika kwenye kifaa kwa nyakati za sala na Qibla. Nakala rudufu husimbwa kwa nywila yako. Kutoka kwenye huduma hufuta akiba yake ya mtandaoni lakini hakuondoi taarifa za shule kwenye kifaa.</string>
+<string name="terms_message">Tumia taarifa sahihi na ushiriki tu taarifa unazoruhusiwa kusimamia. Pata ridhaa kabla ya SMS. Ripoti ya ada si uhamisho wa pesa; shule huhakiki malipo. Heshimu masharti na haki za wachapishaji zilizoonyeshwa kwenye Vyanzo. Tafsiri hufafanua maana; sauti ya kifaa hutambulishwa tofauti na usomaji uliorekodiwa. Hifadhi nywila ya nakala rudufu; haiwezi kurejeshwa na programu. Hakiki nyakati za sala na kalibisha dira kulingana na eneo lako.</string>
 <string name="help_message">Kwa msaada, tafadhali wasiliana na msimamizi wa Madrassa yako.</string>
 
 <!-- V7.5 password visibility (a11y descriptions) -->
@@ -265,7 +265,7 @@
     <string name="dashboard_data_unavailable">Taarifa zilizopo hazipatikani kwa sasa.</string>
     <string name="dashboard_snapshot">Muhtasari wa kifaa</string>
     <string name="dashboard_students">Wanafunzi</string>
-    <string name="dashboard_classes">Madaraka</string>
+    <string name="dashboard_classes">Madarasa</string>
     <string name="dashboard_programmes">Programu</string>
     <string name="dashboard_fees">Michango</string>
     <string name="dashboard_progress">Maendeleo</string>
@@ -273,8 +273,8 @@
     <string name="dashboard_students_subtitle">Orodha ya wanafunzi walioandikishwa kwa Madrassa hii.</string>
     <string name="dashboard_view_children">Ona watoto wangu</string>
     <string name="dashboard_children_subtitle">Wanafunzi waliohusishwa na akaunti yako tu.</string>
-    <string name="dashboard_view_classes">Ona madaraka</string>
-    <string name="dashboard_classes_subtitle">Madaraka yanayopatikana kwa Madrassa hii.</string>
+    <string name="dashboard_view_classes">Ona madarasa</string>
+    <string name="dashboard_classes_subtitle">Madarasa yanayopatikana kwa Madrassa hii.</string>
     <string name="dashboard_view_academic">Muhtasari wa kitaaluma</string>
     <string name="dashboard_academic_subtitle">Programu zilizopo; hakuna uandishi wa kubonyeza hapa.</string>
     <string name="dashboard_academic">Taaluma</string>
@@ -289,7 +289,7 @@
     <string name="dashboard_class_value">Darasa</string>
     <string name="dashboard_quran_level">Qur\'an</string>
     <string name="dashboard_no_students">Hakuna wanafunzi waliandikishwa kwa sasa.</string>
-    <string name="dashboard_no_classes">Hakuna madaraka yaliyopo kwa sasa.</string>
+    <string name="dashboard_no_classes">Hakuna madarasa yaliyopo kwa sasa.</string>
     <string name="dashboard_no_programmes">Hakuna programu zilizopo kwa sasa.</string>
     <string name="dashboard_no_fees">Hakuna michango iliyorekodiwa kwa sasa.</string>
     <string name="dashboard_not_available">—</string>
@@ -312,7 +312,7 @@
     <string name="islamic_location_unavailable">Hakuna eneo la mwisho linalopatikana kwa sasa. Mbackup wa Dar es Salaam unaendelea kutumika.</string>
     <string name="islamic_location_denied">Ruhusu ya eneo imekataliwa. Programu inaendelea kwa mbackup wa Dar es Salaam.</string>
     <string name="islamic_qibla_title">Qibla</string>
-    <string name="islamic_qibla_subtitle">Mwelekeo wa kijiografia kuelekea Kaaba.</string>
+    <string name="islamic_qibla_subtitle">Elekeza simu hadi mshale uonyeshe juu.</string>
     <string name="islamic_qibla_value">%1$.1f° (%2$s)</string>
     <string name="islamic_salah_title">Salah</string>
     <string name="islamic_salah_subtitle">Muhtasari wa tarehe ya leo; sunrise haisajiliwi kama Adhan.</string>
@@ -325,11 +325,10 @@
     <string name="asr_standard">Standard</string>
     <string name="asr_hanafi">Hanafi</string>
     <string name="islamic_adhan_title">Adhan / Ukumbusho</string>
-    <string name="islamic_adhan_subtitle">Ukumbusho wa ndani wa kifaa. Hakuna rekodi ya adhan halisi iliyounganishwa.</string>
-    <string name="islamic_adhan_neutral_reminder">Ikiwa ukumbusho wa sauti utashirikiwa, matumizi yake yatatumia ujumbe rahisi wa tahadhari — si recitation ya adhan.</string>
+    <string name="islamic_adhan_subtitle">Takbira nne za mwanzo kwa sauti halisi ya adhana. Simamisha hapa au kwenye vidhibiti vya media.</string>
     <string name="islamic_adhan_enable">Washa ukumbusho wa ndani</string>
     <string name="islamic_adhan_disable">Zima ukumbusho wa ndani</string>
-    <string name="islamic_adhan_inexact">Alarmu sahihi hauruhusuwi; alama zimewekwa kwa njia salama isiyo sahihi.</string>
+    <string name="islamic_adhan_inexact">Ruhusu kengele kwa wakati kamili ili adhana icheze wakati wa swala.</string>
     <string name="islamic_calendar_eyebrow">KALENDA</string>
     <string name="islamic_calendar_title">Kalenda ya miladi na Hijriya</string>
     <string name="islamic_calendar_subtitle">Tazama tarehe mbili pamoja</string>
@@ -351,7 +350,7 @@
     <string name="navigation_back">Rudi</string>
     <string name="previous_month">Mwezi uliopita</string>
     <string name="next_month">Mwezi ujao</string>
-    <string name="reset_unavailable">Urejeshaji wa nenosiri haupatikani bado. Wasiliana na msimamizi wa Madrassa.</string>
+    <string name="reset_unavailable">Kwa akaunti ya mzazi, mwombe mkuu wa Madrassa aweke nenosiri la muda kupitia Usimamizi. Badili nenosiri unapoingia. Kwa akaunti ya mwalimu au mkuu, urejeshaji wa mbali unahitaji huduma ya uthibitishaji ambayo bado haijaunganishwa.</string>
     <string name="solo_content_unavailable">Somu hii haipo katika maktaba ya maudhui iliyobunduliwa kwa sasa.</string>
     <string name="solo_progress_unavailable_title">Ufuatiliaji wa Solo bado haujawaanzishwa</string>
     <string name="solo_progress_unavailable_message">Hakuna rekodi ya maendeleo ya Solo kwenye kifaa hiki bado; rekodi za Madrassa zinawekwa tofauti.</string>
@@ -370,10 +369,418 @@
     <string name="dashboard_programmes_sub">Programu za madrassa</string>
     <string name="dashboard_academic_content">Maudhui ya masomo</string>
     <string name="dashboard_academic_content_sub">Mtaala na nyenzo</string>
+    <string name="islamic_voice_preview">Sikiliza takbira</string>
     <string name="dashboard_add_class">Ongeza darasa</string>
-    <string name="dashboard_add_class_sub">Unda darasa jipya</string>
+    <string name="dashboard_add_class_subtitle">Sajili darasa jipya kwa madrassa yako.</string>
     <string name="dashboard_class_name">Jina la darasa</string>
-    <string name="dashboard_class_code">Msimbo wa darasa</string>
-    <string name="dialog_save">HIFADHI</string>
-    <string name="dashboard_none">Hakuna taarifa kwa sasa</string>
+    <string name="dashboard_class_code">Msimbo wa darasa (si lazima)</string>
+    <string name="dashboard_save_class">Hifadhi</string>
+    <string name="dashboard_class_name_required">Andika jina la darasa.</string>
+    <string name="dashboard_class_code_duplicate">Msimbo huu tayari unatumika.</string>
+    <string name="dashboard_class_save_failed">Darasa halijahifadhiwa. Jaribu tena.</string>
+    <string name="quran_index">Sura</string>
+    <string name="quran_previous_page">Uliopita</string>
+    <string name="quran_next_page">Unaofuata</string>
+    <string name="quran_scroll">Sogeza</string>
+    <string name="quran_pages">Kurasa</string>
+    <string name="quran_play">Endeleza</string>
+    <string name="media_stop">Simamisha</string>
+    <string name="quran_audio_folder">Sauti za ndani</string>
+    <string name="quran_online_off">Mtandao umezimwa</string>
+    <string name="quran_online_on">Mtandao umewashwa</string>
+    <string name="quran_sources">Vyanzo na sauti</string>
+    <string name="quran_unavailable">Qur’ani haikuweza kufunguka.</string>
+    <string name="quran_audio_missing">Chagua folda yenye faili za aya, mfano 001001.mp3, au washa usikilizaji kwa mtandao.</string>
+    <string name="quran_audio_failed">Sauti haikuweza kucheza. Hakikisha faili au mtandao unapatikana.</string>
+    <string name="quran_files_linked">Faili za aya zilizopatikana: %1$d</string>
+    <string name="quran_attribution">Maandishi ya Qur’ani: Tanzil Project, Uthmani 1.1, CC BY 3.0. Mishary Alafasy kupitia EveryAyah kwa mtandao. Kwa matumizi bila intaneti, pakua jalada la sauti, lifungue na uchague folda yenye MP3 za aya. Gusa aya kusikiliza aya moja.</string>
+    <string name="prayer_choose_region">Chagua eneo</string>
+    <string name="prayer_adjust">Mbinu ya kuhesabu nyakati</string>
+    <string name="prayer_asr_method">Mbinu ya kuhesabu Alasiri</string>
+    <string name="prayer_custom_region">Weka eneo mwenyewe</string>
+    <string name="prayer_custom_city">Jina la eneo</string>
+    <string name="prayer_latitude">Latitudo (°)</string>
+    <string name="prayer_longitude">Longitudo (°)</string>
+    <string name="prayer_utc_offset">Tofauti na UTC (saa)</string>
+    <string name="prayer_coordinates_error">Hakikisha jina, latitudo, longitudo na tofauti ya UTC ni sahihi.</string>
+    <string name="prayer_exact_permission">Ruhusu kengele kwa wakati kamili</string>
+    <string name="compass_live">Mwelekeo wa simu %1$d°</string>
+    <string name="compass_calibrate">Shikilia simu kwa mlalo na uiweke mbali na metali au sumaku.</string>
+    <string name="compass_unavailable">Kifaa hakina sensa inayohitajika. Dira inaonyesha kaskazini juu.</string>
+    <string name="solo_quran_detail">Soma na sikiliza sura zote 114.</string>
+    <string name="solo_names_detail">Maana za majina na marejeo ya Qur’ani.</string>
+    <string name="solo_guides">Masomo ya vitendo</string>
+    <string name="solo_guides_detail">Udhu, swala na misingi ya dini.</string>
+    <string name="solo_local_books">Ongeza vitabu vya PDF ulivyonavyo.</string>
+    <string name="solo_names_back">Majina</string>
+    <string name="solo_import_book">Ongeza PDF</string>
+    <string name="solo_open_book">Fungua</string>
+    <string name="solo_remove_book">Ondoa</string>
+    <string name="solo_book_unavailable">Kitabu hakikuweza kufunguka.</string>
+    <string name="solo_water_demo">Ona mtiririko wa maji</string>
+    <string-array name="names_meanings">
+        <item>Mwingi wa rehema</item>
+        <item>Mwenye kurehemu</item>
+        <item>Mfalme na Mtawala</item>
+        <item>Aliyetakasika na kila upungufu</item>
+        <item>Aliyesalimika na kila upungufu</item>
+        <item>Mtoaji wa amani na usalama</item>
+        <item>Mlinzi na Mwangalizi</item>
+        <item>Mwenye enzi isiyoshindwa</item>
+        <item>Mwenye mamlaka kuu</item>
+        <item>Mwenye ukuu wa kweli</item>
+        <item>Muumba</item>
+        <item>Mwanzilishi wa viumbe</item>
+        <item>Mwenye kuvipa viumbe sura</item>
+        <item>Mwenye hekima kamili</item>
+    </string-array>
+    <string-array name="names_arabic">
+        <item>الرَّحْمَٰن</item>
+        <item>الرَّحِيم</item>
+        <item>الْمَلِك</item>
+        <item>الْقُدُّوس</item>
+        <item>السَّلَام</item>
+        <item>الْمُؤْمِن</item>
+        <item>الْمُهَيْمِن</item>
+        <item>الْعَزِيز</item>
+        <item>الْجَبَّار</item>
+        <item>الْمُتَكَبِّر</item>
+        <item>الْخَالِق</item>
+        <item>الْبَارِئ</item>
+        <item>الْمُصَوِّر</item>
+        <item>الْحَكِيم</item>
+    </string-array>
+    <string-array name="names_references">
+        <item>59:22</item>
+        <item>59:22</item>
+        <item>59:23</item>
+        <item>59:23</item>
+        <item>59:23</item>
+        <item>59:23</item>
+        <item>59:23</item>
+        <item>59:23</item>
+        <item>59:23</item>
+        <item>59:23</item>
+        <item>59:24</item>
+        <item>59:24</item>
+        <item>59:24</item>
+        <item>59:24</item>
+    </string-array>
+    <string name="prayer_offset_title">Rekebisha dakika za swala</string>
+    <string name="prayer_offset_error">Tumia dakika kati ya −60 na 60.</string>
+    <string name="home_next_prayer">Swala inayofuata</string>
+    <string name="home_prayer_time">%1$s  ·  %2$s</string>
+    <string name="home_prayer_location">%1$s  ·  %2$s</string>
+    <string name="home_prayer_minutes">Baada ya dakika %1$d</string>
+    <string name="home_prayer_hours">Baada ya saa %1$d na dakika %2$d</string>
+    <string name="quran_reader_options">Mipangilio</string>
+    <string name="quran_bookmark_save">Weka alama kwenye aya hii</string>
+    <string name="quran_bookmark_open">Rudi kwenye aya uliyoweka alama</string>
+    <string name="quran_bookmark_saved">Alama imehifadhiwa.</string>
+    <string name="quran_bookmark_empty">Bado hujaweka alama.</string>
+    <string name="quran_text_size">Ukubwa wa maandishi ya Kiarabu</string>
+    <string name="quran_ready">Gusa aya uisikilize</string>
+    <string name="quran_buffering">Inaandaa sauti…</string>
+    <string name="quran_playing">Inacheza %1$s · aya %2$d</string>
+    <string name="solo_read_reference">Soma aya</string>
+    <string name="quran_verse_menu">%1$s · aya %2$d</string>
+    <string name="quran_play_once">Sikiliza aya hii</string>
+    <string name="quran_play_from">Anza kusikiliza hapa</string>
+    <string name="quran_index_search">Tafuta sura kwa jina au namba</string>
+    <string name="dashboard_switch_child">Badili</string>
+    <string name="dashboard_attendance">Mahudhurio</string>
+    <string name="dashboard_attendance_teacher">Weka mahudhurio kwa darasa na tarehe.</string>
+    <string name="dashboard_attendance_parent">Angalia mahudhurio ya hivi karibuni.</string>
+    <string name="dashboard_attendance_date">Badili tarehe</string>
+    <string name="dashboard_attendance_present">Amehudhuria</string>
+    <string name="dashboard_attendance_absent">Hayupo</string>
+    <string name="dashboard_attendance_late">Amechelewa</string>
+    <string name="dashboard_attendance_excused">Ana udhuru</string>
+    <string name="dashboard_attendance_unmarked">Bado</string>
+    <string name="dashboard_attendance_empty">Hakuna mahudhurio yaliyorekodiwa.</string>
+    <string name="dashboard_record_saved">Rekodi imehifadhiwa.</string>
+    <string name="dashboard_record_failed">Rekodi haikuweza kuhifadhiwa.</string>
+    <string name="dashboard_assign_class">Panga mwanafunzi darasani</string>
+    <string name="dashboard_assign_class_detail">Chagua mwanafunzi aliyesajiliwa na darasa.</string>
+    <string name="dashboard_fee_details">Kiasi: %1$s\nMwisho wa malipo: %2$s\nHali: %3$s</string>
+    <string name="dashboard_fee_add">Ongeza ada</string>
+    <string name="dashboard_fee_name">Jina la ada</string>
+    <string name="dashboard_fee_amount">Kiasi (TZS)</string>
+    <string name="dashboard_fee_deadline">Tarehe ya mwisho (YYYY-MM-DD, hiari)</string>
+    <string name="dashboard_fee_report">NIMELIPA</string>
+    <string name="dashboard_fee_confirm">Thibitisha malipo</string>
+    <string name="dashboard_fee_report_prompt">Hifadhi taarifa kwamba umelipa ili mkuu wa madrassa aikague.</string>
+    <string name="dashboard_fee_confirm_prompt">Thibitisha baada ya kuhakiki malipo yaliyopokelewa.</string>
+    <string name="quran_mp3">Sauti za Qur’ani</string>
+    <string name="quran_mp3_detail">Chagua sura, kisha sikiliza MP3 au tafsiri.</string>
+    <string name="quran_arabic_only">Kiarabu pekee</string>
+    <string name="quran_translation">Tafsiri ya maana</string>
+    <string name="quran_tafsir">Tafsiri na maelezo</string>
+    <string name="quran_tafsir_sw">Tafsiri ya Kiswahili · QuranEnc</string>
+    <string name="quran_tafsir_en">Ibn Kathir kwa Kiingereza · Quran.com</string>
+    <string name="quran_translation_notes">Maelezo ya mchapishaji</string>
+    <string name="quran_read_notes">Sikiliza maelezo kwa sauti ya kifaa</string>
+    <string name="quran_translation_loading">Inafungua tafsiri…</string>
+    <string name="quran_translation_unavailable">Tafsiri haijapatikana kwa sasa.</string>
+    <string name="quran_edition_sw">Tafsiri ya Ali Mohsin Al-Barwani · QuranEnc</string>
+    <string name="quran_edition_en">Tafsiri ya Kituo cha Rowwad · QuranEnc</string>
+    <string name="quran_voice_reading">Sauti ya kifaa inasoma tafsiri au maelezo</string>
+    <string name="quran_voice_missing">Weka sauti ya lugha uliyochagua inayofanya kazi bila intaneti katika mipangilio ya Android.</string>
+    <string name="quran_translation_recording">MP3 ya sura kwa Kiingereza · QuranEnc</string>
+    <string name="solo_direct_source">Chanzo · %1$s</string>
+    <string name="quran_tafsir_online">Fungua chanzo ili kusoma tafsiri hii.</string>
+    <string name="manage_school">Usimamizi wa Madrassa</string>
+    <string name="manage_school_detail">Wazazi, usajili, walimu na programu.</string>
+    <string name="manage_parent">Sajili mzazi</string>
+    <string name="manage_parent_detail">Unda akaunti na nenosiri la kuanzia.</string>
+    <string name="manage_admit">Sajili mwanafunzi</string>
+    <string name="manage_admit_detail">Unganisha mwanafunzi na mzazi, darasa na programu.</string>
+    <string name="manage_programme">Ongeza programu au kitabu</string>
+    <string name="manage_programme_detail">Sanidi masomo ya Madrassa yako.</string>
+    <string name="manage_levels">Viwango vya Qur’ani na Hifdh</string>
+    <string name="manage_levels_detail">Sasisha maendeleo ya mwanafunzi.</string>
+    <string name="manage_archive">Weka mwanafunzi kwenye kumbukumbu</string>
+    <string name="manage_archive_detail">Sitisha ufikiaji wa mwanafunzi huku ukihifadhi rekodi zake.</string>
+    <string name="manage_restore">Rejesha mwanafunzi</string>
+    <string name="manage_restore_detail">Rejesha mwanafunzi aliyesitishwa.</string>
+    <string name="manage_save_failed">Haikuhifadhiwa. Hakiki taarifa au namba inayotumika tayari.</string>
+    <string name="manage_required">Taarifa hii inahitajika.</string>
+    <string name="manage_full_name">Jina kamili</string>
+    <string name="manage_phone">Simu yenye msimbo wa nchi</string>
+    <string name="manage_initial_password">Nenosiri la kuanzia</string>
+    <string name="manage_phone_format">Tumia msimbo wa nchi, mfano +255712345678.</string>
+    <string name="manage_password_rule">Angalau herufi 6 zenye herufi na namba.</string>
+    <string name="manage_ustadh_password_rule">Angalau herufi 6 zenye herufi, namba na alama.</string>
+    <string name="manage_admission_needs">Sajili mzazi na darasa kwanza.</string>
+    <string name="manage_choose_parent">Chagua mzazi</string>
+    <string name="manage_emergency">Simu ya dharura (hiari)</string>
+    <string name="manage_quran_level">Kiwango cha Qur’ani</string>
+    <string name="manage_hifz_level">Kiwango cha Hifdh</string>
+    <string name="manage_programme_name">Jina la programu au kitabu</string>
+    <string name="manage_password">Badili nenosiri</string>
+    <string name="manage_password_detail">Tumia nenosiri la sasa kuweka jipya.</string>
+    <string name="manage_current_password">Nenosiri la sasa</string>
+    <string name="manage_new_password">Nenosiri jipya</string>
+    <string name="manage_repeat_password">Rudia nenosiri jipya</string>
+    <string name="manage_password_mismatch">Nenosiri halifanani.</string>
+    <string name="manage_password_failed">Haikubadilishwa. Hakiki nenosiri la sasa na akaunti.</string>
+    <string name="manage_staff">Sajili Ustadh</string>
+    <string name="manage_staff_detail">Unda akaunti ya Ustadh katika Madrassa hii.</string>
+    <string name="manage_export">Hamisha ripoti ya wanafunzi</string>
+    <string name="manage_export_detail">Hifadhi CSV kwenye eneo unalochagua.</string>
+    <string name="manage_export_failed">Ripoti haikuweza kuhifadhiwa.</string>
+    <string name="manage_message">Andika ujumbe kwa mzazi</string>
+    <string name="manage_message_detail">Fungua ujumbe kwenye programu yako ya SMS.</string>
+    <string name="manage_open_sms">Fungua SMS</string>
+    <string name="quran_download_surah">Pakua sauti ya sura hii</string>
+    <string name="quran_download_english">Pakua MP3 ya Kiingereza</string>
+    <string name="quran_download_notice">Pakua sauti kwa matumizi bila intaneti. Acha kisoma Qur’ani wazi hadi ikamilike. Faili zilizokamilika zitabaki ukighairi.</string>
+    <string name="quran_download_progress">Aya %1$d kati ya %2$d</string>
+    <string name="quran_download_complete">Sauti imehifadhiwa kwa matumizi bila intaneti.</string>
+    <string name="quran_download_failed">Upakuaji umesimama. Jaribu tena kuendeleza faili zilizobaki.</string>
+    <string name="quran_tafsir_refresh">Sasisha kutoka chanzo</string>
+    <string name="manage_reset_parent">Weka upya nenosiri la mzazi</string>
+    <string name="manage_reset_parent_detail">Baada ya kuthibitisha utambulisho wa mzazi, mpe nenosiri la kuanzia kwa njia salama. Atalibadili anapoingia.</string>
+    <string name="manage_contact">Mawasiliano ya Madrassa</string>
+    <string name="manage_contact_detail">Pata simu na barua pepe ya Madrassa.</string>
+    <string name="manage_call">Piga simu</string>
+    <string name="source_reload">Pakia upya</string>
+    <string name="source_text_size">Ukubwa wa maandishi</string>
+    <string name="source_original">Ukurasa halisi wa mchapishaji · %1$s</string>
+    <string name="source_connecting">Inafungua chanzo…</string>
+    <string name="source_online_required">Ukurasa huu unahitaji intaneti. Angalia muunganisho kisha pakia upya.</string>
+    <string name="source_webview_missing">Sasisha Android System WebView ili kufungua ukurasa wa mchapishaji.</string>
+    <string name="hadith_published">Hadithi na maelezo</string>
+    <string name="hadith_source_note">HadeethEnc.com · Matini za mchapishaji. Fungua mtandaoni mara ya kwanza; nakala iliyohifadhiwa itasomeka bila intaneti.</string>
+    <string name="hadith_previous">Iliyotangulia</string>
+    <string name="hadith_next">Inayofuata</string>
+    <string name="hadith_all">Mkusanyiko wote</string>
+    <string name="hadith_download_required">Hadithi hii bado haijahifadhiwa. Unganisha intaneti kisha bonyeza Pakia upya, au fungua ukurasa wa mchapishaji.</string>
+    <string name="hadith_translation_missing">Tafsiri ya lugha hii haijapatikana. Jaribu tena au soma ukurasa wa mchapishaji.</string>
+    <string name="hadith_original">Soma ukurasa halisi wa mchapishaji</string>
+<string name="hadith_category">Aina za Hadithi</string>
+<string name="hadith_empty">Hakuna Hadithi katika lugha hii kwa aina hii.</string>
+<string-array name="hadith_categories"><item>Qur’ani na elimu zake</item><item>Hadithi na elimu zake</item><item>Akida</item><item>Fiqhi na misingi yake</item><item>Maadili na adabu</item><item>Dawa na kuamrisha mema</item><item>Sira na historia</item></string-array>
+<string name="books_published">Vitabu vya mchapishaji</string>
+<string name="books_source_note">Vitabu halisi vya Hadithi kutoka HadeethEnc.com. Hifadhi PDF ili usome kurasa zake bila intaneti. Maandishi, marejeo na taarifa za toleo hubaki kama yalivyochapishwa.</string>
+<string name="books_download">Hifadhi PDF</string>
+<string name="books_saved">Imehifadhiwa · Inasomeka bila intaneti</string>
+<string name="books_failed">Upakuaji haujakamilika. Angalia intaneti na nafasi ya simu, kisha jaribu tena.</string>
+<string name="books_cancel_download">Sitisha upakuaji</string>
+<string name="books_download_notice">Kitabu halisi kitapakuliwa kutoka HadeethEnc.com. PDF zinaweza kuwa kubwa; gharama za data zinaweza kutumika. Itasomeka bila intaneti baada ya kupakuliwa.</string>
+<string name="books_page">Nenda ukurasa</string>
+<string name="quran_media_channel">Usikilizaji wa Qur’ani</string>
+<string name="quran_pause">Pumzisha</string>
+<string name="quran_resume">Endelea</string>
+<string name="quran_paused">Usikilizaji umepumzishwa</string>
+<string name="backup_title">Nakala salama</string>
+<string name="backup_management_detail">Hifadhi au rejesha taarifa za Madrassa kwa nakala iliyosimbwa.</string>
+<string name="backup_export">Hifadhi nakala</string>
+<string name="backup_restore">Rejesha nakala</string>
+<string name="backup_explanation">Nakala inalinda taarifa za Madrassa kwa nenosiri tofauti. Nenosiri la mkuu linahitajika kuhifadhi taarifa. Hifadhi nenosiri la nakala mahali salama; haliwezi kurejeshwa. Vitabu na sauti zilizopakuliwa hazijumuishwi.</string>
+<string name="backup_head_password">Nenosiri la mkuu la sasa</string>
+<string name="backup_passphrase">Nenosiri la nakala</string>
+<string name="backup_password_rule">Tumia kauli ya siri yenye herufi 12 au zaidi.</string>
+<string name="backup_failed">Haijakamilika. Hakuna taarifa zilizorejeshwa nusu. Hakiki nenosiri, nafasi ya simu na uhalali wa nakala.</string>
+<string name="backup_saved">Nakala iliyosimbwa imehifadhiwa.</string>
+<string name="backup_restore_notice">Kurejesha kutabadilisha taarifa za Madrassa hii tu kuwa zile za nakala. Taarifa mpya zaidi za Madrassa hii zitaondolewa. Madrassa nyingine hazibadilishwi. Ukisha rejesha, ingia tena.</string>
+<string name="backup_confirm_restore">Rejesha taarifa</string>
+<string name="backup_restored">Taarifa zimerejeshwa. Ingia tena.</string>
+<string name="backup_working">Inachakata nakala…</string>
+<string name="backup_ready">Tayari</string>
+<string name="cloud_title">Huduma za Madrassa</string>
+<string name="cloud_connection">Unganisha Madrassa</string>
+<string name="cloud_connection_detail">Msimamizi wa huduma atakupa kiungo cha kuunganisha Madrassa. Tumia kiungo cha huduma unayoamini. Masomo binafsi yanaendelea kufanya kazi bila muunganisho huu.</string>
+<string name="cloud_connection_link">Kiungo cha huduma</string>
+<string name="cloud_connect">Unganisha</string>
+<string name="cloud_bad_connection">Kiungo si sahihi. Omba kiungo cha Madrassa kwa msimamizi.</string>
+<string name="cloud_signin">Ingia kwenye huduma</string>
+<string name="cloud_optional">Akaunti hii inaunganisha taarifa kati ya simu. Ni tofauti na nenosiri la Madrassa lililohifadhiwa kwenye simu hii.</string>
+<string name="cloud_email">Barua pepe</string>
+<string name="cloud_name">Jina kamili</string>
+<string name="cloud_signup">Fungua akaunti ya huduma</string>
+<string name="cloud_recover">Rejesha akaunti ya huduma</string>
+<string name="cloud_recovery_detail">Msimbo wa tarakimu sita utatumwa kwa barua pepe yako. Utaweka msimbo na nenosiri jipya hapa kwenye programu.</string>
+<string name="cloud_send_link">Tuma msimbo wa kurejesha</string>
+<string name="cloud_link_sent">Ombi limepokelewa. Angalia barua pepe yako.</string>
+<string name="cloud_verify">Thibitisha barua pepe</string>
+<string name="cloud_verify_detail">Thibitisha barua pepe kabla ya kutumia taarifa za Madrassa. Tuma msimbo na uweke msimbo wa tarakimu sita hapa.</string>
+<string name="cloud_refresh">Pakia upya</string>
+<string name="cloud_logout">Toka kwenye huduma</string>
+<string name="cloud_submit_registration">Wasilisha usajili kwa ukaguzi</string>
+<string name="cloud_redeem">Tumia msimbo wa mwaliko</string>
+<string name="cloud_review">Kagua usajili</string>
+<string name="cloud_local_password">Nenosiri la mkuu kwenye simu hii</string>
+<string name="cloud_invite_code">Msimbo wa mwaliko</string>
+<string name="cloud_head">Mkuu wa Madrassa</string>
+<string name="cloud_parent">Mzazi au mlezi</string>
+<string name="cloud_teacher">Mwalimu</string>
+<string name="cloud_activate">Washa usajili uliokubaliwa</string>
+<string name="cloud_upload">Tuma taarifa za simu hii</string>
+<string name="cloud_download">Pakua nakala ya huduma</string>
+<string name="cloud_synced">Taarifa zimesawazishwa.</string>
+<string name="cloud_invite">Mwalike mzazi au mwalimu</string>
+<string name="cloud_revoke">Ondoa ruhusa ya huduma</string>
+<string name="cloud_message">Andika ujumbe</string>
+<string name="cloud_message_history">Historia ya ujumbe</string>
+<string name="cloud_open_local">Fungua Madrassa kwenye simu</string>
+<string name="cloud_cached">Nakala iliyohifadhiwa · Itumike kusoma tu. Unganisha intaneti ili kufanya mabadiliko.</string>
+<string name="cloud_inbox">Ujumbe wa Madrassa</string>
+<string name="cloud_alerts">Niarifu kuhusu ujumbe mpya</string>
+<string name="cloud_student">Taarifa za mwanafunzi</string>
+<string name="cloud_report_fee">Nimeripoti malipo</string>
+<string name="cloud_report_notice">Hii inaripoti kuwa umelipa; haihamishi fedha. Mkuu wa Madrassa atahakiki malipo.</string>
+<string name="cloud_attendance">Weka mahudhurio ya leo</string>
+<string name="cloud_present">Yupo</string>
+<string name="cloud_absent">Hayupo</string>
+<string name="cloud_late">Amechelewa</string>
+<string name="cloud_excused">Ameruhusiwa</string>
+<string name="cloud_empty">Hakuna taarifa hapa kwa sasa.</string>
+<string name="cloud_invite_notice">Msimbo huu ni kwa mtu uliyemchagua tu. Mpe yeye kwa usalama. Msimbo unaisha baada ya siku saba.</string>
+<string name="cloud_revoke_notice">Mtu huyu hataweza kufungua taarifa kupitia huduma. Nakala ambazo tayari amehifadhi bila intaneti haziwezi kufutwa kwa mbali.</string>
+<string name="cloud_message_text">Ujumbe</string>
+<string name="cloud_sms_consent">Tuma pia SMS yenye gharama. Ninathibitisha ruhusa ya mpokeaji.</string>
+<string name="cloud_send">Tuma ujumbe</string>
+<string name="cloud_message_rule">Andika ujumbe wenye herufi 1–1600.</string>
+<string name="cloud_message_saved">Ujumbe umehifadhiwa. Angalia hali ya uwasilishaji katika historia.</string>
+<string name="cloud_approve">Kubali usajili</string>
+<string name="cloud_reject">Kataa usajili</string>
+<string name="cloud_reason">Sababu ya uamuzi</string>
+<string name="cloud_working">Inaunganisha huduma…</string>
+<string name="cloud_conflict">Taarifa zimebadilishwa kwenye huduma. Mabadiliko ya simu hii yamehifadhiwa. Pakua nakala mpya kabla ya kutuma tena.</string>
+<string name="cloud_sms_setup">Mtoa huduma wa SMS bado hajaunganishwa. Ujumbe wa ndani ya programu unapatikana.</string>
+<string name="cloud_invite_invalid">Msimbo huu si halali, umetumika au muda wake umeisha. Omba mwaliko mpya.</string>
+<string name="cloud_access_denied">Huna ruhusa ya taarifa hizi, au usajili bado haujakubaliwa.</string>
+<string name="cloud_signin_required">Ingia tena kwenye akaunti ya huduma.</string>
+<string name="cloud_failed">Ombi halijakamilika. Angalia muunganisho, taarifa ulizoingiza na mipangilio ya huduma. Hakuna mafanikio yanayodhaniwa.</string>
+<string name="cloud_new_messages">Una ujumbe mpya %1$d kutoka Madrassa.</string>
+<string name="cloud_otp_detail">Weka msimbo wa tarakimu sita kutoka kwenye barua pepe. Msimbo unatumika mara moja tu.</string>
+<string name="cloud_otp_phrase">Maneno ya usalama: %1$s. Yahakiki katika barua pepe.</string>
+<string name="cloud_registration_email">Tumia barua pepe ileile iliyo kwenye usajili wa Madrassa.</string>
+<string name="cloud_reset_local_head">Rejesha nenosiri la mkuu</string>
+<string name="cloud_service_password">Nenosiri la akaunti ya huduma</string>
+<string name="cloud_local_link_required">Unganisha Madrassa hii kwa nenosiri lake la sasa kwanza. Akaunti za kwenye simu pekee haziwezi kurejeshwa kwa barua pepe bila kuunganishwa awali.</string>
+<string name="cloud_otp_code">Msimbo wa tarakimu sita</string>
+<string name="cloud_alert_permission">Ruhusu arifa kwenye mipangilio ya simu ili kupokea ujumbe mpya.</string>
+<string name="cloud_payload_limit">Taarifa hizi ni kubwa kuliko kikomo cha huduma. Hifadhi nakala iliyosimbwa na wasiliana na msimamizi.</string>
+<string name="quran_recorded_meanings">Sauti iliyorekodiwa ya maana</string>
+<string name="quran_sw_local">Kiswahili · MP3 ulizoleta</string>
+<string name="quran_sw_local_notice">Chagua folda yenye rekodi halali za Kiswahili. Tumia majina sw-001.mp3 hadi sw-114.mp3 kulingana na sura. Hakuna sauti ya Kiswahili ya mchapishaji inayodhaniwa.</string>
+<string name="quran_seek">Nenda sehemu ya sauti</string>
+<string name="cloud_bulk">Ujumbe kwa kundi</string>
+<string name="cloud_bulk_history">Foleni ya ujumbe</string>
+<string name="cloud_bulk_limit">Chagua wazazi 1 hadi 100.</string>
+<string name="cloud_bulk_notice">Seva iliyosanidiwa huendeleza foleni. Kusitisha huzuia wapokeaji wanaofuata; ujumbe uliotumwa hauwezi kufutwa. SMS inaweza kutozwa na mtoa huduma.</string>
+<string name="cloud_bulk_next">Shughulikia anayefuata</string>
+<string name="cloud_pause">Sitisha kwa muda</string>
+<string name="cloud_resume">Endeleza foleni</string>
+<string name="cloud_state_queued">Inasubiri</string>
+<string name="cloud_state_processing">Inashughulikiwa</string>
+<string name="cloud_state_paused">Imesitishwa kwa muda</string>
+<string name="cloud_state_completed">Imeshughulikiwa</string>
+<string name="cloud_state_available">Inapatikana ndani ya programu</string>
+<string name="cloud_state_submitting">Inawasilishwa</string>
+<string name="cloud_state_accepted">Imepokelewa na mtoa huduma</string>
+<string name="cloud_state_delivered">Imefikishwa</string>
+<string name="cloud_state_failed">Imeshindikana</string>
+<string name="cloud_state_unknown">Hali haijathibitishwa; usitume tena bila kukagua</string>
+<string name="cloud_state_approved">Imeidhinishwa</string>
+<string name="cloud_state_pending">Inasubiri uhakiki</string>
+<string name="cloud_state_rejected">Haijaidhinishwa</string>
+<string name="cloud_state_suspended">Imesimamishwa</string>
+<string name="cloud_school_data">Taarifa za shule</string>
+<string name="cloud_people">Wazazi na walimu</string>
+<string name="cloud_messages">Mawasiliano</string>
+<string name="cloud_security">Usalama na ufikiaji</string>
+<string name="cloud_keltap_delivery">Angalia ripoti ya ujumbe katika tovuti ya Keltap ili kuthibitisha hali ya uwasilishaji.</string>
+<string name="solo_lesson_summary">%1$s · Hatua %2$d</string>
+<string name="solo_offline_recitation">Mazoezi ya kisomo nje ya mtandao</string>
+<string name="solo_offline_recitation_detail">Sikiliza Al-Fatiha, Al-Ikhlasi, Al-Falaq na An-Nas aya kwa aya.</string>
+<string name="islamic_adhan_neutral_reminder">Ikiwa ukumbusho wa sauti utashirikiwa, matumizi yake yatatumia ujumbe rahisi wa tahadhari — si recitation ya adhan.</string>
+
+
+
+
+
+
+
+
+
+
+
+<string name="dashboard_add_class_sub">Unda darasa jipya</string>
+<string name="dialog_save">HIFADHI</string>
+<string name="dashboard_none">Hakuna taarifa kwa sasa</string>
+<string name="hifz_practice">Mazoezi ya Hifz</string>
+<string name="hifz_shelf">Jirekodi na ulinganishe kisomo chako na qari.</string>
+<string name="hifz_manual_review">Rekodi inahifadhiwa kwa muda kwenye simu. Jisikilize, kisha linganisha na kisomo cha qari. Muulize mwalimu kuhusu matamshi na Tajwid.</string>
+<string name="hifz_show_hide">Onyesha au ficha aya</string>
+<string name="hifz_record">Anza kurekodi</string>
+<string name="hifz_stop">Simamisha kurekodi</string>
+<string name="hifz_replay">Sikiliza rekodi yako</string>
+<string name="hifz_example">Sikiliza kisomo cha qari</string>
+<string name="hifz_audio_error">Rekodi haipatikani. Hakiki ruhusa ya maikrofoni kisha jaribu tena.</string>
+<string name="hifz_recording">Inarekodi…</string>
+<string name="study_reminder">Kikumbusho cha Qur’ani</string>
+<string name="study_reminder_off">Zima kikumbusho</string>
+<string name="study_reminder_text">Fungua Qur’ani upitie kisomo au hifz.</string>
+<string name="mosque_title">Msikiti</string>
+<string name="mosque_detail">Chagua msikiti karibu na eneo lako la swala au andika jina mwenyewe.</string>
+<string name="mosque_search">Tafuta misikiti ya karibu</string>
+<string name="mosque_manual">Andika jina la msikiti</string>
+<string name="mosque_clear">Ondoa msikiti uliochaguliwa</string>
+<string name="mosque_location_notice">Utafutaji hutuma eneo lako la swala lililokadiriwa kwa huduma ya Overpass.</string>
+<string name="mosque_no_result">Hakuna msikiti wenye jina ulioonekana karibu hapa. Unaweza kuandika jina mwenyewe.</string>
+<string name="mosque_lookup_failed">Utafutaji umeshindikana. Jaribu tena au andika jina mwenyewe.</string>
+<string name="mosque_name">Jina la msikiti</string>
+<string name="mosque_no_selection">Hakuna msikiti uliochaguliwa.</string>
+<string name="tajwid_resources">Nyenzo za Tajwid</string>
+<string name="tajwid_resources_detail">Fungua vitabu vya Tajwid na usomaji kutoka kwa wachapishaji.</string>
+<string name="teacher_message_guardian">Tuma ujumbe kwa mlezi</string>
+<string name="staff_email">Barua pepe kwa walimu</string>
+<string name="staff_email_history">Historia ya barua pepe za walimu</string>
+<string name="staff_email_subject">Mada ya barua pepe</string>
+<string name="staff_email_setup">Huduma ya barua pepe bado haijaunganishwa.</string>
+<string name="mushaf_publisher">Toleo la msahafu la mchapishaji</string>
+<string-array name="compass_cardinals"><item>K</item><item>M</item><item>S</item><item>G</item></string-array>
 </resources>

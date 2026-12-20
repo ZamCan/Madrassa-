@@ -17,12 +17,17 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <queries>
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE" />
-        </intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
     </queries>
 
     <application
@@ -37,10 +42,43 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true">
 
+        <service android:name=".cloud.InboxJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
+        <activity android:name=".cloud.CloudSchoolActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <service android:name=".quran.QuranPlaybackService" android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".salah.AdhanPlaybackService"
+            android:exported="false" android:foregroundServiceType="mediaPlayback" />
+
+        <activity android:name=".backup.BackupActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".management.SchoolManagementActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".management.PasswordActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".salah.MosqueActivity" android:exported="false" />
+        <activity android:name=".quran.HifzPracticeActivity" android:exported="false" />
+        <receiver android:name=".quran.StudyReminder" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <activity android:name=".quran.QuranReaderActivity" android:exported="false" />
+        <activity android:name=".sources.SunnahActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".sources.HadithCatalogActivity" android:exported="false" />
+        <activity android:name=".sources.PublishedBooksActivity" android:exported="false" />
+        <activity android:name=".sources.SourcePageActivity" android:exported="false" />
+        <activity android:name=".sources.PublishedHadithActivity" android:exported="false" />
+        <activity android:name=".solo.LocalBookActivity" android:exported="false" />
+
         <activity
             android:name=".SoloLearningActivity"
             android:exported="false" />
 
+        <activity android:name=".academic.AcademicClassSessionActivity" android:exported="false" />
+        <activity android:name=".solo.CurriculumActivity" android:exported="false" />
         <activity android:name=".solo.CinematicQuranActivity" android:exported="false" />
         <activity android:name=".solo.MushafReaderActivity" android:exported="false" />
         <activity android:name=".solo.QuranAudioLibraryActivity" android:exported="false" />
@@ -107,6 +145,7 @@
 
         <activity
             android:name=".SplashActivity"
+            android:theme="@style/EduNoorLaunchTheme"
             android:exported="true">
 
             <intent-filter>

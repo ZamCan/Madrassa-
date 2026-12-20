@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="curriculum_title">School subjects and the Quran</string>
+    <string name="curriculum_intro">Choose a subject to explore a topic, read its passages and try an exercise.</string>
+    <string name="curriculum_connection">The passage and its connection</string>
+    <string name="curriculum_practice">Try it yourself</string>
+    <string name="curriculum_show_answer">Show answer and reasoning</string>
+    <string name="curriculum_hide_answer">Hide answer</string>
+    <string name="curriculum_sources">Lesson sources</string>
+    <string name="curriculum_passage_error">This passage is unavailable in the verified lesson pack.</string>
+    <string name="curriculum_error">This lesson is unavailable.</string>
+    <string name="curriculum_notes">Translator’s notes</string>
+    <string name="curriculum_editions">Text and translation editions</string>
+    <string name="curriculum_defaults">Always show translations</string>
+    <string name="curriculum_lesson_count">Lessons · %1$d</string>
+    <string name="curriculum_website_error">This device cannot open the link.</string>
+    <string name="curriculum_notice">Copyright notice</string>
+    <string name="curriculum_licence">Terms of use</string>
+    <string name="curriculum_next">Next lesson · %1$s</string>
+    <string name="curriculum_search">Search a topic or verse reference</string>
+    <string name="curriculum_no_matches">No matching lessons.</string>
+</resources>

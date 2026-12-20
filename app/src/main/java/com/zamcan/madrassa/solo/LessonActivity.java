@@ -10,6 +10,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -39,9 +40,14 @@ public class LessonActivity extends Activity {
     private TextView arabicLine;
     private TextView translitLine;
     private TextView bodyLine;
+    private TextView guideLine;
     private TextView audioButton;
     private TextView stepCounter;
-    private LinearLayout dotsRow;
+    private ProgressBar progress;
+    private ScrollView lessonScroll;
+    private TextView stepTitle;
+    private TextView audioNote;
+    private TextView sourceButton;
     private TextView prevButton;
     private TextView nextButton;
 
@@ -147,7 +153,9 @@ public class LessonActivity extends Activity {
             if (audioButton != null) audioButton.setText(getString(R.string.solo_lesson_listen));
         });
         buildUi(root);
-        showStep(0);
+        int savedStep = getSharedPreferences("lesson_progress", MODE_PRIVATE)
+                .getInt(category.id + "/" + lesson.id, 0);
+        showStep(Math.max(0, Math.min(savedStep, lesson.steps.size() - 1)));
 
         setContentView(root);
     }
@@ -179,7 +187,7 @@ public class LessonActivity extends Activity {
         headerWords.setOrientation(LinearLayout.VERTICAL);
 
         TextView eyebrow = text(
-                category.title + "  " + category.symbol,
+                category.title,
                 10.5f,
                 getColor(R.color.edunoor_gold_deep),
                 true
@@ -220,6 +228,7 @@ public class LessonActivity extends Activity {
          * =====================================================
          */
         ScrollView scroll = new ScrollView(this);
+        lessonScroll = scroll;
         scroll.setFillViewport(true);
 
         LinearLayout content = new LinearLayout(this);
@@ -235,12 +244,39 @@ public class LessonActivity extends Activity {
                 getDrawable(R.drawable.edunoor_canvas)
         );
 
+        stepTitle = text("", 19, getColor(R.color.edunoor_walnut), true);
+        stepTitle.setGravity(Gravity.CENTER);
+        stepTitle.setPadding(0, 0, 0, dp(8));
+        stepCard.addView(stepTitle, new LinearLayout.LayoutParams(-1, -2));
+
         stepImage = new ImageView(this);
         stepImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        stepImage.setBackground(getDrawable(R.drawable.edunoor_canvas));
+        stepImage.setClipToOutline(true);
+        stepImage.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         stepCard.addView(
                 stepImage,
-                new LinearLayout.LayoutParams(dp(190), dp(190))
+                new LinearLayout.LayoutParams(-1, dp(215))
         );
+
+        if ("wudu".equals(category.id)) {
+            TextView water = EduNoorButton.secondary(this, getString(R.string.solo_water_demo));
+            water.setOnClickListener(view -> {
+                android.widget.FrameLayout scene = new android.widget.FrameLayout(this);
+                scene.addView(new WuduWaterView(this), new android.widget.FrameLayout.LayoutParams(
+                        -1, dp(205)));
+                new android.app.AlertDialog.Builder(this).setTitle(R.string.solo_water_demo)
+                        .setView(scene).setPositiveButton(R.string.dialog_ok, null).show();
+            });
+            stepCard.addView(water, new LinearLayout.LayoutParams(-1, -2));
+        }
+
+        guideLine = text("", 16, getColor(R.color.edunoor_ink), false);
+        guideLine.setGravity(Gravity.START);
+        guideLine.setLineSpacing(dp(3), 1f);
+        LinearLayout.LayoutParams guideParams = new LinearLayout.LayoutParams(-1, -2);
+        guideParams.topMargin = dp(14);
+        stepCard.addView(guideLine, guideParams);
 
         arabicLine = text("", 22,
                 getColor(R.color.edunoor_ink), false);
@@ -266,7 +302,8 @@ public class LessonActivity extends Activity {
 
         bodyLine = text("", 13.5f,
                 getColor(R.color.edunoor_ink_soft), false);
-        bodyLine.setGravity(Gravity.CENTER);
+        bodyLine.setGravity(Gravity.START);
+        bodyLine.setTextSize(16);
         bodyLine.setLineSpacing(dp(3), 1f);
         LinearLayout.LayoutParams bodyParams =
                 new LinearLayout.LayoutParams(
@@ -275,6 +312,10 @@ public class LessonActivity extends Activity {
                 );
         bodyParams.topMargin = dp(10);
         stepCard.addView(bodyLine, bodyParams);
+        sourceButton = EduNoorButton.secondary(this, "");
+        LinearLayout.LayoutParams sourceParams = new LinearLayout.LayoutParams(-1, -2);
+        sourceParams.topMargin = dp(10);
+        stepCard.addView(sourceButton, sourceParams);
 
         audioButton = EduNoorButton.primary(this,
                 getString(R.string.solo_lesson_listen));
@@ -287,7 +328,7 @@ public class LessonActivity extends Activity {
         audioButton.setOnClickListener(v -> toggleAudio());
         stepCard.addView(audioButton, audioParams);
 
-        TextView audioNote = text(
+        audioNote = text(
                 getString(R.string.solo_audio_provenance),
                 9.5f,
                 getColor(R.color.edunoor_muted),
@@ -307,19 +348,11 @@ public class LessonActivity extends Activity {
                 )
         );
 
-        /*
-         * STEP PROGRESS DOTS
-         */
-        dotsRow = new LinearLayout(this);
-        dotsRow.setGravity(Gravity.CENTER);
-        dotsRow.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams dotsParams =
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-        dotsParams.topMargin = dp(14);
-        content.addView(dotsRow, dotsParams);
+        progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(lesson.steps.size());
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(
+                getColor(R.color.edunoor_emerald_primary)));
+        progress.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
         stepCounter = text("", 11,
                 getColor(R.color.edunoor_muted), false);
@@ -330,7 +363,7 @@ public class LessonActivity extends Activity {
                         LinearLayout.LayoutParams.WRAP_CONTENT
                 );
         counterParams.topMargin = dp(6);
-        content.addView(stepCounter, counterParams);
+
 
         /*
          * PREV / NEXT NAVIGATION
@@ -350,12 +383,12 @@ public class LessonActivity extends Activity {
                 getString(R.string.solo_lesson_next));
 
         LinearLayout.LayoutParams prevParams =
-                new LinearLayout.LayoutParams(0, dp(46), 1);
-        prevParams.rightMargin = dp(5);
+                new LinearLayout.LayoutParams(0, -2, 1);
+        prevParams.setMarginEnd(dp(5));
 
         LinearLayout.LayoutParams nextParams =
-                new LinearLayout.LayoutParams(0, dp(46), 1);
-        nextParams.leftMargin = dp(5);
+                new LinearLayout.LayoutParams(0, -2, 1);
+        nextParams.setMarginStart(dp(5));
 
         prevButton.setOnClickListener(v -> {
             if (stepIndex > 0) {
@@ -365,12 +398,16 @@ public class LessonActivity extends Activity {
         nextButton.setOnClickListener(v -> {
             if (stepIndex < lesson.steps.size() - 1) {
                 showStep(stepIndex + 1);
+            } else {
+                getSharedPreferences("lesson_progress", MODE_PRIVATE).edit()
+                        .remove(category.id + "/" + lesson.id).apply();
+                finish();
             }
         });
 
         navRow.addView(prevButton, prevParams);
         navRow.addView(nextButton, nextParams);
-        content.addView(navRow, navParams);
+
 
         scroll.addView(
                 content,
@@ -388,6 +425,13 @@ public class LessonActivity extends Activity {
                         1
                 )
         );
+        LinearLayout dock = new LinearLayout(this);
+        dock.setOrientation(LinearLayout.VERTICAL);
+        dock.setPadding(dp(16), dp(5), dp(16), dp(8));
+        dock.addView(progress, new LinearLayout.LayoutParams(-1, dp(6)));
+        dock.addView(stepCounter, counterParams);
+        dock.addView(navRow, navParams);
+        root.addView(dock, new LinearLayout.LayoutParams(-1, -2));
     }
 
     @SuppressLint("DiscouragedApi")
@@ -396,6 +440,10 @@ public class LessonActivity extends Activity {
         audioPlayer.stop();
         stepIndex = index;
         SoloContent.Step step = lesson.steps.get(index);
+        getSharedPreferences("lesson_progress", MODE_PRIVATE).edit()
+                .putInt(category.id + "/" + lesson.id, index).apply();
+        lessonScroll.scrollTo(0, 0);
+        stepTitle.setText(step.title);
 
         /*
          * Visual (optional - some lesson steps use lesson audio instead
@@ -430,7 +478,34 @@ public class LessonActivity extends Activity {
             translitLine.setVisibility(View.GONE);
         }
 
+        guideLine.setText(step.guide);
+        guideLine.setVisibility(step.guide.isEmpty() ? View.GONE : View.VISIBLE);
         bodyLine.setText(step.body);
+        ScriptureLink.inline(this,bodyLine);
+        arabicLine.setOnClickListener(null);
+        if(step.audio!=null&&step.audio.matches("[0-9]{6}\\.mp3"))
+            ScriptureLink.bind(this,arabicLine,Integer.parseInt(step.audio.substring(0,3)),Integer.parseInt(step.audio.substring(3,6)));
+        bodyLine.setVisibility(step.body.isEmpty() ? View.GONE : View.VISIBLE);
+        sourceButton.setVisibility(step.source.isEmpty() ? View.GONE : View.VISIBLE);
+        sourceButton.setText(getString(R.string.solo_direct_source, step.source));
+        sourceButton.setOnClickListener(v -> {
+            try {
+                android.net.Uri source = android.net.Uri.parse(step.sourceUrl);
+                java.util.List<String> parts = source.getPathSegments();
+                if ("quran.com".equals(source.getHost()) && parts.size() == 2) {
+                    startActivity(new android.content.Intent(this,
+                            com.zamcan.madrassa.quran.QuranReaderActivity.class)
+                            .putExtra(com.zamcan.madrassa.quran.QuranReaderActivity.EXTRA_SURAH,
+                                    Integer.parseInt(parts.get(0)))
+                            .putExtra(com.zamcan.madrassa.quran.QuranReaderActivity.EXTRA_AYAH,
+                                    Integer.parseInt(parts.get(1))));
+                } else {
+                    com.zamcan.madrassa.sources.SourcePageActivity.open(this, step.sourceUrl);
+                }
+            } catch (android.content.ActivityNotFoundException unavailable) {
+                Toast.makeText(this, R.string.quran_unavailable, Toast.LENGTH_SHORT).show();
+            }
+        });
 
         // Recitation button only for steps that carry audio.
         if (step.audio != null && !step.audio.isEmpty()) {
@@ -440,19 +515,8 @@ public class LessonActivity extends Activity {
             audioButton.setVisibility(View.GONE);
         }
 
-        // Progress dots: filled for the current step.
-        dotsRow.removeAllViews();
-        for (int i = 0; i < lesson.steps.size(); i++) {
-            TextView dot = new TextView(this);
-            dot.setText(i == index ? "●" : "○");
-            dot.setTextSize(11);
-            dot.setTextColor(i == index
-                    ? getColor(R.color.edunoor_gold_deep)
-                    : getColor(R.color.edunoor_muted));
-            dot.setPadding(dp(4), 0, dp(4), 0);
-            dotsRow.addView(dot);
-        }
-
+        audioNote.setVisibility(audioButton.getVisibility());
+        progress.setProgress(index + 1);
         stepCounter.setText(getString(
                 R.string.solo_lesson_step_of,
                 index + 1,
@@ -466,9 +530,6 @@ public class LessonActivity extends Activity {
         nextButton.setText(getString(last
                 ? R.string.solo_lesson_done
                 : R.string.solo_lesson_next));
-        if (last) {
-            nextButton.setOnClickListener(v -> finish());
-        }
     }
 
     private void toggleAudio() {

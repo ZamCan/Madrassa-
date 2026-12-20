@@ -24,7 +24,8 @@ public final class FeeService {
     }
 
     public OperationResult<Fee> createFee(Fee fee) {
-        if (fee == null || blank(fee.studentId) || blank(fee.type) || fee.amount < 0) {
+        if (fee == null || blank(fee.studentId) || blank(fee.type)
+                || !Double.isFinite(fee.amount) || fee.amount < 0) {
             return invalid("fee_invalid");
         }
 

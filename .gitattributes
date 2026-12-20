@@ -1,0 +1,4 @@
+app/src/main/assets/quran/** -text
+app/src/main/assets/hadith/** -text
+app/src/main/assets/solo/audio/** -text
+app/src/main/assets/pack.json -text

@@ -3,7 +3,6 @@
   "categories": [
     {
       "id": "wudu",
-      "symbol": "☾",
       "title": {
         "sw": "Utakasaji (Wudhu)",
         "en": "Wudu (Ablution)",
@@ -32,12 +31,14 @@
                 "ar": "١. النية"
               },
               "body": {
-                "sw": "Nia iko moyoni: unataka kutoa wudhu kwa ajili ya swalat. Hu lazimi kusema kwa sauti.",
+                "sw": "Weka nia moyoni ya kutawadha kwa ajili ya swala. Si lazima kuitamka kwa sauti.",
                 "en": "The intention is in the heart: you intend to perform wudu for prayer. It need not be spoken.",
                 "ar": "النية في القلب: القصد أداء الوضوء للصلاة، ولا يلزم النطق بها."
               },
               "arabic": "",
-              "translit": ""
+              "translit": "",
+              "source": "Sahih al-Bukhari 1",
+              "source_url": "https://sunnah.com/bukhari:1"
             },
             {
               "image": "solo_wudu_hands",
@@ -47,12 +48,14 @@
                 "ar": "٢. غسل الكفين"
               },
               "body": {
-                "sw": "Osha mikono yote miwili mara tatu, kuanzia vidole hadi mabaka.",
+                "sw": "Osha mikono yote miwili hadi vifundoni mara tatu.",
                 "en": "Wash both hands up to the wrists three times.",
                 "ar": "اغسل كفيك ثلاث مرات."
               },
-              "arabic": "بِسْمِ اللَّهِ",
-              "translit": "Bismillāh"
+              "arabic": "",
+              "translit": "",
+              "source": "Sahih al-Bukhari 159",
+              "source_url": "https://sunnah.com/bukhari:159"
             },
             {
               "image": "solo_wudu_mouth_nose",
@@ -62,12 +65,14 @@
                 "ar": "٣. المضمضة والاستنشاق"
               },
               "body": {
-                "sw": "Chuja maji kinywani mara tatu, kisha vuta maji punjeni na yatoe mara tatu.",
+                "sw": "Sukutua kwa maji, kisha vuta maji kidogo puani na uyatoe. Rudia mara tatu.",
                 "en": "Rinse the mouth three times, then sniff water into the nose and expel it three times.",
-                "ar": "تسمض وتمتثر ثلاث مرات."
+                "ar": "تمضمض واستنشق الماء ثم استنثر ثلاث مرات."
               },
               "arabic": "",
-              "translit": ""
+              "translit": "",
+              "source": "Sahih al-Bukhari 159",
+              "source_url": "https://sunnah.com/bukhari:159"
             },
             {
               "image": "solo_wudu_face",
@@ -82,7 +87,9 @@
                 "ar": "اغسل وجهك كله ثلاث مرات."
               },
               "arabic": "",
-              "translit": ""
+              "translit": "",
+              "source": "Sahih al-Bukhari 159",
+              "source_url": "https://sunnah.com/bukhari:159"
             },
             {
               "image": "solo_wudu_arms",
@@ -97,7 +104,9 @@
                 "ar": "اغسل الذراع اليمنى ثلاثا ثم اليسرى."
               },
               "arabic": "",
-              "translit": ""
+              "translit": "",
+              "source": "Sahih al-Bukhari 159",
+              "source_url": "https://sunnah.com/bukhari:159"
             },
             {
               "image": "solo_wudu_head",
@@ -107,12 +116,19 @@
                 "ar": "٦. مسح الرأس والأذنين"
               },
               "body": {
-                "sw": "Futa kichwa chote mmarika mara moja, na masikio kwa vidole.",
-                "en": "Wipe the wet head once, and the ears with the fingers.",
-                "ar": "امسح رأسك مرة واحدة وأذنيك."
+                "sw": "Enyi mlio amini! Mnapo simama kwa ajili ya Swala basi osheni nyuso zenu, na mikono yenu mpaka vifundoni, na mpake vichwa vyenu, na osheni miguu yenu mpaka vifundoni. Na mkiwa na janaba basi ogeni. Na mkiwa wagonjwa au mmo safarini, au mmoja wenu ametoka chooni au mmewagusa wanawake, na hamkupata maji, basi tayamamuni vumbi lilio safi, na mpake nyuso zenu na mikono yenu. Hapendi Mwenyezi Mungu kukutieni katika taabu; bali anataka kukutakaseni na kutimiza neema yake juu yenu ili mpate kushukuru. [6]\n\n[6] Enyi Waumini! Mkitaka kuswali nanyi hamna udhu, tawadhini kwa kukosha nyuso zenu, na mikono yenu mpaka vifundoni, na mpake maji kichwa kizima au baadhi yake. Na mkoshe miguu yenu mpaka vifundoni. Mnapo taka kuswali nanyi mna janaba kwa kuingiliana na wake zenu, basi kogeni mwili mzima. Ikiwa mna maradhi ambayo hayakufaliini kutumia maji, au mpo safarini na ipo taabu ya maji, au mmetoka chooni kukidhi haja, au mmeingiliana (kwa lugha ya Qur'ani \"kugusana\") na wanawake na msipate maji, basi inakupaseni kutayamamu, yaani kujipaka vumbi lilio safi. Na hayo ni kwa kupangusa kwa hilo vumbi nyuso zenu na mikono yenu. Na Mwenyezi Mungu hataki kukudhikini katika hayo anayo kuamrisheni, bali anakupeni sharia za kukusafisheni ndani na nje, ili atimize neema zake juu yenu kwa uwongofu, na kubainisha na kusahilisha, mpate kumshukuru kwa uwongofu wake na kutimilia neema yake kwa kudumisha ut'iifu kwake. T'ahara (Usafi) wa Kiislamu una maana mbili: Moja ni kumwelekea Mwenyezi Mungu Mtukufu moyoni kwa kujiweka tayari kwa hayo, na kufunga azimio kusimama mbele yake na hali ni mwenye nafsi iliyo t'aahiri, na moyo ulio safi kabisa kwake Yeye tu. Pili ni unadhifu wa dhaahiri kwa udhu. Na katika hayo ni kuvikosha viungo vyote vinavyo weza kuchafuka. Na udhu ni jambo la kufanywa mara kwa mara, na huweza kufika hata kutwa mara tano. Pia kuna kukoga unapo ingiliana na mke, na wakati wa damu ya mwezi na uzazi. Udhu na kukoga ni kuondoa takataka zenye vijidudu vya maradhi, na pia huleta uchangamfu kwa kusisimua damu ya kwenye ngozi, na kupoza mishipa. Na kwa hivyo Mtume s.a.w. aliusia: \"Ukihamaki tawadha\".",
+                "en": "O you who believe, when you rise up for prayer, wash your faces, and your hands up to the elbows; wipe over your heads; and wash your feet up to the ankles. If you are in a state of major impurity, cleanse yourselves [by taking a bath]. But if you are ill, on a journey, or have relieved yourselves, or had sexual contact[1] with women and find no water, then purify yourselves with clean earth[2], and wipe your faces and hands therewith. Allah does not want to impose hardship on you, rather He wants to purify you and complete His favor upon you, so that you may be grateful.\n\n[1] i.e., had sexual intercourse or seminal discharge.\n [2] This is the act of dry ablution or tayammum.",
+                "ar": ""
               },
-              "arabic": "",
-              "translit": ""
+              "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قُمْتُمْ إِلَى ٱلصَّلَوٰةِ فَٱغْسِلُوا۟ وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى ٱلْمَرَافِقِ وَٱمْسَحُوا۟ بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى ٱلْكَعْبَيْنِ ۚ وَإِن كُنتُمْ جُنُبًا فَٱطَّهَّرُوا۟ ۚ وَإِن كُنتُم مَّرْضَىٰٓ أَوْ عَلَىٰ سَفَرٍ أَوْ جَآءَ أَحَدٌ مِّنكُم مِّنَ ٱلْغَآئِطِ أَوْ لَـٰمَسْتُمُ ٱلنِّسَآءَ فَلَمْ تَجِدُوا۟ مَآءً فَتَيَمَّمُوا۟ صَعِيدًا طَيِّبًا فَٱمْسَحُوا۟ بِوُجُوهِكُمْ وَأَيْدِيكُم مِّنْهُ ۚ مَا يُرِيدُ ٱللَّهُ لِيَجْعَلَ عَلَيْكُم مِّنْ حَرَجٍ وَلَـٰكِن يُرِيدُ لِيُطَهِّرَكُمْ وَلِيُتِمَّ نِعْمَتَهُۥ عَلَيْكُمْ لَعَلَّكُمْ تَشْكُرُونَ",
+              "translit": "",
+              "source": "Tanzil 1.1 · QuranEnc.com · 5:6",
+              "source_url": "https://quran.com/5/6",
+              "guide": {
+                "sw": "Pangusa kichwa kwa mikono yenye unyevunyevu. Ayah hapa inaeleza masharti ya msingi ya utakasaji.",
+                "en": "Wipe your head with wet hands. The verse below describes the basic requirements of purification.",
+                "ar": "امسح رأسك بيدين مبتلتين. وتبيّن الآية أدناه أحكام الطهارة الأساسية."
+              }
             },
             {
               "image": "solo_wudu_feet",
@@ -122,12 +138,14 @@
                 "ar": "٧. غسل الرجلين"
               },
               "body": {
-                "sw": "Osha mguu wa kulia hadi/viwiko vya miguu mara tatu, kisha wa kushoto. Wudhu imekamilika!",
-                "en": "Wash the right foot to the ankle three times, then the left. Wudu is complete!",
-                "ar": "اغسل قدميك ثلاث مرات. تم الوضوء!"
+                "sw": "Osha miguu hadi vifundoni. Baada ya kumaliza udhu, unaweza kusema shahada iliyonukuliwa hapa.",
+                "en": "Wash the feet up to the ankles. After completing wudu, you may recite the testimony shown here.",
+                "ar": "اغسل القدمين إلى الكعبين. وبعد إتمام الوضوء يمكنك قول الشهادة المعروضة."
               },
               "arabic": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
-              "translit": "Ash-hadu an lā ilāha illallāh, wa ash-hadu anna muḥammadan rasūlullāh"
+              "translit": "Ash-hadu an lā ilāha illallāh, wa ash-hadu anna muḥammadan rasūlullāh",
+              "source": "Sahih Muslim 234a",
+              "source_url": "https://sunnah.com/muslim:234a"
             }
           ]
         }
@@ -135,7 +153,6 @@
     },
     {
       "id": "salah",
-      "symbol": "✦",
       "title": {
         "sw": "Swalat",
         "en": "Prayer (Salah)",
@@ -164,12 +181,19 @@
                 "ar": "١. النية"
               },
               "body": {
-                "sw": "Nia moyoni unaswalisha swalat gani — e.g. Swala ya Magharibi. Ukabili kibla.",
-                "en": "In your heart, intend which prayer you are performing, facing the qibla.",
-                "ar": "انوِ في قلبك أي صلاة تؤدي متجها للقبلة."
+                "sw": "Kwa yakini tukiona unavyo geuza geuza uso wako mbinguni. Basi tutakuelekeza kwenye Kibla ukipendacho. Basi elekeza uso wako upande wa Msikiti Mtakatifu; na popote mnapokuwa zielekezeni nyuso zenu upande huo; na hakika wale walio pewa Kitabu wanajua kwamba hiyo ni haki itokayo kwa Mola wao Mlezi. Na Mwenyezi Mungu si mwenye kughafilika na yale wanayo yatenda. [144]\n\n[144] Na Sisi tulikuona vipi unazichungua mbingu asaa uteremke Wahyi (ufunuo) wa kugeuza Kibla cha Beitul Muqaddas ufuate cha Alkaaba ambacho unakipenda, kwa kuwa ndicho Kibla cha Ibrahim, baba wa Manabii, na baba wa Mayahudi na Waarabu. Na hapo pana Maqaamu Ibrahim, alipokuwa akisimama Ibrahim. Kwa hivyo hichi ni Kibla kilicho kusanya wote, ijapokuwa kinaacha kibla cha Mayahudi. Basi hivi sasa Sisi tunakupa lile ombi lako. Kwa hivyo katika Sala zako elekea Masjidil Haraam (Msikiti Mtakatifu). Na nyinyi Waumini, kadhaalika, elekeeni huko popote pale mlipo. Watu wa Kitabu wanao udhika kwa kukiacha kwenu Kibla cha Beitul Muqaddas wanajua katika vitabu vyao kuwa nyinyi ni watu wa Alkaaba. Na wanajua kuwa amri ya Mwenyezi Mungu inawakhusisha watu wa kila sharia na kibla chao. Na hii ni haki inayo tokana na Mola wao Mlezi. Lakini wao wanataka kukufitinisheni na kukutilieni shaka katika Dini yenu. Na Mwenyezi Mungu si mwenye kughafilika nao, na Yeye atawalipa kwa wayatendayo.",
+                "en": "We see the turning of your face [O Prophet] towards heaven[1]; We will surely make you turn towards a prayer direction that will please you. So turn your face towards the Sacred Mosque [in Makkah], and wherever you are, turn your faces towards it. Those who were given the Scripture know that this is the truth from their Lord, and Allah is not unaware of what they do.\n\n[1] The Prophet (ﷺ) was awaiting the command to change the qiblah; so he used to look up at the sky.",
+                "ar": ""
               },
-              "arabic": "",
-              "translit": ""
+              "arabic": "قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِى ٱلسَّمَآءِ ۖ فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَىٰهَا ۚ فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَحَيْثُ مَا كُنتُمْ فَوَلُّوا۟ وُجُوهَكُمْ شَطْرَهُۥ ۗ وَإِنَّ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ لَيَعْلَمُونَ أَنَّهُ ٱلْحَقُّ مِن رَّبِّهِمْ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا يَعْمَلُونَ",
+              "translit": "",
+              "source": "Tanzil 1.1 · QuranEnc.com · 2:144",
+              "source_url": "https://quran.com/2/144",
+              "guide": {
+                "sw": "Hakikisha wakati wa swala umeingia, una twahara, umejisitiri na umeelekea Qibla. Weka nia moyoni.",
+                "en": "Check that the prayer time has begun, you are in a state of purification, you are suitably covered, and you are facing Qibla. Form your intention.",
+                "ar": "تأكد من دخول وقت الصلاة والطهارة وستر العورة واستقبال القبلة، ثم انوِ الصلاة بقلبك."
+              }
             },
             {
               "image": "solo_salah_qiyam",
@@ -179,12 +203,14 @@
                 "ar": "٢. التكبير"
               },
               "body": {
-                "sw": "Simama, mnyanyue mikono hadi masikio, useme:",
-                "en": "Stand, raise your hands to the ears, and say:",
-                "ar": "قف وارفع يديك وقل:"
+                "sw": "Simama ukiweza, inua mikono na useme takbira ya kuanza. Riwaya iliyo hapa inaeleza kuinua mikono hadi usawa wa mabega.",
+                "en": "Stand if able, raise your hands and say the opening takbir. The linked narration describes raising the hands to shoulder level.",
+                "ar": "قف إن استطعت وارفع يديك وكبّر تكبيرة الإحرام. وتذكر الرواية رفع اليدين حذو المنكبين."
               },
               "arabic": "اللَّهُ أَكْبَرُ",
-              "translit": "Allāhu akbar"
+              "translit": "Allāhu akbar",
+              "source": "Sahih al-Bukhari 735",
+              "source_url": "https://sunnah.com/bukhari:735"
             },
             {
               "image": "solo_salah_qiyam",
@@ -194,12 +220,14 @@
                 "ar": "٣. القيام — الفاتحة"
               },
               "body": {
-                "sw": "Mikono kifueni, soma Al-Fatiha. Rejea somo la Qur'an hapa chini kwa sauti.",
-                "en": "Hands on the chest, recite Surah Al-Fatiha — see the Qur'an lesson below to learn it with audio.",
-                "ar": "ضع يدك على صدرك واقرأ الفاتحة — تعلّمها في درس القرآن."
+                "sw": "Soma Sura Al-Fatiha. Unaweza kuifungua katika kisoma Qur’ani ili ufuatilie maandishi na sauti.",
+                "en": "Recite Surah Al-Fatihah. You can open it in the Qur’an reader to follow the text and recitation.",
+                "ar": "اقرأ سورة الفاتحة. ويمكن فتحها في قارئ القرآن لمتابعة النص والتلاوة."
               },
-              "arabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ",
-              "translit": "Subḥānallāhumma wa biḥamdik, wa tabārakasmuk, wa ta‘ālā jadduk, wa lā ilāha ghayruk"
+              "arabic": "",
+              "translit": "",
+              "source": "Sahih al-Bukhari 756",
+              "source_url": "https://sunnah.com/bukhari:756"
             },
             {
               "image": "solo_salah_ruku",
@@ -209,12 +237,14 @@
                 "ar": "٤. الركوع"
               },
               "body": {
-                "sw": "Inama, mkono kwenye magoti, weka mgongo sawa, useme mara tatu:",
-                "en": "Bow with hands on knees and a straight back, saying three times:",
-                "ar": "اركع وقل ثلاث مرات:"
+                "sw": "Inama kwa rukuu na utulie. Hii ni dhikri iliyopokewa katika rukuu.",
+                "en": "Bow and settle in that position. This remembrance is reported for bowing.",
+                "ar": "اركع واطمئن في ركوعك. وهذا ذكر وارد في الركوع."
               },
               "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
-              "translit": "Subḥāna rabbiyal-‘aẓīm"
+              "translit": "Subḥāna rabbiyal-‘aẓīm",
+              "source": "Sahih Muslim 772",
+              "source_url": "https://sunnah.com/muslim:772"
             },
             {
               "image": "solo_salah_qiyam",
@@ -224,12 +254,14 @@
                 "ar": "٥. الاعتدال"
               },
               "body": {
-                "sw": "Nyooka tena hadi kusimama, useme:",
-                "en": "Rise back to standing, saying:",
-                "ar": "اعتدل وقل:"
+                "sw": "Inuka kutoka rukuu na usimame wima kwa utulivu kabla ya kusujudu.",
+                "en": "Rise from bowing and stand upright at ease before prostrating.",
+                "ar": "ارفع من الركوع وقف معتدلًا مطمئنًا قبل السجود."
               },
-              "arabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ",
-              "translit": "Sami‘allāhu liman ḥamidah — rabbanā wa lakal-ḥamd"
+              "arabic": "",
+              "translit": "",
+              "source": "Sahih al-Bukhari 757",
+              "source_url": "https://sunnah.com/bukhari:757"
             },
             {
               "image": "solo_salah_sujud",
@@ -239,42 +271,65 @@
                 "ar": "٦. السجود"
               },
               "body": {
-                "sw": "Sujud: piga chini, pua na usoni ardhini, useme mara tatu:",
-                "en": "Prostrate with forehead, nose, hands, knees and toes on the ground, saying three times:",
-                "ar": "اسجد وقل ثلاث مرات:"
+                "sw": "Sujudu kwa utulivu. Inuka kwa takbira, kaa kwa utulivu kisha sujudu tena. Sajda hizi mbili hukamilisha rakaa moja.",
+                "en": "Prostrate calmly. Rise with takbir, sit at ease, then prostrate again. These two prostrations complete one rak‘ah.",
+                "ar": "اسجد مطمئنًا، ثم ارفع مكبرًا واجلس مطمئنًا، ثم اسجد ثانية. وبهاتين السجدتين تتم الركعة."
               },
-              "arabic": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
-              "translit": "Subḥāna rabbiyal-a‘lā"
+              "arabic": "",
+              "translit": "",
+              "source": "Sahih al-Bukhari 757",
+              "source_url": "https://sunnah.com/bukhari:757"
+            },
+            {
+              "image": "solo_salah_qiyam",
+              "title": {
+                "sw": "7. Rakaa zinazofuata",
+                "en": "7. Continue the rak‘ahs",
+                "ar": "٧. إكمال الركعات"
+              },
+              "body": {
+                "sw": "Swala za faradhi kwa kawaida: Alfajiri rakaa 2, Adhuhuri 4, Alasiri 4, Magharibi 3 na Isha 4. Simama kwa rakaa inayofuata na urudie kisomo, rukuu na sajda mbili. Katika swala yenye rakaa tatu au nne, kaa kwa tashahhudi baada ya rakaa ya pili, kisha simama kuendelea.",
+                "en": "The standard obligatory prayers are Fajr 2 rak‘ahs, Dhuhr 4, Asr 4, Maghrib 3 and Isha 4. Stand for the next rak‘ah and repeat the recitation, bow and two prostrations. In a three- or four-rak‘ah prayer, sit after the second rak‘ah for tashahhud, then stand to continue.",
+                "ar": "عدد ركعات الفرائض في الحال المعتاد: الفجر ركعتان، والظهر أربع، والعصر أربع، والمغرب ثلاث، والعشاء أربع. قم للركعة التالية وكرر القراءة والركوع والسجدتين. في الصلاة الثلاثية أو الرباعية اجلس للتشهد بعد الثانية ثم قم للإكمال."
+              },
+              "arabic": "",
+              "translit": "",
+              "source": "Sahih al-Bukhari 828",
+              "source_url": "https://sunnah.com/bukhari:828"
             },
             {
               "image": "solo_salah_tashahhud",
               "title": {
-                "sw": "7. Tashahhud",
-                "en": "7. Tashahhud — sitting",
-                "ar": "٧. التشهد"
+                "sw": "8. Tashahhudi",
+                "en": "8. Tashahhud — sitting",
+                "ar": "٨. التشهد"
               },
               "body": {
-                "sw": "Keti juu ya mguu wa kushoto,ielekeze kidole cha gumba, soma tashahhud na salawati:",
-                "en": "Sit calmly and recite the tashahhud and the blessings on the Prophet ﷺ:",
-                "ar": "اجلس واقرأ التشهد والصلاة الإبراهيمية:"
+                "sw": "Kaa na usome tashahhudi. Baada ya rakaa ya mwisho, baki umekaa na mswalie Mtume ﷺ kabla ya kutoa salamu. Riwaya iliyounganishwa ina matini ya tashahhudi.",
+                "en": "Sit and recite tashahhud. After the final rak‘ah, remain seated and send blessings on the Prophet ﷺ before closing with salam. The linked narration gives the wording of tashahhud.",
+                "ar": "اجلس واقرأ التشهد. في الركعة الأخيرة ابقَ جالسًا وصلِّ على النبي ﷺ قبل التسليم. النص في الحديث المرتبط."
               },
-              "arabic": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ. اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
-              "translit": "At-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt…"
+              "arabic": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+              "translit": "",
+              "source": "Sahih al-Bukhari 831",
+              "source_url": "https://sunnah.com/bukhari:831"
             },
             {
               "image": "solo_salah_tashahhud",
               "title": {
-                "sw": "8. Salamu",
-                "en": "8. Salam — closing",
-                "ar": "٨. التسليم"
+                "sw": "9. Salamu",
+                "en": "9. Salam — closing",
+                "ar": "٩. التسليم"
               },
               "body": {
-                "sw": "Geuka uso kulia, kisha kushoto, ukisema — swalat imekamilika!",
-                "en": "Turn the face right, then left, saying — the prayer is complete!",
-                "ar": "سلّم عن يمينك ثم عن شمالك. تمت الصلاة!"
+                "sw": "Geuza uso upande wa kulia na utoe salamu. Kisha geuza upande wa kushoto na utoe salamu.",
+                "en": "Turn your face to the right and say the salam. Then turn to the left and say it again.",
+                "ar": "سلّم عن يمينك ثم عن شمالك."
               },
               "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
-              "translit": "As-salāmu ‘alaykum wa raḥmatullāh"
+              "translit": "As-salāmu ‘alaykum wa raḥmatullāh",
+              "source": "Sahih Muslim 582",
+              "source_url": "https://sunnah.com/muslim:582"
             }
           ]
         },
@@ -300,7 +355,9 @@
                 "ar": "قل ثلاثا:"
               },
               "arabic": "أَسْتَغْفِرُ اللَّهَ",
-              "translit": "Astaghfirullāh"
+              "translit": "Astaghfirullāh",
+              "source": "Sahih Muslim 591",
+              "source_url": "https://sunnah.com/muslim:591"
             },
             {
               "image": "solo_salah_tashahhud",
@@ -315,7 +372,9 @@
                 "ar": "ثم قل:"
               },
               "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
-              "translit": "Allāhumma antas-salām wa minkas-salām, tabārakta yā dhal-jalāli wal-ikrām"
+              "translit": "Allāhumma antas-salām wa minkas-salām, tabārakta yā dhal-jalāli wal-ikrām",
+              "source": "Sahih Muslim 591",
+              "source_url": "https://sunnah.com/muslim:591"
             },
             {
               "image": "solo_salah_qiyam",
@@ -330,7 +389,9 @@
                 "ar": "سبحان الله ٣٣، والحمد لله ٣٣، والله أكبر ٣٣، ثم:"
               },
               "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-              "translit": "Lā ilāha illallāhu waḥdahū lā sharīka lah, lahu-l-mulk wa lahu-l-ḥamd wa huwa ‘alā kulli shay’in qadīr"
+              "translit": "Lā ilāha illallāhu waḥdahū lā sharīka lah, lahu-l-mulk wa lahu-l-ḥamd wa huwa ‘alā kulli shay’in qadīr",
+              "source": "Sahih Muslim 597a",
+              "source_url": "https://sunnah.com/muslim:597a"
             },
             {
               "image": "solo_salah_qiyam",
@@ -340,18 +401,20 @@
                 "ar": "٤. آية الكرسي"
               },
               "body": {
-                "sw": "Mwenye kuisoma baada ya kila swalat, hupata udhuru wa kuswalikwa Mwenyezi Mungu hadi swalat inayofuata.",
-                "en": "Whoever recites this after every prayer is among those given glad tidings of Paradise.",
-                "ar": "من قرأها بعد كل صلاة كان من دخول الجنة."
+                "sw": "Mwenyezi Mungu - hapana mungu ila Yeye Aliye hai, Msimamia mambo yote milele. Hashikwi na usingizi wala kulala. Ni vyake pekee vyote viliomo mbinguni na duniani. Ni nani huyo awezaye kuombea mbele yake bila ya idhini yake? Anayajua yaliyo mbele yao na yaliyo nyuma yao; wala wao hawajui chochote katika vilio katika ujuzi wake, ila kwa atakalo mwenyewe. Enzi yake imetanda mbinguni na duniani; na wala haemewi na kuvilinda hivyo. Na Yeye ndiye aliye juu, na ndiye Mkuu. [255]\n\n[255] Mwenyezi Mungu ndiye anaye stahiki kuabudiwa pekee. Yeye ndiye Mwenye kubaki, Mwenye kuyasimamia mambo ya viumbe daima. Haghafiliki kabisa, wala hanyong'onyei, wala halali wala yanayo fanana na hayo, kwani Yeye hasifiki na upungufu wa chochote. Yeye pekee ndiye Mwenye kumiliki mbingu na ardhi, wala hana mshirika yeyote katika hayo. Kwa hivyo hapana kiumbe anaye weza kumwombea mwenginewe ila kwa idhini ya Mwenyezi Mungu. Yeye Subhanahu wa Taa'la anajua kila kitu. Anayajua yaliyo kuwa na yatayo kuwa. Hapana mtu anaye weza kujua kitu katika ilimu ya Mwenyezi Mungu ila atakavyo Yeye ajue na aridhie. Utawala wake umeenea mbinguni na ardhini. Hayamhangaishi Yeye kuyadabiri hayo, kwani Yeye ametukuka, hana upungufu wala kushindwa na jambo, Muadhamu katika utukufu wake na utawala wake. Katika haya upo ushahidi wa kuonyesha ujuzi wa Mwenyezi Mungu wa daima, na Kusimamia kwake kusio koma kwa yote ya mbinguni na duniani. Pia pana ishara ya kuwa Mwenyezi Mungu hapitikiwi na vituko vinavyo zuka.Ilimu ya Sayansi imethibitisha kuwa kulala ni katika sifa ya wanyama na mimea iliyo hai. Ikiwa Mwenyezi Mungu halali basi Yeye ni hai kwa uhai ulio elekeana na dhati yake, lakini sio kama vilivyo hai vinginevyo.",
+                "en": "Allah: none has the right to be worshiped except Him, the Ever-Living[1], All-Sustaining[2]. Neither drowsiness overtakes Him nor sleep[3]. To Him belongs all that is in the heavens and all that is on earth. Who is there that can intercede with Him except with His permission? He knows what was before them and what will be after them[4], while they encompass nothing of His knowledge, except what He wills. His Kursī[5] [i.e., footstool] extends over the heavens and earth, and safeguarding of both does not weary Him, for He is the Most High[6], the Most Great[7].[8]\n\n[1] Whose life is perfect, complete, and eternal, without beginning or end.\n [2] Dependent on none for His existence while being the sustainer of all created beings.\n [3] Dozing off and falling asleep are but normal to all creation that are inherently frail.\n [4] Allah's knowledge encompasses every aspect of His creations in the past, present and future.\n [5] Chair or footstool. It is not to be confused with al-‘Arsh (the Throne), which is infinitely higher and greater than al-Kursī.\n [6] Above all of His creations and superior to them in essence, rank, and position.\n [7] Whose greatness is unlimited, beyond description or imagination.\n [8] This verse is known as Āyat al-Kursī, lit. The verse of the Footstool. It is the greatest verse in the Qur’an.",
+                "ar": ""
               },
-              "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
-              "translit": ""
+              "arabic": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+              "translit": "",
+              "source": "Tanzil 1.1 · QuranEnc.com · 2:255",
+              "source_url": "https://quran.com/2/255"
             }
           ]
         },
         {
           "id": "aurah",
-          "icon": "◈",
+          "icon": "solo_aurah_women",
           "title": {
             "sw": "Aurah — Kufunika kwa Kiislamu",
             "en": "Awrah — Islamic Covering",
@@ -366,48 +429,18 @@
                 "ar": "ما هي العورة؟"
               },
               "body": {
-                "sw": "Aurah ni sehemu za mwili ambazo Muislamu anatakiwa kuzifunika, hasa katika swala na mbele ya watu wengine. Kufunika ni heshima, adabu na utiifu kwa amri za Mwenyezi Mungu.",
-                "en": "Awrah is the part of the body a Muslim is required to cover, especially in salah and in front of others. Covering is dignity, modesty and obedience to the command of Allah.",
-                "ar": "العورة هي أجزاء الجسم التي يجب على المسلم تغطيتها، خاصةً في الصلاة وأمام الآخرين. السترُ عِرضٌ وحشمةٌ وطاعةٌ لأمر الله."
-              }
-            },
-            {
-              "image": "solo_salah_qiyam",
-              "title": {
-                "sw": "Aurah ya Mwanaume",
-                "en": "The awrah of a man",
-                "ar": "عورة الرجل"
+                "sw": "Enyi wanaadamu! Chukueni pambo lenu kwenye kila pahala wakati wa ibada, na kuleni, na kunyweni na wala msifanye ubadhirifu. Kwa hakika Yeye hapendi wanao fanya israfu. [31]\n\n[31] Enyi wanaadamu! Chukueni pambo lenu, nalo ni nguo hizi \"maaddiy\" za kuonekana, za kusitiri utupu, na nguo za \"adabiy\" zisizo onekana, bali ni za maana, nazo ni Taqwa, Uchamngu, katika kila pahala pa Swala, na kila wakati mnapo fanya ibada. Na jistarehesheni kwa kula na kunywa bila ya kufanya israfu au ubadhirifu, yaani kutumia kwa fujo, katika hayo. Basi msitumie vitu vilivyo harimishwa, wala msipite kiasi cha kiakili katika huko kujistarehesha. Hakika Mwenyezi Mungu hana radhi na wanao tumia kwa fujo.",
+                "en": "O children of Adam, dress well for every prayer[1]. Eat and drink, but do not waste, for He does not like the wasteful.\n\n[1] It is obligatory to wear the clothes while praying.",
+                "ar": ""
               },
-              "body": {
-                "sw": "Kwa mwanaume, aurah ni kuanzia kiuno (navel) hadi magoti pamoja — hivyo hivyo katika swala na nyakati nyingine. Pia ni sunna kuvaa kwa utulivu: kanzu au suruali ndefu na kofia, bila nguo nyembamba au zinazobana.",
-                "en": "For a man, the awrah is from the navel to the knees, inclusive — in salah and at other times. It is also his sunnah to dress with dignity: a long robe or trousers and a cap, neither tight nor transparent.",
-                "ar": "عورةُ الرجل ما بين السرَّة والركبة شاملةً لهما، في الصلاة وغيرها. ومن سنته أن يلبس المهيباً: الثوب الطويل أو السروال والطاقية، دون ضيقٍ أو شفافية."
-              }
-            },
-            {
-              "image": "solo_aurah_women",
-              "title": {
-                "sw": "Aurah ya Mwanamke",
-                "en": "The awrah of a woman",
-                "ar": "عورة المرأة"
-              },
-              "body": {
-                "sw": "Kwa mwanamke, aurah ni mwili mzima isipokuwa uso, mikono na — kwa mujibu wa madhehebu mengi — miguu. Katika swala inamfaa hijabu inayofunika nywele na mwili wote, na nguo zisizobana wala kuona mwilini. Muda wa swala: funika yote isipokuwa uso na mikono.",
-                "en": "For a woman, the awrah is her whole body except the face, the hands and — in the view of most schools — the feet. In salah she should wear a hijab that covers the hair and all of the body, with clothes that are neither tight nor see-through: everything covered except face and hands.",
-                "ar": "عورةُ المرأة جسمُها كلُّه عدا الوجه والكفيْن و — عند جماهير المذاهب — الرجليْن. ومن الأفضل في الصلاة أن تلبس حجاباً يغطي شعرها وجسمها كلَّه، بثيابٍ ليست ضيقةً ولا شفافة: يُغطّى كلُّ شيء عدا الوجه والكفّيْن."
-              }
-            },
-            {
-              "image": "solo_aurah_women",
-              "title": {
-                "sw": "Kanuni ya jumla",
-                "en": "The general principle",
-                "ar": "القاعدة العامة"
-              },
-              "body": {
-                "sw": "Lengo kubwa ni sato na unyenyekeu mbele ya Mwenyezi Mungu: pendekeza nguo ndefu, zisizobana, zisizoonyesha mwili — kwa wanaume kama na wanawake. Maelezo madogo hutofautiana kati ya madhehebu; heshima ya kufunika inabaki juu.",
-                "en": "The greater aim is dignity and humility before Allah: prefer clothing that is loose, covering and does not reveal the shape of the body — for men as for women. Small details differ between schools of thought; the honour of covering remains above them.",
-                "ar": "المقصودُ الأعظم هو السترُ والتضلُّعُ بين يدي الله: يُستحبّ لباسُ الثياب الواسعة الساترة التي لا تُظهر ملامح الجسم — للرجال كما للنساء. تفاصيلُ الفروع تختلف بين المذاهب، وعُرُضُ السترِ فوقها جميعاً."
+              "source": "Tanzil 1.1 · QuranEnc.com · 7:31",
+              "source_url": "https://quran.com/7/31",
+              "arabic": "۞ يَـٰبَنِىٓ ءَادَمَ خُذُوا۟ زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ",
+              "translit": "",
+              "guide": {
+                "sw": "Jisitiri kabla ya swala. Chagua mavazi yanayofunika ipasavyo na yanayokuruhusu kusimama, kuinama na kusujudu.",
+                "en": "Prepare suitable covering before prayer. Choose clothes that keep you covered while standing, bowing and prostrating.",
+                "ar": "استر عورتك قبل الصلاة واختر لباسًا يسترك عند القيام والركوع والسجود."
               }
             }
           ]
@@ -416,7 +449,6 @@
     },
     {
       "id": "quran",
-      "symbol": "﷽",
       "title": {
         "sw": "Somo la Qur'an",
         "en": "Qur'an lessons",
@@ -438,109 +470,123 @@
           "icon": "solo_wudu_mouth_nose",
           "steps": [
             {
-              "arabic": "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "translit": "Bismillāhir-raḥmānir-raḥīm",
+              "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+              "translit": "",
               "title": {
                 "sw": "Aya 1",
                 "en": "Verse 1",
                 "ar": "آية 1"
               },
               "body": {
-                "sw": "Kwa jina la Mwenyezi Mungu, Mwingi wa rehema, Mwenye kurehemu.",
-                "en": "In the name of Allah, the Most Gracious, the Most Merciful.",
+                "sw": "KWA JINA LA MWENYEEZI MUNGU MWINGI WA REHEMA MWENYE KUREHEMU . [1]\n\n[1] Sura inaanza kwa Jina la Mwenyezi Mungu ambaye hapana anayefaa kuabudiwa ila Yeye aliye sifika kwa kila sifa za ukamilifu, na ametakasika na kila la upungufu. Yeye ndiye Mwenye rehema ambaye ananeemesha kwa neema kubwa na ndogo, na za kuwapa wote, na za kuwapa walio khusika. Na Yeye ndiye mwenye kusifika kwa sifa ya Rehema yenye kudumu. (Kauli ya mwanzo aliyo semezwa Mtume s.a.w. na kuamrishwa na Mwenyezi Mungu ni \"Iqra` bismi Rabbika\", yaani: \"Soma kwa jina la Mola wako Mlezi!\" Naye Mtume s.a.w. amesema: \"Jambo lolote lisilo anziwa kwa Bismillahi ni pungufu.\" Kila Sura ya Qur'ani, isipo kuwa Sura Attawba, imeanziwa kwa Bismillahi Rrahmani Rrahim.)",
+                "en": "In the name of Allah, the Most Compassionate, the Most Merciful.",
                 "ar": ""
               },
-              "audio": "001001.mp3"
+              "audio": "001001.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 1:1",
+              "source_url": "https://quran.com/1/1"
             },
             {
-              "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
-              "translit": "Al-ḥamdu lillāhi rabbil-‘ālamīn",
+              "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+              "translit": "",
               "title": {
                 "sw": "Aya 2",
                 "en": "Verse 2",
                 "ar": "آية 2"
               },
               "body": {
-                "sw": "Sifa njema zote ni za Mwenyezi Mungu, Mola Mlezi wa viumbe vyote.",
-                "en": "All praise is due to Allah, Lord of all worlds.",
+                "sw": "Sifa njema zote ni za Mwenyeezi Mungu, Mola Mlezi wa viumbe vyote; [2]\n\n[2] Sifa njema za namna yote na katika kila hali ni za Mwenyezi Mungu pekee. Na tunamsifu Yeye kwa sifa zote kwa sababu Yeye ndiye mwenye kuviumba viumbe vyote na mwenye kuviangalia na kuvilea. (Neno Rabb, kwa Kiarabu, lina maana ya Ubwana na Ulezi na Utengenezaji. Ndiyo tukatumia Mola Mlezi. Neno Baba lina upungufu.)",
+                "en": "All praise be to Allah[1], the Lord[2] of the worlds[3],\n\n[1] Allah is God’s most unique name.\n [2] The Arabic term \"rabb\" (translated as \"Lord\") includes all of the following meanings: \"owner, master, ruler, controller, sustainer, provider, guardian and caretaker.\"\n [3] \"the worlds\" means mankind, jinn, and all that exists.",
                 "ar": ""
               },
-              "audio": "001002.mp3"
+              "audio": "001002.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 1:2",
+              "source_url": "https://quran.com/1/2"
             },
             {
-              "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "translit": "Ar-raḥmānir-raḥīm",
+              "arabic": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+              "translit": "",
               "title": {
                 "sw": "Aya 3",
                 "en": "Verse 3",
                 "ar": "آية 3"
               },
               "body": {
-                "sw": "Mwingi wa rehema, Mwenye kurehemu.",
-                "en": "The Most Gracious, the Most Merciful.",
+                "sw": "Mwingi wa Rehema Mwenye Kurehemu; [3]\n\n[3] Na Yeye ndiye Mwenye rehema ya kudumu, na rehema inatokana naye. Ananeemesha kwa neema zote ndogo na kubwa. (Arrahman ni jina lake Mwenyezi Mungu tu, na hafai mtu kuitwa hivyo.)",
+                "en": "the Most Compassionate, the Most Merciful[1],\n\n[1] Ar-Rahmān and Ar-Raheem are two names of Allah: Rahmān is used only to describe Allah, while raheem might be used to describe a human as well. Rahmān carries a wider meaning - merciful to all creation. Justice is a part of this mercy. Raheem includes the concept of specialty - especially merciful to the believers. Forgiveness is a part of this mercy. In addition, Rahmān is adjectival, referring to an attribute of Allah and is part of His essence. Raheem is verbal, indicating what He does: i.e., bestowing and implementing mercy.",
                 "ar": ""
               },
-              "audio": "001003.mp3"
+              "audio": "001003.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 1:3",
+              "source_url": "https://quran.com/1/3"
             },
             {
-              "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
-              "translit": "Māliki yawmid-dīn",
+              "arabic": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+              "translit": "",
               "title": {
                 "sw": "Aya 4",
                 "en": "Verse 4",
                 "ar": "آية 4"
               },
               "body": {
-                "sw": "Mmiliki wa Siku ya Malipo.",
-                "en": "Master of the Day of Judgement.",
+                "sw": "Mwenye kumiliki siku ya malipo. [4]\n\n[4] Na Yeye peke yake ndiye Mwenye kumiliki Siku ya Malipo na Hisabu, yaani Siku ya Kiyama, anafanya atakavyo wala hapana mwenye kushirikiana naye walau kwa kuonekana tu.",
+                "en": "Master[1] of the Day of Judgment.\n\n[1] Other meanings for \"Mālik\": Sovereign, Owner, etc.",
                 "ar": ""
               },
-              "audio": "001004.mp3"
+              "audio": "001004.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 1:4",
+              "source_url": "https://quran.com/1/4"
             },
             {
               "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
-              "translit": "Iyyāka na‘budu wa iyyāka nasta‘īn",
+              "translit": "",
               "title": {
                 "sw": "Aya 5",
                 "en": "Verse 5",
                 "ar": "آية 5"
               },
               "body": {
-                "sw": "Wewe tu tunakuabudu, na Wewe tu tunakuomba msaada.",
+                "sw": "Wewe tu tunakuabudu, na wewe tu tunakuomba msaada. [5]\n\n[5] Hatumuabudu yeyote ila Wewe tu, wala hatutaki msaada kwa yeyote ila kwako tu.",
                 "en": "You alone we worship, and You alone we ask for help.",
                 "ar": ""
               },
-              "audio": "001005.mp3"
+              "audio": "001005.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 1:5",
+              "source_url": "https://quran.com/1/5"
             },
             {
               "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
-              "translit": "Ihdinaṣ-ṣirāṭal-mustaqīm",
+              "translit": "",
               "title": {
                 "sw": "Aya 6",
                 "en": "Verse 6",
                 "ar": "آية 6"
               },
               "body": {
-                "sw": "Tuongezee njia iliyonyooka.",
-                "en": "Guide us along the straight path.",
+                "sw": "Tuongoe njia iliyonyooka. [6]\n\n[6] Tunakuomba utuwafikishe kuendea Njia ya haki, na kheri na mafanikio.",
+                "en": "Guide us to the straight path,",
                 "ar": ""
               },
-              "audio": "001006.mp3"
+              "audio": "001006.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 1:6",
+              "source_url": "https://quran.com/1/6"
             },
             {
               "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
-              "translit": "Ṣirāṭal-ladhīna an‘amta ‘alayhim ghayril-maghḍūbi ‘alayhim wa laḍ-ḍāllīn",
+              "translit": "",
               "title": {
                 "sw": "Aya 7",
                 "en": "Verse 7",
                 "ar": "آية 7"
               },
               "body": {
-                "sw": "Njia ya ulio waneemesha — wala siyo ya walio kasirikiwa, wala walio potea.",
-                "en": "The path of those You have blessed — not of those who earned anger, nor of those who went astray.",
+                "sw": "Njia ya ulio waneemesha, siyo ya walio kasirikiwa, wala walio potea. [7]\n\n[7] Na njia hiyo ndiyo ya waja wako ulio wawezesha kukuamini Wewe, na ukawajaalia neema ya uwongofu na radhi, sio njia ya walio stahiki kupata ghadhabu zako na wakaiwacha njia ya haki na kheri, kwa sababu hao wameitupa imani kukuamini Wewe na kuelekea kwenye uwongofu wako. (Hapana katika Vitabu vyote vitakatifu, vya dini zote, dua inayo lingana na hii kwa uzuri wake, na utimilivu wake. Baada ya kumsifu Mwenyezi Mungu kwa Rehema yake isio na ukomo wala kipimo, na kumshukuru Mola Mwenye kuviumba na kuviangalia na kuvilea kwa huruma viumbe vyote, na kuhakikisha kuwa tunajua kuwa hapana Mungu ila Yeye tu wa kuabudiwa na kuombwa msaada, na kuwa hapana wa kumuingilia katika Ufalme wake na Uwezo wake wa kulipa hisabu kwa kila alitendalo mtu, hapo tena ndio tunaomba. Na tunaomba nini? Si mkate wa kula, wala riziki yoyote, wala jambo lolote la manufaa ya kimwili duniani, bali tunaomba Uwongofu kwenye Njia Iliyo Nyooka, Njia ya kumwendea Yeye Mwenyezi Mungu Mwingi wa Rehema. Tunaomba tusiendee njia waliyo ifuata wale walio kasirikiwa na Mwenyezi Mungu, kwa kuwa walifunzwa wakajua, lakini kwa chuki na jeuri wakakataa kuongoka, wala sio njia ya wale ambao labda kwa ujinga wamepotea. Hiyo kwa mukhtasari ndiyo Dua ambayo Waislamu, wanafunzwa waiombe, na wanaiomba mara kadhaa wa kadhaa katika Sala zao, na katika kila fursa inapo tokea.)",
+                "en": "the path of those whom You have blessed[1]; not of those who incurred Your Wrath[2], or of those who went astray[3].\n\n[1] The way of the Prophets and those who follow them.\n [2] Those who know the Truth and do not follow it, like the Jews.\n [3] Those who are ignorant of the Truth and follow misguidance, like the Christians.",
                 "ar": ""
               },
-              "audio": "001007.mp3"
+              "audio": "001007.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 1:7",
+              "source_url": "https://quran.com/1/7"
             }
           ]
         },
@@ -554,64 +600,72 @@
           "icon": "solo_wudu_hands",
           "steps": [
             {
-              "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
-              "translit": "Qul huwallāhu aḥad",
+              "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+              "translit": "",
               "title": {
                 "sw": "Aya 1",
                 "en": "Verse 1",
                 "ar": "آية 1"
               },
               "body": {
-                "sw": "Sema: Yeye ni Mwenyezi Mungu, Mmoja.",
-                "en": "Say: He is Allah, the One.",
+                "sw": "Sema: Yeye Mwenyezi Mungu ni wa pekee. [1]\n\n[1] Ewe Muhammad! Hao wanao sema kwa kejeli, \"Tusifie Mola wako Mlezi.\": waambie: Yeye ni Mwenyezi Mungu wa pekee hapana mwenginewe, wala hana mshirika.",
+                "en": "Say: “He is Allah, the One[1];\n\n[1] He is Alone, without a partner, indivisible and distinct from all else. The only true deity, unique in His essence, attributes, and actions.",
                 "ar": ""
               },
-              "audio": "112001.mp3"
+              "audio": "112001.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 112:1",
+              "source_url": "https://quran.com/112/1"
             },
             {
               "arabic": "ٱللَّهُ ٱلصَّمَدُ",
-              "translit": "Allāhuṣ-ṣamad",
+              "translit": "",
               "title": {
                 "sw": "Aya 2",
                 "en": "Verse 2",
                 "ar": "آية 2"
               },
               "body": {
-                "sw": "Mwenyezi Mungu anayetegemewa na kila kitu.",
-                "en": "Allah, the Eternal Refuge.",
+                "sw": "Mwenyezi Mungu Mkusudiwa. [2]\n\n[2] Mwenyezi Mungu Mwenye kukusudiwa peke yake katika haja zote, na yote yanayo takikana.",
+                "en": "Allah, the Eternal Refuge[1].\n\n[1] He is absolute, perfect, complete, self-sufficient; the one eternally and constantly required and sought; all existence depend upon Him; all matters ultimately return to Him.",
                 "ar": ""
               },
-              "audio": "112002.mp3"
+              "audio": "112002.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 112:2",
+              "source_url": "https://quran.com/112/2"
             },
             {
               "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
-              "translit": "Lam yalid wa lam yūlad",
+              "translit": "",
               "title": {
                 "sw": "Aya 3",
                 "en": "Verse 3",
                 "ar": "آية 3"
               },
               "body": {
-                "sw": "Hakuzaliwa na hakumzaa.",
-                "en": "He neither begets nor is born.",
+                "sw": "Hakuzaa wala hakuzaliwa. [3]\n\n[3] Hana mtoto wala hakuzaliwa na baba wala mama,",
+                "en": "He neither begets nor is He begotten,",
                 "ar": ""
               },
-              "audio": "112003.mp3"
+              "audio": "112003.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 112:3",
+              "source_url": "https://quran.com/112/3"
             },
             {
               "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
-              "translit": "Wa lam yakul lahū kufuwan aḥad",
+              "translit": "",
               "title": {
                 "sw": "Aya 4",
                 "en": "Verse 4",
                 "ar": "آية 4"
               },
               "body": {
-                "sw": "Wala hakuwa na mwenzi yeyote.",
-                "en": "Nor is there to Him any equal.",
+                "sw": "Wala hana anaye fanana naye hata mmoja. [4]\n\n[4] Wala hana yeyote aliye mshabihi, au mfano wake.",
+                "en": "and there is none comparable to Him.”[1]\n\n[1] The Prophet (ﷺ) says that reading this surah (surat al-Ikhlās) equals reading one third of the Qur’an. [Al-Bukhāri and Muslim]",
                 "ar": ""
               },
-              "audio": "112004.mp3"
+              "audio": "112004.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 112:4",
+              "source_url": "https://quran.com/112/4"
             }
           ]
         },
@@ -625,79 +679,89 @@
           "icon": "solo_wudu_head",
           "steps": [
             {
-              "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
-              "translit": "Qul a‘ūdhu birabbil-falaq",
+              "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+              "translit": "",
               "title": {
                 "sw": "Aya 1",
                 "en": "Verse 1",
                 "ar": "آية 1"
               },
               "body": {
-                "sw": "Sema: Najilinda kwa Mola Mlezi wa alfajiri.",
-                "en": "Say: I seek refuge in the Lord of daybreak.",
+                "sw": "Sema: Najikinga kwa Mola Mlezi wa mapambazuko, [1]\n\n[1] Sema najikinga na Mola Mlezi wa asubuhi inapo pambazuka kutokana na usiku.",
+                "en": "Say, “I seek refuge with the Lord of the daybreak,",
                 "ar": ""
               },
-              "audio": "113001.mp3"
+              "audio": "113001.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 113:1",
+              "source_url": "https://quran.com/113/1"
             },
             {
               "arabic": "مِن شَرِّ مَا خَلَقَ",
-              "translit": "Min sharri mā khalaq",
+              "translit": "",
               "title": {
                 "sw": "Aya 2",
                 "en": "Verse 2",
                 "ar": "آية 2"
               },
               "body": {
-                "sw": "Kutokana na mabaya ya aliyouumba.",
-                "en": "From the evil of what He created.",
+                "sw": "Na shari ya alivyo viumba, [2]\n\n[2] Na shari ya kila chenye shari katika viumbe, ambavyo hapana wa kuzuia shari yao ila Mwenye kumiliki amri yao.",
+                "en": "from the harm of all what He has created;",
                 "ar": ""
               },
-              "audio": "113002.mp3"
+              "audio": "113002.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 113:2",
+              "source_url": "https://quran.com/113/2"
             },
             {
               "arabic": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
-              "translit": "Wa min sharri ghāsiqin idhā waqab",
+              "translit": "",
               "title": {
                 "sw": "Aya 3",
                 "en": "Verse 3",
                 "ar": "آية 3"
               },
               "body": {
-                "sw": "Na kutokana na mabaya ya giza liingipopo.",
-                "en": "And from the evil of darkness as it settles.",
+                "sw": "Na shari ya giza la usiku liingiapo, [3]\n\n[3] Na shari ya usiku unapo kuwa totoro.",
+                "en": "from the harm of darkening [night] when it spreads around,",
                 "ar": ""
               },
-              "audio": "113003.mp3"
+              "audio": "113003.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 113:3",
+              "source_url": "https://quran.com/113/3"
             },
             {
-              "arabic": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
-              "translit": "Wa min sharrin-naffāthāti fil-‘uqad",
+              "arabic": "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ",
+              "translit": "",
               "title": {
                 "sw": "Aya 4",
                 "en": "Verse 4",
                 "ar": "آية 4"
               },
               "body": {
-                "sw": "Na kutokana na mabaya ya wanaopuliza fumbo.",
-                "en": "And from the evil of those who blow on knots.",
+                "sw": "Na shari ya wanao pulizia mafundoni, [4]\n\n[4] Na shari ya anaye pita baina ya watu kwa sababu ya kuwafisidi.",
+                "en": "from the harm of the sorceresses[1] who blow on knots,\n\n[1] i.e., magicians.",
                 "ar": ""
               },
-              "audio": "113004.mp3"
+              "audio": "113004.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 113:4",
+              "source_url": "https://quran.com/113/4"
             },
             {
               "arabic": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
-              "translit": "Wa min sharri ḥāsidin idhā ḥasad",
+              "translit": "",
               "title": {
                 "sw": "Aya 5",
                 "en": "Verse 5",
                 "ar": "آية 5"
               },
               "body": {
-                "sw": "Na kutokana na mabaya ya mwivu akihasidi.",
-                "en": "And from the evil of an envier when they envy.",
+                "sw": "Na shari ya hasidi anapo husudu. [5]\n\n[5] Na shari ya hasidi anaye tamani iondoke neema kwa wengine.",
+                "en": "and from the harm of the envier when he envies.\"",
                 "ar": ""
               },
-              "audio": "113005.mp3"
+              "audio": "113005.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 113:5",
+              "source_url": "https://quran.com/113/5"
             }
           ]
         },
@@ -711,136 +775,106 @@
           "icon": "solo_wudu_feet",
           "steps": [
             {
-              "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
-              "translit": "Qul a‘ūdhu birabbin-nās",
+              "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+              "translit": "",
               "title": {
                 "sw": "Aya 1",
                 "en": "Verse 1",
                 "ar": "آية 1"
               },
               "body": {
-                "sw": "Sema: Najilinda kwa Mola Mlezi wa wanadamu.",
-                "en": "Say: I seek refuge in the Lord of mankind.",
+                "sw": "Sema: Ninajikinga kwa Mola Mlezi wa wanaadamu, [1]\n\n[1] Sema: Najikinga na Mola Mlezi wa wanaadamu, Mwenye kuendesha mambo yao.",
+                "en": "Say, “I seek refuge with the Lord of mankind,",
                 "ar": ""
               },
-              "audio": "114001.mp3"
+              "audio": "114001.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 114:1",
+              "source_url": "https://quran.com/114/1"
             },
             {
               "arabic": "مَلِكِ ٱلنَّاسِ",
-              "translit": "Malikin-nās",
+              "translit": "",
               "title": {
                 "sw": "Aya 2",
                 "en": "Verse 2",
                 "ar": "آية 2"
               },
               "body": {
-                "sw": "Mfalme wa wanadamu.",
-                "en": "The King of mankind.",
+                "sw": "Mfalme wa wanaadamu, [2]\n\n[2] Mfalme wa wanaadamu, kwa ufalme ulio timia, kuwamiliki wote wafalme wao na maraia.",
+                "en": "the Sovereign of mankind[1],\n\n[1] i.e., the King of mankind.",
                 "ar": ""
               },
-              "audio": "114002.mp3"
+              "audio": "114002.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 114:2",
+              "source_url": "https://quran.com/114/2"
             },
             {
-              "arabic": "إِلَٰهِ ٱلنَّاسِ",
-              "translit": "Ilāhin-nās",
+              "arabic": "إِلَـٰهِ ٱلنَّاسِ",
+              "translit": "",
               "title": {
                 "sw": "Aya 3",
                 "en": "Verse 3",
                 "ar": "آية 3"
               },
               "body": {
-                "sw": "Mungu wa wanadamu.",
-                "en": "The God of mankind.",
+                "sw": "Mungu wa wanaadamu, [3]\n\n[3] Mungu wa wanaadamu, Mwenye uweza kwa kuwasarifu kwa ukamilifu atakavyo.",
+                "en": "the God of mankind,",
                 "ar": ""
               },
-              "audio": "114003.mp3"
+              "audio": "114003.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 114:3",
+              "source_url": "https://quran.com/114/3"
             },
             {
               "arabic": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
-              "translit": "Min sharril-waswāsil-khanās",
+              "translit": "",
               "title": {
                 "sw": "Aya 4",
                 "en": "Verse 4",
                 "ar": "آية 4"
               },
               "body": {
-                "sw": "Kutokana na mabaya ya mwenye kupekeza anayejificha.",
-                "en": "From the evil of the retreating whisperer.",
+                "sw": "Na shari ya wasiwasi wa Shetani, Khannas, [4]\n\n[4] Na shari ya mwenye kutia wasiwasi watu, ambaye hurudi nyuma ukiomba msaada kwa Mwenyezi Mungu dhidi yake.",
+                "en": "from the harm of the lurking whisperer[1],\n\n[1] Which disappears when one remembers Allah.",
                 "ar": ""
               },
-              "audio": "114004.mp3"
+              "audio": "114004.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 114:4",
+              "source_url": "https://quran.com/114/4"
             },
             {
               "arabic": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
-              "translit": "Alladhī yuwaswisu fī ṣudūrin-nās",
+              "translit": "",
               "title": {
                 "sw": "Aya 5",
                 "en": "Verse 5",
                 "ar": "آية 5"
               },
               "body": {
-                "sw": "Ambaye hupekeza vifua za wanadamu.",
-                "en": "Who whispers into the hearts of mankind.",
+                "sw": "Anaye tia wasiwasi katika vifua vya watu, [5]\n\n[5] Ambaye hutia kwa kificho katika vifua vya watu ya kuwaachisha wasende kwenye njia ya uwongofu.",
+                "en": "who whispers into the hearts of mankind,",
                 "ar": ""
               },
-              "audio": "114005.mp3"
+              "audio": "114005.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 114:5",
+              "source_url": "https://quran.com/114/5"
             },
             {
               "arabic": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
-              "translit": "Minanal-jinnati wan-nās",
+              "translit": "",
               "title": {
                 "sw": "Aya 6",
                 "en": "Verse 6",
                 "ar": "آية 6"
               },
               "body": {
-                "sw": "Kwa majini na wanadamu.",
-                "en": "From among jinn and mankind.",
+                "sw": "Kutokana na majini na wanaadamu. [6]\n\n[6] Kutokana na majini na wanaadamu.",
+                "en": "from among jinn and mankind[1].”\n\n[1] Evil prompters and whisperers can be from jinn or from men.",
                 "ar": ""
               },
-              "audio": "114006.mp3"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hadith",
-      "symbol": "◆",
-      "title": {
-        "sw": "Hadithi",
-        "en": "Hadith",
-        "ar": "الحديث"
-      },
-      "desc": {
-        "sw": "Jifunze hadithi kwa chanzo, mpokezi na maana kwa uangalifu.",
-        "en": "Study hadith with source, narrator, grading and meaning kept explicit.",
-        "ar": "تعلّم الحديث مع بيان المصدر والراوي ودرجة الحديث والمعنى بوضوح."
-      },
-      "lessons": [
-        {
-          "id": "hadith_foundations",
-          "title": {
-            "sw": "Misingi ya Hadithi",
-            "en": "Hadith foundations",
-            "ar": "أسس الحديث"
-          },
-          "icon": "solo_hadith_book",
-          "steps": [
-            {
-              "image": "solo_hadith_book",
-              "title": {
-                "sw": "1. Msingi",
-                "en": "1. Foundation",
-                "ar": "١. الأساس"
-              },
-              "body": {
-                "sw": "Jifunze kutofautisha chanzo, mpokezi, daraja na maana. Nukuu za hadithi zinapaswa kutoka kwenye chanzo kilichothibitishwa.",
-                "en": "Learn to distinguish source, narrator, grading and meaning. Hadith quotations should come from verified source texts.",
-                "ar": "تعلّم التمييز بين المصدر والراوي والدرجة والمعنى، ولا تُعرض نصوص الحديث إلا من مصادر موثوقة."
-              },
-              "arabic": "",
-              "translit": ""
+              "audio": "114006.mp3",
+              "source": "Tanzil 1.1 · QuranEnc.com · 114:6",
+              "source_url": "https://quran.com/114/6"
             }
           ]
         }
@@ -848,7 +882,6 @@
     },
     {
       "id": "tawheed",
-      "symbol": "✦",
       "title": {
         "sw": "Tawhidi",
         "en": "Tawheed",
@@ -872,17 +905,39 @@
             {
               "image": "solo_tawheed_book",
               "title": {
-                "sw": "1. Msingi",
-                "en": "1. Foundation",
-                "ar": "١. الأساس"
+                "sw": "Umoja wa Mwenyezi Mungu",
+                "en": "The oneness of Allah",
+                "ar": "وحدانية الله"
               },
               "body": {
-                "sw": "Tawhidi huweka msingi wa kumtambua na kumuabudu Allah kwa unyenyekevu. Masomo ya kina yatafuata vyanzo vilivyothibitishwa.",
-                "en": "Tawheed establishes the foundation of knowing and worshipping Allah with sincerity. Deeper lessons should follow verified sources.",
-                "ar": "التوحيد أصل معرفة الله وعبادته بإخلاص، وتُبنى الدروس المتقدمة على المصادر الموثوقة."
+                "sw": "Sema: Yeye Mwenyezi Mungu ni wa pekee. [1]\n\n[1] Ewe Muhammad! Hao wanao sema kwa kejeli, \"Tusifie Mola wako Mlezi.\": waambie: Yeye ni Mwenyezi Mungu wa pekee hapana mwenginewe, wala hana mshirika.",
+                "en": "Say: “He is Allah, the One[1];\n\n[1] He is Alone, without a partner, indivisible and distinct from all else. The only true deity, unique in His essence, attributes, and actions.",
+                "ar": ""
               },
-              "arabic": "",
-              "translit": ""
+              "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+              "translit": "",
+              "source": "Tanzil 1.1 · QuranEnc.com · 112:1",
+              "source_url": "https://quran.com/112/1",
+              "guide": {
+                "sw": "Tawhidi ni kumtambua Allah kuwa Mmoja na kumwabudu Yeye pekee. Soma aya hapa chini, kisha fungua Suratul Ikhlasi ili kuisoma yote.",
+                "en": "Tawhid means affirming that Allah is One and directing worship to Him alone. Read the verse below, then open Surah Al-Ikhlas to read it in full.",
+                "ar": "التوحيد هو الإقرار بوحدانية الله وإفراده بالعبادة. اقرأ الآية أدناه ثم افتح سورة الإخلاص لقراءتها كاملة."
+              }
+            },
+            {
+              "image": "solo_tawheed_book",
+              "title": {
+                "sw": "Nguzo tano za Uislamu",
+                "en": "The five pillars of Islam",
+                "ar": "أركان الإسلام الخمسة"
+              },
+              "body": {
+                "sw": "Kutoa shahada, kusimamisha swala, kutoa zaka, kufunga Ramadhani na kuhiji kwa mwenye uwezo. Hadithi iliyounganishwa ndiyo rejea ya orodha hii.",
+                "en": "The testimony of faith, establishing prayer, giving zakat, fasting Ramadan, and making Hajj when able. The linked hadith is the reference for this list.",
+                "ar": "الشهادتان، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت لمن استطاع إليه سبيلًا."
+              },
+              "source": "Sahih al-Bukhari 8",
+              "source_url": "https://sunnah.com/bukhari:8"
             }
           ]
         }
@@ -890,7 +945,6 @@
     },
     {
       "id": "fiqh",
-      "symbol": "◇",
       "title": {
         "sw": "Fiqhi",
         "en": "Fiqh",
@@ -914,59 +968,24 @@
             {
               "image": "solo_fiqh_book",
               "title": {
-                "sw": "1. Msingi",
-                "en": "1. Foundation",
-                "ar": "١. الأساس"
+                "sw": "Udhu na tayamamu",
+                "en": "Wudu and tayammum",
+                "ar": "الوضوء والتيمم"
               },
               "body": {
-                "sw": "Fiqhi hupanga uelewa wa hukumu za matendo. Mazingira ya Madrassa yanaweza kuchagua mtaala na madhhab unaotumika.",
-                "en": "Fiqh organizes understanding of rulings for actions. A Madrassa curriculum can define the school and teaching method used.",
-                "ar": "ينظم الفقه فهم أحكام الأفعال، ويمكن للمنهج في المدرسة أن يحدد المذهب وطريقة التدريس المعتمدة."
+                "sw": "Enyi mlio amini! Mnapo simama kwa ajili ya Swala basi osheni nyuso zenu, na mikono yenu mpaka vifundoni, na mpake vichwa vyenu, na osheni miguu yenu mpaka vifundoni. Na mkiwa na janaba basi ogeni. Na mkiwa wagonjwa au mmo safarini, au mmoja wenu ametoka chooni au mmewagusa wanawake, na hamkupata maji, basi tayamamuni vumbi lilio safi, na mpake nyuso zenu na mikono yenu. Hapendi Mwenyezi Mungu kukutieni katika taabu; bali anataka kukutakaseni na kutimiza neema yake juu yenu ili mpate kushukuru. [6]\n\n[6] Enyi Waumini! Mkitaka kuswali nanyi hamna udhu, tawadhini kwa kukosha nyuso zenu, na mikono yenu mpaka vifundoni, na mpake maji kichwa kizima au baadhi yake. Na mkoshe miguu yenu mpaka vifundoni. Mnapo taka kuswali nanyi mna janaba kwa kuingiliana na wake zenu, basi kogeni mwili mzima. Ikiwa mna maradhi ambayo hayakufaliini kutumia maji, au mpo safarini na ipo taabu ya maji, au mmetoka chooni kukidhi haja, au mmeingiliana (kwa lugha ya Qur'ani \"kugusana\") na wanawake na msipate maji, basi inakupaseni kutayamamu, yaani kujipaka vumbi lilio safi. Na hayo ni kwa kupangusa kwa hilo vumbi nyuso zenu na mikono yenu. Na Mwenyezi Mungu hataki kukudhikini katika hayo anayo kuamrisheni, bali anakupeni sharia za kukusafisheni ndani na nje, ili atimize neema zake juu yenu kwa uwongofu, na kubainisha na kusahilisha, mpate kumshukuru kwa uwongofu wake na kutimilia neema yake kwa kudumisha ut'iifu kwake. T'ahara (Usafi) wa Kiislamu una maana mbili: Moja ni kumwelekea Mwenyezi Mungu Mtukufu moyoni kwa kujiweka tayari kwa hayo, na kufunga azimio kusimama mbele yake na hali ni mwenye nafsi iliyo t'aahiri, na moyo ulio safi kabisa kwake Yeye tu. Pili ni unadhifu wa dhaahiri kwa udhu. Na katika hayo ni kuvikosha viungo vyote vinavyo weza kuchafuka. Na udhu ni jambo la kufanywa mara kwa mara, na huweza kufika hata kutwa mara tano. Pia kuna kukoga unapo ingiliana na mke, na wakati wa damu ya mwezi na uzazi. Udhu na kukoga ni kuondoa takataka zenye vijidudu vya maradhi, na pia huleta uchangamfu kwa kusisimua damu ya kwenye ngozi, na kupoza mishipa. Na kwa hivyo Mtume s.a.w. aliusia: \"Ukihamaki tawadha\".",
+                "en": "O you who believe, when you rise up for prayer, wash your faces, and your hands up to the elbows; wipe over your heads; and wash your feet up to the ankles. If you are in a state of major impurity, cleanse yourselves [by taking a bath]. But if you are ill, on a journey, or have relieved yourselves, or had sexual contact[1] with women and find no water, then purify yourselves with clean earth[2], and wipe your faces and hands therewith. Allah does not want to impose hardship on you, rather He wants to purify you and complete His favor upon you, so that you may be grateful.\n\n[1] i.e., had sexual intercourse or seminal discharge.\n [2] This is the act of dry ablution or tayammum.",
+                "ar": ""
               },
-              "arabic": "",
-              "translit": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "barazanj",
-      "symbol": "❖",
-      "title": {
-        "sw": "Barazanj",
-        "en": "Barzanji",
-        "ar": "البرزنجي"
-      },
-      "desc": {
-        "sw": "Sehemu ya kusoma, kusikiliza na kujifunza maandishi ya Barazanj kwa toleo lililoidhinishwa.",
-        "en": "A structured place to read and study an approved Barzanji edition.",
-        "ar": "مساحة منظمة لقراءة ودراسة نسخة معتمدة من البرزنجي."
-      },
-      "lessons": [
-        {
-          "id": "barazanj_foundations",
-          "title": {
-            "sw": "Utangulizi wa Barazanj",
-            "en": "Barzanji introduction",
-            "ar": "مقدمة البرزنجي"
-          },
-          "icon": "solo_barazanj_book",
-          "steps": [
-            {
-              "image": "solo_barazanj_book",
-              "title": {
-                "sw": "1. Msingi",
-                "en": "1. Foundation",
-                "ar": "١. الأساس"
-              },
-              "body": {
-                "sw": "Somo hili linaweka nafasi ya maandishi, msamiati, historia ya kazi na usomaji kutoka toleo lililoidhinishwa. Maandishi kamili yataongezwa kwa chanzo na toleo vilivyotajwa.",
-                "en": "This lesson provides a place for the text, vocabulary, work history and recitation from an approved edition. Full text should be added with explicit source and edition attribution.",
-                "ar": "تهيئ هذه الوحدة للنص والمفردات وسياق العمل والقراءة من نسخة معتمدة، ويُضاف النص الكامل مع بيان المصدر والطبعة."
-              },
-              "arabic": "",
-              "translit": ""
+              "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قُمْتُمْ إِلَى ٱلصَّلَوٰةِ فَٱغْسِلُوا۟ وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى ٱلْمَرَافِقِ وَٱمْسَحُوا۟ بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى ٱلْكَعْبَيْنِ ۚ وَإِن كُنتُمْ جُنُبًا فَٱطَّهَّرُوا۟ ۚ وَإِن كُنتُم مَّرْضَىٰٓ أَوْ عَلَىٰ سَفَرٍ أَوْ جَآءَ أَحَدٌ مِّنكُم مِّنَ ٱلْغَآئِطِ أَوْ لَـٰمَسْتُمُ ٱلنِّسَآءَ فَلَمْ تَجِدُوا۟ مَآءً فَتَيَمَّمُوا۟ صَعِيدًا طَيِّبًا فَٱمْسَحُوا۟ بِوُجُوهِكُمْ وَأَيْدِيكُم مِّنْهُ ۚ مَا يُرِيدُ ٱللَّهُ لِيَجْعَلَ عَلَيْكُم مِّنْ حَرَجٍ وَلَـٰكِن يُرِيدُ لِيُطَهِّرَكُمْ وَلِيُتِمَّ نِعْمَتَهُۥ عَلَيْكُمْ لَعَلَّكُمْ تَشْكُرُونَ",
+              "translit": "",
+              "source": "Tanzil 1.1 · QuranEnc.com · 5:6",
+              "source_url": "https://quran.com/5/6",
+              "guide": {
+                "sw": "Aya inaeleza udhu, kuoga janaba na hali zinazohusu tayamumu. Unapohitaji ufafanuzi wa hali yako, muulize mwalimu mwenye elimu.",
+                "en": "This verse covers wudu, bathing after major impurity, and circumstances related to tayammum. Ask a qualified teacher about your circumstances if you need guidance.",
+                "ar": "تبيّن الآية الوضوء والغسل من الجنابة وأحوال التيمم. اسأل أهل العلم إن احتجت إلى بيان حكم حالتك."
+              }
             }
           ]
         }

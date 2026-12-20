@@ -35,3 +35,11 @@ backend/.dev.vars
 backend/coverage/
 backend/.env
 backend/*.log
+
+# Local test runs and school adapter configuration
+__pycache__/
+*.pyc
+services/school/.env
+services/school/node_modules/
+*.jks
+*.keystore

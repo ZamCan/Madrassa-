@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="curriculum_title">Masomo na Qur’ani</string>
+    <string name="curriculum_intro">Chagua somo ujifunze mada, usome aya na ujaribu zoezi.</string>
+    <string name="curriculum_connection">Aya na uhusiano wake na mada</string>
+    <string name="curriculum_practice">Jijaribu</string>
+    <string name="curriculum_show_answer">Onyesha jibu na sababu</string>
+    <string name="curriculum_hide_answer">Ficha jibu</string>
+    <string name="curriculum_sources">Vyanzo vya somo</string>
+    <string name="curriculum_passage_error">Aya hii haipatikani katika kifurushi kilichothibitishwa.</string>
+    <string name="curriculum_error">Somo hili halipatikani.</string>
+    <string name="curriculum_notes">Maelezo ya mfasiri</string>
+    <string name="curriculum_editions">Matini na matoleo ya tafsiri</string>
+    <string name="curriculum_defaults">Tafsiri zinazoonyeshwa kila mara</string>
+    <string name="curriculum_lesson_count">Masomo %1$d</string>
+    <string name="curriculum_website_error">Kifaa hakiwezi kufungua kiungo hiki.</string>
+    <string name="curriculum_notice">Taarifa ya hakimiliki</string>
+    <string name="curriculum_licence">Masharti ya matumizi</string>
+    <string name="curriculum_next">Somo linalofuata · %1$s</string>
+    <item type="id" name="curriculum_scroll" />
+    <string name="curriculum_expanded" translatable="false">−  %1$s</string>
+    <string name="curriculum_collapsed" translatable="false">+  %1$s</string>
+    <string name="curriculum_search">Tafuta mada au rejea ya aya</string>
+    <string name="curriculum_no_matches">Hakuna somo lililopatikana.</string>
+</resources>

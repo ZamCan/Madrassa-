@@ -1,0 +1,27 @@
+Arabic Quran text: Tanzil Quran Text (Uthmani 1.1), Tanzil Project.
+Copyright and terms are preserved verbatim in quran-uthmani.txt.
+https://tanzil.net/ — https://tanzil.net/docs/Text_License
+Metadata: Tanzil Quran Metadata, CC Attribution.
+https://tanzil.net/docs/Quran_Metadata
+
+Optional audio source: Mishary Rashid Alafasy via EveryAyah.
+https://everyayah.com/data/Alafasy_128kbps/
+Locally selected audio remains on the device.
+
+Adhan opening: Adam-synagda, Beautiful adhan.ogg (CC0 1.0).
+https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg
+Edited to retain the opening takbirs only.
+
+Translation of meanings and publisher footnotes: QuranEnc.com.
+Swahili: Ali Mohsin Al-Barwani (swahili_barawani).
+English: Rowwad Translation Center (english_rwwad).
+The original CSVs and their version and transcription notices are retained.
+https://quranenc.com/en/browse/swahili_barawani
+https://quranenc.com/en/browse/english_rwwad
+Recorded English chapter audio: QuranEnc.com Rowwad.
+https://quranenc.com/en/audio/player/english_rwwad
+Swahili and English verse-level narration uses the installed Android voice.
+Published tafsir is fetched online from the corresponding publisher.
+English: Quran.com Ibn Kathir (Abridged), resource 169.
+Swahili: QuranEnc, Abdullah Muhammad Abu Bakr and Nasser Khamis.
+https://quranenc.com/en/browse/swahili_abubakr

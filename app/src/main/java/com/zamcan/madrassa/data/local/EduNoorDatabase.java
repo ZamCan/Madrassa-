@@ -297,6 +297,17 @@ public final class EduNoorDatabase extends SQLiteOpenHelper {
                         ")"
         );
         createAcademicSchema(db);
+        createContentShareSchema(db);
+        createStudentGroupSchema(db);
+    }
+
+    @Override public void onOpen(SQLiteDatabase db) {
+        super.onOpen(db);
+        // Repair version-10 databases created before these upgrade-only tables were included on fresh install.
+        if (!db.isReadOnly()) {
+            createContentShareSchema(db);
+            createStudentGroupSchema(db);
+        }
     }
 
     @Override

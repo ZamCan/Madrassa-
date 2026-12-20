@@ -102,6 +102,7 @@ public class ParentLoginActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
 
         final int walnut = getColor(R.color.edunoor_walnut);
         final int clay = getColor(R.color.edunoor_clay);
@@ -148,68 +149,8 @@ public class ParentLoginActivity extends Activity {
         /*
          * BRAND
          */
-        TextView brand = text(
-                getString(R.string.brand_title),
-                20,
-                walnut,
-                true
-        );
-
-        addRow(root, brand);
-
-        TextView arabic = text(
-                getString(R.string.brand_subtitle),
-                15,
-                getColor(R.color.edunoor_gold_deep),
-                true
-        );
-
-        arabic.setTextDirection(
-                View.TEXT_DIRECTION_RTL
-        );
-
-        addRow(root, arabic);
-
-        TextView ornament = text(
-                "✦",
-                16,
-                gold,
-                false
-        );
-
-        ornament.setPadding(0, dp(8), 0, dp(4));
-
-        addRow(root, ornament);
-
-        /*
-         * TITLE
-         */
-        TextView title = text(
-                getString(R.string.parent_login_title),
-                25,
-                walnut,
-                true
-        );
-
-        title.setPadding(0, dp(8), 0, 0);
-
-        addRow(root, title);
-
-        TextView subtitle = text(
-                getString(R.string.parent_login_subtitle),
-                14,
-                muted,
-                false
-        );
-
-        subtitle.setPadding(
-                0,
-                dp(4),
-                0,
-                dp(10)
-        );
-
-        addRow(root, subtitle);
+        com.zamcan.madrassa.ui.components.CredentialHeader.add(this, root,
+                R.string.parent_login_title, R.string.parent_login_subtitle);
 
         /*
          * PHONE
@@ -375,7 +316,7 @@ public class ParentLoginActivity extends Activity {
         /*
          * PASSWORD RESET
          *
-         * Password reset is not implemented in this local build; the UI
+         * Remote OTP recovery is not connected in this local build; the UI
          * points the user to the Madrassa administrator.
          */
         reset.setOnClickListener(v -> {
@@ -387,6 +328,9 @@ public class ParentLoginActivity extends Activity {
             ).show();
         });
 
+        TextView cloud=EduNoorButton.secondary(this,getString(R.string.cloud_title));
+        cloud.setOnClickListener(v -> startActivity(new android.content.Intent(this,com.zamcan.madrassa.cloud.CloudSchoolActivity.class)));
+        root.addView(cloud,new LinearLayout.LayoutParams(-1,-2));
         scroll.addView(
                 root,
                 new ScrollView.LayoutParams(
@@ -395,7 +339,13 @@ public class ParentLoginActivity extends Activity {
                 )
         );
 
-        setContentView(scroll);
+        android.widget.FrameLayout canvas = new android.widget.FrameLayout(this);
+        canvas.setBackgroundColor(ivory);
+        android.widget.FrameLayout.LayoutParams form = new android.widget.FrameLayout.LayoutParams(
+                Math.min(getResources().getDisplayMetrics().widthPixels, dp(520)), -1, Gravity.CENTER_HORIZONTAL);
+        canvas.addView(scroll, form);
+        reset.setMinHeight(dp(48));
+        setContentView(canvas);
     }
 
     private void attemptLogin() {
@@ -543,21 +493,8 @@ public class ParentLoginActivity extends Activity {
                 break;
 
             case PASSWORD_CHANGE_REQUIRED:
-
-                /*
-                 * First login with an activation password: the
-                 * guided password-change flow is not yet implemented
-                 * in this local build.
-                 */
-                Toast.makeText(
-                        this,
-                        getString(
-                                R.string
-                                        .login_password_change_required
-                        ),
-                        Toast.LENGTH_LONG
-                ).show();
-
+                startActivity(com.zamcan.madrassa.management.PasswordActivity.open(this,
+                        result.parent.madrassaId, result.parent.id, true));
                 break;
 
             case ACCOUNT_INACTIVE:
