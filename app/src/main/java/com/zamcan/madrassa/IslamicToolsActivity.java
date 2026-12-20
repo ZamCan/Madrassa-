@@ -5,15 +5,11 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.hardware.GeomagneticField;
-import com.zamcan.madrassa.ui.components.QiblaCompassView;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -25,10 +21,14 @@ import com.zamcan.madrassa.domain.geography.LocationProfile;
 import com.zamcan.madrassa.domain.salah.AdhanSettings;
 import com.zamcan.madrassa.domain.salah.PrayerTime;
 import com.zamcan.madrassa.domain.salah.QiblaCalculator;
-import com.zamcan.madrassa.domain.salah.SalahReminderEngine;
 import com.zamcan.madrassa.salah.AdhanSettingsStore;
 import com.zamcan.madrassa.salah.DeviceLocationProfileProvider;
 import com.zamcan.madrassa.salah.LocationProfileStore;
+import com.zamcan.madrassa.salah.AdhanPlaybackService;
+import com.zamcan.madrassa.salah.TrueNorthCompass;
+import com.zamcan.madrassa.salah.RegionalPrayerTimes;
+import com.zamcan.madrassa.domain.salah.PrayerCalculationSettings;
+import com.zamcan.madrassa.ui.components.FloatingOutlineField;
 import com.zamcan.madrassa.salah.SalahAlarmScheduler;
 import com.zamcan.madrassa.ui.components.EduNoorButton;
 import com.zamcan.madrassa.ui.components.EduNoorCard;
@@ -48,29 +48,16 @@ import java.util.Locale;
  */
 public final class IslamicToolsActivity extends Activity {
 
+    public static final int SECTION_QIBLA = 0;
+    public static final int SECTION_SALAH = 1;
+    public static final int SECTION_REMINDERS = 2;
+    private static final String EXTRA_SECTION = "edunoor_tools_section";
+
+    public static Intent openAt(Activity activity, int section) {
+        return new Intent(activity, IslamicToolsActivity.class).putExtra(EXTRA_SECTION, section);
+    }
+
     private static final int REQUEST_LOCATION = 71;
-    private static final int REQUEST_REMINDER_NOTIFICATION = 72;
-    private SensorManager compassSensors;
-    private Sensor rotationSensor;
-    private QiblaCompassView compassView;
-    private final SensorEventListener compassListener = new SensorEventListener() {
-        @Override public void onSensorChanged(SensorEvent event) {
-            float[] rotation = new float[9];
-            float[] orientation = new float[3];
-            SensorManager.getRotationMatrixFromVector(rotation, event.values);
-            SensorManager.getOrientation(rotation, orientation);
-            double magneticHeading = Math.toDegrees(orientation[0]);
-            GeomagneticField field = new GeomagneticField((float)location.latitude,
-                    (float)location.longitude, 0f, System.currentTimeMillis());
-            double trueHeading = (magneticHeading + field.getDeclination() + 360) % 360;
-            if (compassView != null) compassView.setHeading(trueHeading,
-                    event.accuracy >= SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM);
-        }
-        @Override public void onAccuracyChanged(Sensor sensor, int accuracy) {
-            if (compassView != null && accuracy < SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM)
-                compassView.setHeading(0, false);
-        }
-    };
 
     private LocationProfile location;
     private AdhanSettingsStore settingsStore;
@@ -78,9 +65,15 @@ public final class IslamicToolsActivity extends Activity {
     private AdhanSettings settings;
     private TextView locationValue;
     private TextView qiblaValue;
+
     private TextView prayerValue;
     private TextView adhanButton;
     private TextView methodValue;
+    private TrueNorthCompass compassSensor;
+    private com.zamcan.madrassa.ui.components.QiblaCompassView compassDial;
+    private TextView compassStatus;
+    private float bearing;
+    private boolean exactAlarmAllowed;
 
     private int dp(float value) {
         return Math.round(
@@ -125,8 +118,6 @@ public final class IslamicToolsActivity extends Activity {
             location = savedLocation;
         }
         settings = settingsStore.load();
-        compassSensors = (SensorManager)getSystemService(SENSOR_SERVICE);
-        rotationSensor = compassSensors.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
 
         int background = getColor(R.color.edunoor_background);
         getWindow().setStatusBarColor(background);
@@ -138,7 +129,7 @@ public final class IslamicToolsActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundResource(R.drawable.edunoor_landing_bg);
+        root.setBackgroundColor(background);
         root.setPadding(dp(16), dp(10), dp(16), dp(18));
 
         LinearLayout header = new LinearLayout(this);
@@ -188,20 +179,58 @@ public final class IslamicToolsActivity extends Activity {
         setContentView(root);
 
         buildLocationCard(content);
-        buildQiblaCard(content);
-        buildPrayerCard(content);
-        buildAdhanCard(content);
+        View[] sections = {buildQiblaCard(content), buildPrayerCard(content), buildAdhanCard(content)};
         buildCalendarCard(content);
 
         refreshCalculations();
+        int section = getIntent().getIntExtra(EXTRA_SECTION, -1);
+        if (savedInstanceState == null && section >= 0 && section < sections.length) {
+            scroll.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                @Override
+                public void onLayoutChange(View view, int left, int top, int right, int bottom,
+                                           int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                    scroll.removeOnLayoutChangeListener(this);
+                    scroll.scrollTo(0, sections[section].getTop());
+                }
+            });
+        }
 
-        if (settings.enabled && !rescheduleReminders()) {
+        exactAlarmAllowed = canScheduleExactAlarms();
+        if (settings.enabled && !rescheduleReminders() && !canScheduleExactAlarms()) {
             Toast.makeText(
                     this,
                     getString(R.string.islamic_adhan_inexact),
                     Toast.LENGTH_LONG
             ).show();
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        boolean allowed = canScheduleExactAlarms();
+        if (settings.enabled && allowed != exactAlarmAllowed) rescheduleReminders();
+        exactAlarmAllowed = allowed;
+        if (compassSensor != null) {
+            compassStatus.setText(compassSensor.start()
+                    ? R.string.compass_calibrate : R.string.compass_unavailable);
+        }
+    }
+
+    private boolean canScheduleExactAlarms() {
+        return android.os.Build.VERSION.SDK_INT < 31
+                || getSystemService(android.app.AlarmManager.class).canScheduleExactAlarms();
+    }
+
+    @Override
+    protected void onPause() {
+        if (compassSensor != null) compassSensor.stop();
+        super.onPause();
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        return AdhanPlaybackService.handleVolumeKey(this, event) || super.dispatchKeyEvent(event);
     }
 
     private void buildLocationCard(LinearLayout content) {
@@ -219,6 +248,12 @@ public final class IslamicToolsActivity extends Activity {
         );
         locationValue.setPadding(0, dp(6), 0, dp(8));
         card.addView(locationValue);
+        TextView mosque = EduNoorButton.secondary(this, getString(R.string.mosque_title));
+        mosque.setOnClickListener(v -> startActivity(new Intent(this, com.zamcan.madrassa.salah.MosqueActivity.class)
+                .putExtra(com.zamcan.madrassa.salah.MosqueActivity.LATITUDE, location.latitude)
+                .putExtra(com.zamcan.madrassa.salah.MosqueActivity.LONGITUDE, location.longitude)));
+        card.addView(mosque);
+
 
         TextView choose = EduNoorButton.secondary(
                 this,
@@ -240,30 +275,46 @@ public final class IslamicToolsActivity extends Activity {
             }
         });
         card.addView(choose, new LinearLayout.LayoutParams(-1, dp(48)));
+        TextView region = EduNoorButton.secondary(this, getString(R.string.prayer_choose_region));
+        region.setOnClickListener(v -> chooseRegion());
+        card.addView(region, new LinearLayout.LayoutParams(-1, -2));
+
         content.addView(card, cardParams());
     }
 
-    private void buildQiblaCard(LinearLayout content) {
+    private View buildQiblaCard(LinearLayout content) {
         LinearLayout card = card();
         card.addView(sectionTitle(
                 getString(R.string.islamic_qibla_title),
                 getString(R.string.islamic_qibla_subtitle)
         ));
+        compassDial = new com.zamcan.madrassa.ui.components.QiblaCompassView(this);
+        LinearLayout.LayoutParams compassParams = new LinearLayout.LayoutParams(-1, dp(252));
+        compassParams.gravity = Gravity.CENTER_HORIZONTAL;
+        compassParams.topMargin = dp(12);
+        card.addView(compassDial, compassParams);
+
         qiblaValue = text("", 18,
                 getColor(R.color.edunoor_walnut), true);
         qiblaValue.setGravity(Gravity.CENTER);
         qiblaValue.setPadding(0, dp(10), 0, dp(4));
         card.addView(qiblaValue);
-        compassView = new QiblaCompassView(this);
-        card.addView(compassView, new LinearLayout.LayoutParams(-1, dp(230)));
-        if (rotationSensor == null) {
-            card.addView(text("Compass sensor unavailable — use the numerical Qibla bearing.", 11,
-                    getColor(R.color.edunoor_muted), false));
-        }
+        compassStatus = text("", 13, getColor(R.color.edunoor_muted), false);
+        compassStatus.setGravity(Gravity.CENTER);
+        card.addView(compassStatus);
+        compassSensor = new TrueNorthCompass(this, (heading, reliable) -> {
+            compassDial.setHeading(heading, reliable);
+            if (reliable) {
+                compassStatus.setText(getString(R.string.compass_live, Math.round(heading) % 360));
+            } else {
+                compassStatus.setText(R.string.compass_calibrate);
+            }
+        });
         content.addView(card, cardParams());
+        return card;
     }
 
-    private void buildPrayerCard(LinearLayout content) {
+    private View buildPrayerCard(LinearLayout content) {
         LinearLayout card = card();
         card.addView(sectionTitle(
                 getString(R.string.islamic_salah_title),
@@ -281,30 +332,22 @@ public final class IslamicToolsActivity extends Activity {
                 getColor(R.color.edunoor_ink_soft), false);
         prayerValue.setPadding(0, dp(4), 0, dp(8));
         card.addView(prayerValue);
+        TextView adjust = EduNoorButton.secondary(this, getString(R.string.prayer_adjust));
+        adjust.setOnClickListener(v -> chooseMethod());
+        card.addView(adjust, new LinearLayout.LayoutParams(-1, -2));
+        TextView offsets = EduNoorButton.secondary(this, getString(R.string.prayer_offset_title));
+        offsets.setOnClickListener(v -> editPrayerOffsets());
+        card.addView(offsets, new LinearLayout.LayoutParams(-1, -2));
         content.addView(card, cardParams());
+        return card;
     }
 
-    private void buildAdhanCard(LinearLayout content) {
+    private View buildAdhanCard(LinearLayout content) {
         LinearLayout card = card();
         card.addView(sectionTitle(
                 getString(R.string.islamic_adhan_title),
                 getString(R.string.islamic_adhan_subtitle)
         ));
-
-        TextView notice = text(
-                getString(R.string.islamic_adhan_neutral_reminder),
-                10.5f,
-                getColor(R.color.edunoor_muted),
-                false
-        );
-        String locale = LanguageManager.getLanguage(this);
-        notice.append("\n" + ("ar".equals(locale)
-                ? "قد يظهر تذكير نصي فقط عند عدم توفر صوت محلي."
-                : "en".equals(locale)
-                ? "A text notification may be used when offline speech is unavailable."
-                : "Arifa ya maandishi inaweza kutumika ikiwa sauti ya ndani haipatikani."));
-        notice.setPadding(0, dp(4), 0, dp(8));
-        card.addView(notice);
 
         adhanButton = EduNoorButton.primary(
                 this,
@@ -314,7 +357,36 @@ public final class IslamicToolsActivity extends Activity {
         );
         adhanButton.setOnClickListener(v -> toggleAdhan());
         card.addView(adhanButton, new LinearLayout.LayoutParams(-1, dp(50)));
+
+        TextView preview = EduNoorButton.secondary(this, getString(R.string.islamic_voice_preview));
+        preview.setOnClickListener(v -> {
+            AdhanPlaybackService.play(this);
+            if (android.os.Build.VERSION.SDK_INT >= 33
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 72);
+            }
+        });
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(-1, -2);
+        preview.setMinHeight(dp(48));
+        previewParams.topMargin = dp(8);
+        card.addView(preview, previewParams);
+        TextView stop = EduNoorButton.secondary(this, getString(R.string.media_stop));
+        stop.setOnClickListener(v -> stopService(new Intent(this, AdhanPlaybackService.class)));
+        card.addView(stop, new LinearLayout.LayoutParams(-1, -2));
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            TextView exact = EduNoorButton.secondary(this, getString(R.string.prayer_exact_permission));
+            exact.setOnClickListener(v -> {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                            android.net.Uri.parse("package:" + getPackageName())));
+                } catch (android.content.ActivityNotFoundException ignored) { }
+            });
+            card.addView(exact, new LinearLayout.LayoutParams(-1, -2));
+        }
+
         content.addView(card, cardParams());
+        return card;
     }
 
     private void buildCalendarCard(LinearLayout content) {
@@ -368,21 +440,22 @@ public final class IslamicToolsActivity extends Activity {
         }
 
         try {
-            double bearing = QiblaCalculator.bearingDegrees(
+            bearing = (float) QiblaCalculator.bearingDegrees(
                     location.latitude,
                     location.longitude
             );
-            if (compassView != null) compassView.setBearing(bearing);
-            if (qiblaValue != null) {
-                qiblaValue.setText(getString(
-                        R.string.islamic_qibla_value,
-                        bearing,
-                        QiblaCalculator.cardinal(bearing)
-                ));
-            }
+            compassSensor.useLocation(location);
+            compassDial.setBearing(bearing);
+            qiblaValue.setText(getString(R.string.islamic_qibla_value,
+                    bearing, QiblaCalculator.cardinal(bearing)));
+        } catch (IllegalArgumentException error) {
+            compassDial.setBearing(Double.NaN);
+            qiblaValue.setText(R.string.islamic_not_available);
+        }
 
-            List<PrayerTime> times = SalahReminderEngine.today(
-                    LocalDate.now(),
+        try {
+            List<PrayerTime> times = new RegionalPrayerTimes(this).calculate(
+                    localDate(),
                     location,
                     settings.calculationSettings
             );
@@ -404,11 +477,6 @@ public final class IslamicToolsActivity extends Activity {
             if (prayerValue != null) {
                 prayerValue.setText(
                         getString(R.string.islamic_calculation_unavailable)
-                );
-            }
-            if (qiblaValue != null) {
-                qiblaValue.setText(
-                        getString(R.string.islamic_not_available)
                 );
             }
         }
@@ -451,10 +519,9 @@ public final class IslamicToolsActivity extends Activity {
                     : value.prayer.name();
             result.append(String.format(
                     Locale.getDefault(),
-                    "%-9s %s%s",
+                    "%s  ·  %s",
                     name,
-                    formatter.format(value.time),
-                    value.available ? "" : "  •"
+                    value.available ? formatter.format(value.time) : "—"
             ));
         }
         return result.toString();
@@ -473,11 +540,16 @@ public final class IslamicToolsActivity extends Activity {
             return;
         }
 
-        location = device;
+        useLocation(device);
+    }
+
+    private void useLocation(LocationProfile selected) {
+        for (int i = 0; i < 7; i++) SalahAlarmScheduler.cancelDay(this, localDate().plusDays(i));
+        location = selected;
         locationStore.save(location);
         refreshCalculations();
 
-        if (settings.enabled && !rescheduleReminders()) {
+        if (settings.enabled && !rescheduleReminders() && !canScheduleExactAlarms()) {
             Toast.makeText(
                     this,
                     getString(R.string.islamic_adhan_inexact),
@@ -486,12 +558,159 @@ public final class IslamicToolsActivity extends Activity {
         }
     }
 
+    private void chooseRegion() {
+        List<LocationProfile> regions = new java.util.ArrayList<>(LocationCatalog.priorityLocations());
+        regions.add(new LocationProfile("TZ", "Dodoma", -6.173, 35.741, 3));
+        regions.add(new LocationProfile("TZ", "Arusha", -3.386, 36.683, 3));
+        regions.add(new LocationProfile("TZ", "Mwanza", -2.516, 32.918, 3));
+        regions.add(new LocationProfile("TZ", "Mbeya", -8.909, 33.460, 3));
+        regions.add(new LocationProfile("TZ", "Tanga", -5.069, 39.098, 3));
+        regions.add(new LocationProfile("TZ", "Zanzibar", -6.166, 39.203, 3));
+        String[] names = new String[regions.size() + 1];
+        for (int i = 0; i < regions.size(); i++) names[i] = regions.get(i).city;
+        names[regions.size()] = getString(R.string.prayer_custom_region);
+        new android.app.AlertDialog.Builder(this).setTitle(R.string.prayer_choose_region)
+                .setItems(names, (dialog, which) -> {
+                    if (which == regions.size()) editLocation();
+                    else useLocation(regions.get(which));
+                }).setNegativeButton(R.string.dialog_cancel, null).show();
+    }
+
+    private void editLocation() {
+        LinearLayout form = new LinearLayout(this);
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(dp(14), dp(8), dp(14), 0);
+        FloatingOutlineField city = field(form, R.string.prayer_custom_city, location.city, false);
+        FloatingOutlineField latitude = field(form, R.string.prayer_latitude,
+                Double.toString(location.latitude), true);
+        FloatingOutlineField longitude = field(form, R.string.prayer_longitude,
+                Double.toString(location.longitude), true);
+        FloatingOutlineField offset = field(form, R.string.prayer_utc_offset,
+                Double.toString(location.utcOffsetHours), true);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(form);
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.prayer_custom_region).setView(scroll)
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.dashboard_save_class, null).create();
+        dialog.show();
+        dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            try {
+                if (city.getTypedValue().trim().isEmpty()) throw new IllegalArgumentException();
+                useLocation(new LocationProfile("", city.getTypedValue().trim(),
+                        parseNumber(latitude.getTypedValue()), parseNumber(longitude.getTypedValue()),
+                        parseNumber(offset.getTypedValue())));
+                dialog.dismiss();
+            } catch (IllegalArgumentException error) {
+                offset.setErrorMessage(getString(R.string.prayer_coordinates_error));
+            }
+        });
+    }
+
+    private double parseNumber(String value) {
+        StringBuilder normalized = new StringBuilder();
+        for (char character : value.trim().toCharArray()) {
+            int digit = Character.digit(character, 10);
+            normalized.append(digit >= 0 ? (char) ('0' + digit)
+                    : (character == ',' || character == '٫' ? '.' : character));
+        }
+        return Double.parseDouble(normalized.toString());
+    }
+
+    private FloatingOutlineField field(LinearLayout form, int label, String value, boolean numeric) {
+        FloatingOutlineField field = new FloatingOutlineField(this);
+        field.setLabel(getString(label));
+        field.setTextMode();
+        if (numeric) field.getEditText().setInputType(android.text.InputType.TYPE_CLASS_NUMBER
+                | android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
+                | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        field.setValue(value);
+        form.addView(field, new LinearLayout.LayoutParams(-1, -2));
+        return field;
+    }
+
+    private void editPrayerOffsets() {
+        LinearLayout form = new LinearLayout(this);
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(dp(14), dp(8), dp(14), 0);
+        RegionalPrayerTimes times = new RegionalPrayerTimes(this);
+        PrayerTime.Prayer[] prayers = PrayerTime.Prayer.values();
+        String[] names = getResources().getStringArray(R.array.prayer_names);
+        FloatingOutlineField[] fields = new FloatingOutlineField[prayers.length];
+        for (PrayerTime.Prayer prayer : prayers) {
+            if (prayer == PrayerTime.Prayer.SUNRISE) continue;
+            int i = prayer.ordinal();
+            FloatingOutlineField entry = new FloatingOutlineField(this);
+            entry.setLabel(names[i]);
+            entry.setNumberMode();
+            entry.getEditText().setInputType(android.text.InputType.TYPE_CLASS_NUMBER
+                    | android.text.InputType.TYPE_NUMBER_FLAG_SIGNED);
+            entry.setValue(Integer.toString(times.offset(location, prayer)));
+            form.addView(entry, new LinearLayout.LayoutParams(-1, -2));
+            fields[i] = entry;
+        }
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(form);
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.prayer_offset_title).setView(scroll)
+                .setNegativeButton(R.string.dialog_cancel, null)
+                .setPositiveButton(R.string.dashboard_save_class, null).create();
+        dialog.show();
+        dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            int[] adjustments = new int[prayers.length];
+            for (int i = 0; i < fields.length; i++) {
+                if (fields[i] == null) continue;
+                try {
+                    String raw = fields[i].getTypedValue().trim();
+                    adjustments[i] = raw.isEmpty() ? 0 : Integer.parseInt(raw);
+                    if (Math.abs((long) adjustments[i]) > RegionalPrayerTimes.MAX_ADJUSTMENT) {
+                        throw new IllegalArgumentException();
+                    }
+                } catch (IllegalArgumentException invalid) {
+                    fields[i].setErrorMessage(getString(R.string.prayer_offset_error));
+                    return;
+                }
+            }
+            times.save(location, adjustments);
+            refreshCalculations();
+            if (settings.enabled) rescheduleReminders();
+            dialog.dismiss();
+        });
+    }
+
+    private void chooseMethod() {
+        PrayerCalculationSettings.Method[] methods = PrayerCalculationSettings.Method.values();
+        String[] names = new String[methods.length];
+        for (int i = 0; i < methods.length; i++) names[i] = methodLabel(methods[i].name());
+        new android.app.AlertDialog.Builder(this).setTitle(R.string.prayer_adjust)
+                .setSingleChoiceItems(names, settings.calculationSettings.method.ordinal(), (dialog, which) -> {
+                    dialog.dismiss();
+                    new android.app.AlertDialog.Builder(this).setTitle(R.string.prayer_asr_method)
+                            .setSingleChoiceItems(new String[]{getString(R.string.asr_standard),
+                                            getString(R.string.asr_hanafi)},
+                                    settings.calculationSettings.asrMadhhab.ordinal(), (choice, asr) -> {
+                                        settings = new AdhanSettings(settings.enabled, settings.spokenReminder,
+                                                new PrayerCalculationSettings(methods[which],
+                                                        PrayerCalculationSettings.AsrMadhhab.values()[asr], true));
+                                        settingsStore.save(settings);
+                                        refreshCalculations();
+                                        if (settings.enabled) rescheduleReminders();
+                                        choice.dismiss();
+                                    }).setNegativeButton(R.string.dialog_cancel, null).show();
+                }).setNegativeButton(R.string.dialog_cancel, null).show();
+    }
+
+    private LocalDate localDate() {
+        return LocalDate.now(java.time.ZoneOffset.ofTotalSeconds(
+                (int) Math.round(location.utcOffsetHours * 3600)));
+    }
+
     private boolean rescheduleReminders() {
         boolean exact = true;
         for (int i = 0; i < 7; i++) {
             exact &= SalahAlarmScheduler.scheduleDay(
                     this,
-                    LocalDate.now().plusDays(i),
+                    localDate().plusDays(i),
                     location
             );
         }
@@ -508,25 +727,18 @@ public final class IslamicToolsActivity extends Activity {
         settingsStore.save(settings);
         if (enabled) {
             locationStore.save(location);
-            // Reminders are opt-in. On recent Android versions a neutral
-            // notification is the fallback when background speech is denied.
-            if (android.os.Build.VERSION.SDK_INT >= 33
-                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                        != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                        REQUEST_REMINDER_NOTIFICATION);
-            }
         }
 
         if (!enabled) {
+            stopService(new Intent(this, AdhanPlaybackService.class));
             for (int i = 0; i < 7; i++) {
                 SalahAlarmScheduler.cancelDay(
                         this,
-                        LocalDate.now().plusDays(i)
+                        localDate().plusDays(i)
                 );
             }
         } else {
-            if (!rescheduleReminders()) {
+            if (!rescheduleReminders() && !canScheduleExactAlarms()) {
                 Toast.makeText(
                         this,
                         getString(R.string.islamic_adhan_inexact),
@@ -569,15 +781,4 @@ public final class IslamicToolsActivity extends Activity {
             ).show();
         }
     }
-    @Override protected void onResume() {
-        super.onResume();
-        if (compassSensors != null && rotationSensor != null)
-            compassSensors.registerListener(compassListener, rotationSensor, SensorManager.SENSOR_DELAY_UI);
-    }
-
-    @Override protected void onPause() {
-        if (compassSensors != null) compassSensors.unregisterListener(compassListener);
-        super.onPause();
-    }
-
 }

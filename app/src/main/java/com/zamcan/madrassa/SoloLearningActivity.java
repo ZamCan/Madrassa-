@@ -1,746 +1,342 @@
 package com.zamcan.madrassa;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
-import android.graphics.Typeface;
+import android.provider.OpenableColumns;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.zamcan.madrassa.core.LanguageManager;
-import com.zamcan.madrassa.core.calendar.EduNoorCalendars;
-import com.zamcan.madrassa.core.calendar.EduNoorDateFormatter;
-import com.zamcan.madrassa.core.deen.DeenPrefs;
+import com.zamcan.madrassa.quran.QuranReaderActivity;
 import com.zamcan.madrassa.solo.LessonActivity;
 import com.zamcan.madrassa.solo.SoloContent;
 import com.zamcan.madrassa.ui.components.EduNoorButton;
 import com.zamcan.madrassa.ui.components.EduNoorCard;
-import com.zamcan.madrassa.ui.components.EduNoorStateView;
 
-import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
-public class SoloLearningActivity extends Activity {
+public final class SoloLearningActivity extends Activity {
+    private static final int ADD_BOOK = 41;
 
-    private int dp(float value) {
-        return (int) (
-                value * getResources()
-                        .getDisplayMetrics()
-                        .density + 0.5f
-        );
+    @Override protected void attachBaseContext(Context base) {
+        super.attachBaseContext(LanguageManager.wrap(base));
     }
 
-    private TextView text(
-            String value,
-            float size,
-            int color,
-            boolean bold
-    ) {
-        TextView v = new TextView(this);
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(14), dp(4), dp(14), dp(6));
+        root.setBackgroundColor(getColor(R.color.edunoor_background));
 
-        v.setText(value == null ? "" : value);
-        v.setTextSize(size);
-        v.setTextColor(color);
-        v.setGravity(
-                Gravity.CENTER_VERTICAL |
-                Gravity.START
-        );
+        LinearLayout header = new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        TextView back = EduNoorButton.secondary(this, getString(R.string.navigation_back));
+        back.setOnClickListener(v -> finish());
+        header.addView(back, new LinearLayout.LayoutParams(-2, -2));
+        TextView title = new TextView(this);
+        title.setGravity(Gravity.CENTER);
+        title.setTextColor(getColor(R.color.edunoor_walnut));
+        title.setTextSize(21);
+        title.setText(R.string.solo_learning_title);
+        title.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);
+        header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        root.addView(header);
 
-        v.setTypeface(
-                Typeface.create(
-                        "sans",
-                        bold
-                                ? Typeface.BOLD
-                                : Typeface.NORMAL
-                )
-        );
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(0, dp(10), 0, dp(10));
+        android.widget.ScrollView shelf = new android.widget.ScrollView(this);
+        shelf.setFillViewport(true);
+        shelf.setVerticalScrollBarEnabled(false);
+        shelf.addView(body, new android.widget.ScrollView.LayoutParams(-1, -2));
+        root.addView(shelf, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        v.setIncludeFontPadding(true);
-
-        return v;
-    }
-
-    private void pressEffect(View view) {
-        view.setClickable(true);
-        view.setFocusable(true);
-
-        view.setOnTouchListener((v, event) -> {
-
-            if (event.getAction() ==
-                    android.view.MotionEvent.ACTION_DOWN) {
-
-                v.animate()
-                        .scaleX(0.985f)
-                        .scaleY(0.985f)
-                        .setDuration(70)
-                        .start();
-
-            } else if (
-                    event.getAction() ==
-                            android.view.MotionEvent.ACTION_UP ||
-                    event.getAction() ==
-                            android.view.MotionEvent.ACTION_CANCEL
-            ) {
-
-                v.animate()
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .setDuration(120)
-                        .start();
-            }
-
-            return false;
-        });
-    }
-
-    private LinearLayout sectionTitle(
-            String title,
-            String description
-    ) {
-
-        LinearLayout section =
-                new LinearLayout(this);
-
-        section.setOrientation(
-                LinearLayout.VERTICAL
-        );
-
-        TextView titleView =
-                text(
-                        title,
-                        16,
-                        getColor(R.color.edunoor_walnut),
-                        true
-                );
-
-        section.addView(
-                titleView,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-        if (description != null &&
-                !description.trim().isEmpty()) {
-
-            TextView descriptionView =
-                    text(
-                            description,
-                            10.5f,
-                            getColor(R.color.edunoor_muted),
-                            false
-                    );
-
-            LinearLayout.LayoutParams descriptionParams =
-                    new LinearLayout.LayoutParams(
-                            -1,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                    );
-
-            descriptionParams.topMargin = dp(2);
-
-            section.addView(
-                    descriptionView,
-                    descriptionParams
-            );
+        LinearLayout tabs=new LinearLayout(this);
+        tabs.setBaselineAligned(false);
+        root.addView(tabs,1);
+        int[] sections={R.string.study_practice,R.string.study_listen,R.string.study_library};
+        for(int i=0;i<sections.length;i++){
+            final int tab=i;
+            TextView choice=EduNoorButton.secondary(this,getString(sections[i]));
+            choice.setMinHeight(dp(48));
+            choice.setOnClickListener(v->{getPreferences(0).edit().putInt("tab",tab).apply();showShelf(body,tabs,tab);shelf.scrollTo(0,0);});
+            tabs.addView(choice,new LinearLayout.LayoutParams(0,-2,1));
         }
-
-        return section;
-    }
-
-    /*
-     * Saved EduNoor language for this screen too — Solo Learning
-     * must follow the same Swahili/English/Arabic choice as the
-     * landing page.
-     */
-    @Override
-    protected void attachBaseContext(
-            android.content.Context newBase
-    ) {
-        super.attachBaseContext(
-                LanguageManager.wrap(newBase)
-        );
-    }
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-
-        super.onCreate(savedInstanceState);
-
-        int background =
-                getColor(R.color.edunoor_background);
-
-        int surface =
-                getColor(R.color.edunoor_surface);
-
-        int walnut =
-                getColor(R.color.edunoor_walnut);
-
-        int clay =
-                getColor(R.color.edunoor_clay);
-
-        int muted =
-                getColor(R.color.edunoor_muted);
-
-        getWindow().setStatusBarColor(background);
-        getWindow().setNavigationBarColor(background);
-
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
-                View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-        );
-
-        LinearLayout root =
-                new LinearLayout(this);
-
-        root.setOrientation(
-                LinearLayout.VERTICAL
-        );
-
-        root.setBackgroundColor(background);
-
-        /*
-         * =====================================================
-         * HEADER
-         * =====================================================
-         */
-
-        LinearLayout header =
-                new LinearLayout(this);
-
-        header.setGravity(
-                Gravity.CENTER_VERTICAL
-        );
-
-        header.setPadding(
-                dp(16),
-                dp(7),
-                dp(16),
-                dp(7)
-        );
-
-        TextView back =
-                text(
-                        "‹",
-                        30,
-                        clay,
-                        false
-                );
-
-        back.setGravity(Gravity.CENTER);
-        back.setContentDescription(
-                getString(R.string.navigation_back)
-        );
-
-        back.setOnClickListener(
-                v -> finish()
-        );
-
-        pressEffect(back);
-
-        header.addView(
-                back,
-                new LinearLayout.LayoutParams(
-                        dp(42),
-                        dp(48)
-                )
-        );
-
-        LinearLayout headerWords =
-                new LinearLayout(this);
-
-        headerWords.setOrientation(
-                LinearLayout.VERTICAL
-        );
-
-        TextView heading =
-                text(
-                        getString(R.string.solo_learning_title),
-                        16,
-                        walnut,
-                        true
-                );
-
-        TextView subtitle =
-                text(
-                        getString(R.string.solo_learning_subtitle),
-                        10.5f,
-                        muted,
-                        false
-                );
-
-        headerWords.addView(
-                heading,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-
-
-        header.addView(
-                headerWords,
-                new LinearLayout.LayoutParams(
-                        0,
-                        -1,
-                        1
-                )
-        );
-
-        root.addView(
-                header,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-        /*
-         * DUAL CALENDAR - every EduNoor day carries both systems:
-         * Hijri above, Miladi (Gregorian) beneath, both from the
-         * bundled Umm al-Qura engine, fully offline and localized.
-         */
-        root.addView(
-                buildCalendarStrip(),
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-        /*
-         * =====================================================
-         * SCROLLABLE LEARNING AREA
-         * =====================================================
-         */
-
-        ScrollView scroll =
-                new ScrollView(this);
-
-        scroll.setFillViewport(true);
-
-        LinearLayout content =
-                new LinearLayout(this);
-
-        content.setOrientation(
-                LinearLayout.VERTICAL
-        );
-
-        content.setPadding(
-                dp(16),
-                dp(10),
-                dp(16),
-                dp(20)
-        );
-
-        /*
-         * INTRODUCTION
-         */
-
-        LinearLayout intro =
-                new LinearLayout(this);
-
-        intro.setOrientation(
-                LinearLayout.VERTICAL
-        );
-
-        intro.setPadding(
-                dp(18),
-                dp(16),
-                dp(18),
-                dp(16)
-        );
-
-        intro.setBackground(
-                getDrawable(R.drawable.edunoor_canvas)
-        );
-
-        TextView introTitle =
-                text(
-                        getString(R.string.solo_learning_welcome),
-                        18,
-                        walnut,
-                        true
-                );
-
-        introTitle.setGravity(
-                Gravity.CENTER_VERTICAL
-        );
-
-        intro.addView(
-                introTitle,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-        TextView introText =
-                text(
-                        getString(R.string.solo_learning_offline),
-                        11.5f,
-                        muted,
-                        false
-                );
-
-        introText.setMaxLines(4);
-
-        LinearLayout.LayoutParams introTextParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
-        introTextParams.topMargin = dp(6);
-
-        intro.addView(
-                introText,
-                introTextParams
-        );
-
-
+        showShelf(body,tabs,getPreferences(0).getInt("tab",0));
 
         LinearLayout tools = new LinearLayout(this);
-        tools.setOrientation(LinearLayout.HORIZONTAL);
-        tools.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams toolsParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-        toolsParams.topMargin = dp(10);
-        toolsParams.bottomMargin = dp(4);
-
-        TextView qibla = EduNoorButton.secondary(
-                this,
-                getString(R.string.solo_qibla)
-        );
-        qibla.setOnClickListener(v -> startActivity(
-                new Intent(this, IslamicToolsActivity.class)
-        ));
-        tools.addView(qibla, new LinearLayout.LayoutParams(0, dp(48), 1));
-
-        TextView salah = EduNoorButton.secondary(
-                this,
-                getString(R.string.solo_salah)
-        );
-        LinearLayout.LayoutParams salahParams =
-                new LinearLayout.LayoutParams(0, dp(48), 1);
-        salahParams.leftMargin = dp(7);
-        salah.setOnClickListener(v -> startActivity(
-                new Intent(this, IslamicToolsActivity.class)
-        ));
-        tools.addView(salah, salahParams);
-        content.addView(tools, toolsParams);
-
-        TextView mp3 = EduNoorButton.secondary(this, "♫  Qur'an MP3");
-        LinearLayout.LayoutParams mp3Params = new LinearLayout.LayoutParams(-1, dp(48));
-        mp3Params.bottomMargin = dp(12);
-        mp3.setOnClickListener(v -> startActivity(new Intent(this,
-                com.zamcan.madrassa.solo.QuranAudioLibraryActivity.class)));
-        content.addView(mp3, mp3Params);
-        TextView mushaf = EduNoorButton.secondary(this, "۞  Mushaf • Qur'an");
-        LinearLayout.LayoutParams mushafParams = new LinearLayout.LayoutParams(-1, dp(48));
-        mushafParams.bottomMargin = dp(12);
-        mushaf.setOnClickListener(v -> startActivity(new Intent(this,
-                com.zamcan.madrassa.solo.MushafReaderActivity.class)));
-        content.addView(mushaf, mushafParams);
-        String lang = LanguageManager.getLanguage(this);
-        TextView cinematic = EduNoorButton.secondary(this,
-                "ar".equals(lang) ? "۞  التلاوة المرئية" :
-                "sw".equals(lang) ? "۞  Qur'ani ya taswira" : "۞  Cinematic Quran");
-        LinearLayout.LayoutParams cinematicParams = new LinearLayout.LayoutParams(-1, dp(52));
-        cinematicParams.bottomMargin = dp(12);
-        cinematic.setOnClickListener(v -> startActivity(new Intent(this,
-                com.zamcan.madrassa.solo.CinematicQuranActivity.class)));
-        content.addView(cinematic, cinematicParams);
-
-        /*
-         * =====================================================
-         * LEARNING AREAS - real offline curriculum categories,
-         * loaded from the bundled trilingual content library.
-         * =====================================================
-         */
-
-        content.addView(
-                sectionTitle(
-                        getString(R.string.solo_learning_areas),
-                        null
-                ),
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-        SoloContent contentLibrary = new SoloContent(this);
-
-        int categoryIndex = 0;
-
-        for (SoloContent.Category category : contentLibrary.getCategories()) {
-
-            LinearLayout card =
-                    EduNoorCard.create(
-                            this,
-                            category.symbol,
-                            category.title,
-                            category.desc,
-                            "›"
-                    );
-
-            card.setOnClickListener(
-                    v -> openCategory(category)
-            );
-
-            LinearLayout.LayoutParams cardParams =
-                    new LinearLayout.LayoutParams(
-                            -1,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                    );
-
-            cardParams.topMargin = categoryIndex == 0 ? 0 : dp(10);
-
-            content.addView(
-                    card,
-                    cardParams
-            );
-
-            categoryIndex++;
-        }
-
-        LinearLayout books =
-                EduNoorCard.create(
-                        this,
-                        getString(R.string.solo_books_eyebrow),
-                        getString(R.string.solo_books_title),
-                        getString(R.string.solo_books_description),
-                        "›"
-                );
-
-        books.setOnClickListener(
-                v -> showMessage(
-                        getString(R.string.solo_books_title),
-                        getString(R.string.solo_content_unavailable)
-                )
-        );
-
-        LinearLayout.LayoutParams booksParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
-        booksParams.topMargin = dp(10);
-
-        content.addView(
-                books,
-                booksParams
-        );
-
-        /*
-         * PROGRESS
-         */
-
-        LinearLayout.LayoutParams progressSectionParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
-        progressSectionParams.topMargin = dp(18);
-
-
-
-        LinearLayout progressState =
-                EduNoorStateView.create(
-                        this,
-                        getString(R.string.solo_progress_unavailable_title),
-                        getString(R.string.solo_progress_unavailable_message)
-                );
-
-
-
-        /*
-         * STATE FOUNDATION
-         *
-         * This is deliberately a reusable UI state rather than
-         * pretending that content has already been bundled.
-         */
-
-        LinearLayout state =
-                EduNoorStateView.create(
-                        this,
-                        getString(R.string.solo_content_ready_title),
-                        getString(R.string.solo_content_ready_message)
-                );
-
-        LinearLayout.LayoutParams stateParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-
-        stateParams.topMargin = dp(14);
-
-
-
-        scroll.addView(content);
-
-        root.addView(
-                scroll,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        0,
-                        1
-                )
-        );
-
+        addTool(tools, R.string.solo_qibla, IslamicToolsActivity.SECTION_QIBLA);
+        addTool(tools, R.string.solo_salah, IslamicToolsActivity.SECTION_SALAH);
+        root.addView(tools);
+        TextView reminder = EduNoorButton.secondary(this, getString(R.string.study_reminder));
+        reminder.setOnClickListener(v -> showStudyReminder());
+        root.addView(reminder);
         setContentView(root);
     }
 
-    /*
-     * =========================================================
-     * DUAL CALENDAR STRIP
-     * =========================================================
-     */
-
-    private LinearLayout buildCalendarStrip() {
-
-        LocalDate today = LocalDate.now();
-        EduNoorCalendars.HijriDate hijri =
-                EduNoorCalendars.toHijri(
-                        today.plusDays(
-                                DeenPrefs.hijriAdjust(this)));
-
-        String[] hijriMonths = getResources()
-                .getStringArray(R.array.calendar_hijri_months);
-        String[] gregorianMonths = getResources()
-                .getStringArray(R.array.calendar_gregorian_months);
-
-        String hijriLine =
-                EduNoorDateFormatter.formatHijri(hijri, hijriMonths);
-        String gregorianLine =
-                EduNoorDateFormatter.formatGregorian(today, gregorianMonths);
-
-        LinearLayout strip = new LinearLayout(this);
-        strip.setOrientation(LinearLayout.VERTICAL);
-        strip.setGravity(Gravity.CENTER);
-        strip.setPadding(dp(18), dp(12), dp(18), dp(12));
-        strip.setBackground(getDrawable(R.drawable.edunoor_canvas));
-
-        TextView hijriText = text("☾  " + hijriLine, 13,
-                getColor(R.color.edunoor_gold_deep), true);
-        hijriText.setGravity(Gravity.CENTER);
-
-        TextView gregorianText = text(gregorianLine, 10.5f,
-                getColor(R.color.edunoor_muted), false);
-        gregorianText.setGravity(Gravity.CENTER);
-
-        LinearLayout.LayoutParams gregorianParams =
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
-        gregorianParams.topMargin = dp(3);
-
-        strip.addView(
-                hijriText,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-        strip.addView(gregorianText, gregorianParams);
-
-        /*
-         * The strip is the door to the full dual calendar page:
-         * month grid with Hijri beneath every day, Ramadan
-         * count-up/count-down, Ijumaa card and opt-in device
-         * calendar events.
-         */
-        strip.setOnClickListener(v ->
-                startActivity(new Intent(this,
-                        com.zamcan.madrassa.core.calendar
-                                .CalendarActivity.class)));
-
-        pressEffect(strip);
-
-        LinearLayout stripWrap = new LinearLayout(this);
-        stripWrap.setOrientation(LinearLayout.VERTICAL);
-        stripWrap.setPadding(dp(16), dp(8), dp(16), 0);
-        stripWrap.addView(
-                strip,
-                new LinearLayout.LayoutParams(
-                        -1,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-        return stripWrap;
+    private void showShelf(LinearLayout body,LinearLayout tabs,int tab) {
+        body.removeAllViews();
+        for(int i=0;i<tabs.getChildCount();i++){
+            TextView t=(TextView)tabs.getChildAt(i);
+            t.setSelected(i==tab);
+            t.setTypeface(null,i==tab?android.graphics.Typeface.BOLD:android.graphics.Typeface.NORMAL);
+            t.setTextColor(getColor(i==tab?R.color.edunoor_white:R.color.edunoor_walnut));
+            t.setBackgroundResource(i==tab?R.drawable.quran_study_header:android.R.color.transparent);
+        }
+        if(tab==0){
+        addCard(body, R.drawable.gateway_study, "القرآن الكريم", R.string.solo_quran_detail,
+                () -> startActivity(new Intent(this, QuranReaderActivity.class)));
+        addCard(body, R.drawable.gateway_study, getString(R.string.hifz_practice),
+                R.string.hifz_shelf, () -> startActivity(new Intent(this,
+                        com.zamcan.madrassa.quran.HifzPracticeActivity.class)));
+        addCard(body,R.drawable.solo_hadith_book,getString(R.string.study_sunnah),R.string.study_detail,
+            ()->startActivity(new Intent(this,com.zamcan.madrassa.sources.SunnahActivity.class)));
+        addCard(body,R.drawable.gateway_teacher,getString(R.string.study_teacher),R.string.study_teacher_desc,
+            ()->startActivity(new Intent(this,com.zamcan.madrassa.academic.AcademicClassSessionActivity.class)));
+        addCard(body,R.drawable.solo_fiqh_book,getString(R.string.curriculum_title),R.string.curriculum_intro,
+            ()->startActivity(new Intent(this,com.zamcan.madrassa.solo.CurriculumActivity.class)));
+        addCard(body, R.drawable.solo_wudu_hands, getString(R.string.solo_guides),
+                R.string.solo_guides_detail, this::showGuides);
+        } else if(tab==1){
+        addCard(body, R.drawable.gateway_study, getString(R.string.quran_mp3),
+                R.string.quran_mp3_detail, () -> startActivity(new Intent(this, QuranReaderActivity.class)
+                        .putExtra(QuranReaderActivity.EXTRA_AUDIO, true)));
+        addCard(body, R.drawable.gateway_study, getString(R.string.solo_offline_recitation),
+                R.string.solo_offline_recitation_detail, this::showOfflineRecitation);
+        addCard(body,R.drawable.gateway_study,getString(R.string.study_cinema),R.string.study_cinema_desc,
+            ()->startActivity(new Intent(this,com.zamcan.madrassa.solo.CinematicQuranActivity.class)));
+        addCard(body, R.drawable.gateway_study, getString(R.string.hifz_practice),
+                R.string.hifz_shelf, () -> startActivity(new Intent(this,
+                        com.zamcan.madrassa.quran.HifzPracticeActivity.class)));
+        addCard(body, R.drawable.solo_fiqh_book, getString(R.string.tajwid_resources),
+                R.string.tajwid_resources_detail, this::showTajwidSources);
+        } else {
+        addCard(body, R.drawable.solo_tawheed_book, "أسماء الله الحسنى", R.string.solo_names_detail,
+                this::showNames);
+        addCard(body, R.drawable.solo_hadith_book, getString(R.string.hadith_published),
+                R.string.hadith_source_note, () -> startActivity(new Intent(this,
+                        com.zamcan.madrassa.sources.PublishedHadithActivity.class)));
+        addCard(body, R.drawable.solo_fiqh_book, getString(R.string.solo_books_title),
+                R.string.solo_local_books, this::showBooks);        addCard(body, R.drawable.gateway_study, getString(R.string.mushaf_publisher),
+                R.string.books_source_note, () -> com.zamcan.madrassa.sources.SourcePageActivity.open(
+                        this, "https://qurancomplex.gov.sa/mushaf-printing"));
+        addCard(body, R.drawable.solo_fiqh_book, getString(R.string.tajwid_resources),
+                R.string.tajwid_resources_detail, this::showTajwidSources);
+        }
+    }
+    private void tajwidIndex(){
+        try{
+            String path="tajwid/lessons.json";
+            com.zamcan.madrassa.quran.Pack.verify(this,path);
+            StringBuilder data=new StringBuilder();
+            try(java.io.BufferedReader reader=new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open(path),"UTF-8"))){
+                String line;while((line=reader.readLine())!=null)data.append(line);
+            }
+            org.json.JSONArray entries=new org.json.JSONArray(data.toString());
+            String[] titles=new String[entries.length()];
+            for(int i=0;i<titles.length;i++){
+                org.json.JSONObject item=entries.getJSONObject(i);
+                titles[i]=item.getString("id")+"  ·  "+item.getString("title");
+            }
+            new AlertDialog.Builder(this).setTitle("Alhidaaya · Kiswahili")
+                .setItems(titles,(d,i)->{
+                    Uri uri=Uri.parse(entries.optJSONObject(i).optString("url"));
+                    if(!"https".equals(uri.getScheme())||!"www.alhidaaya.com".equals(uri.getHost()))return;
+                    new AlertDialog.Builder(this).setMessage(titles[i])
+                        .setPositiveButton(R.string.study_open_pdf,(dialog,which)->{
+                            try{startActivity(new Intent(Intent.ACTION_VIEW,uri));}
+                            catch(ActivityNotFoundException error){Toast.makeText(this,R.string.curriculum_website_error,Toast.LENGTH_LONG).show();}
+                        }).setNegativeButton(R.string.dialog_cancel,null).show();
+                }).show();
+        }catch(Exception failure){Toast.makeText(this,R.string.study_unavailable,Toast.LENGTH_LONG).show();}
     }
 
-    /*
-     * =========================================================
-     * LESSON ENTRY - single-lesson categories open directly;
-     * multi-lesson ones present the bundled lesson list.
-     * =========================================================
-     */
+    private void showTajwidSources() {
+        new AlertDialog.Builder(this).setTitle(R.string.tajwid_resources)
+                .setItems(new String[]{getString(R.string.study_tajwid)+" · Kiswahili","At-Tibyan · V. Abdul Raheem", "An Introduction to Tajweed · Umm Muhammad"},
+                        (dialog, which) -> { if(which==0){tajwidIndex();return;} com.zamcan.madrassa.sources.SourcePageActivity.open(this, which == 1
+                                ? "https://islamhouse.com/en/books/717148/"
+                                : "https://islamhouse.com/en/books/2828018/");})
+                .setNegativeButton(R.string.dialog_cancel, null).show();
+    }
 
-    private void openCategory(SoloContent.Category category) {
+    private void showStudyReminder() {
+        int saved = com.zamcan.madrassa.quran.StudyReminder.time(this);
+        int start = saved < 0 ? 19 * 60 : saved;
+        android.app.TimePickerDialog dialog = new android.app.TimePickerDialog(this, (picker, hour, minute) -> {
+            com.zamcan.madrassa.quran.StudyReminder.set(this, hour * 60 + minute);
+            if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 92);
+            }
+        }, start / 60, start % 60, android.text.format.DateFormat.is24HourFormat(this));
+        dialog.setTitle(R.string.study_reminder);
+        dialog.setButton(android.content.DialogInterface.BUTTON_NEUTRAL, getString(R.string.study_reminder_off),
+                (ignored, which) -> com.zamcan.madrassa.quran.StudyReminder.set(this, -1));
+        dialog.show();
+    }
 
+    private void addCard(LinearLayout parent, int art, String title, int description, Runnable open) {
+        LinearLayout card = EduNoorCard.gateway(this, art, title, getString(description));
+        card.setOnClickListener(v -> open.run());
+        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(-1, -2);
+        layout.bottomMargin = dp(6);
+        parent.addView(card, layout);
+    }
+
+    private void addTool(LinearLayout row, int title, int section) {
+        TextView button = EduNoorButton.secondary(this, getString(title));
+        button.setOnClickListener(v -> startActivity(IslamicToolsActivity.openAt(this, section)));
+        row.addView(button, new LinearLayout.LayoutParams(0, -2, 1));
+    }
+
+    private void showOfflineRecitation() {
+        SoloContent.Category recitation = new SoloContent(this).category("quran");
+        if (recitation == null || recitation.lessons.isEmpty()) {
+            Toast.makeText(this, R.string.solo_content_unavailable, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        showCategory(recitation);
+    }
+
+    private void showGuides() {
+        List<SoloContent.Category> categories = new ArrayList<>();
+        for (SoloContent.Category category : new SoloContent(this).getCategories()) {
+            if (!"quran".equals(category.id) && !"hadith".equals(category.id) && !"barazanj".equals(category.id)) categories.add(category);
+        }
+        LinearLayout catalog = new LinearLayout(this);
+        catalog.setOrientation(LinearLayout.VERTICAL);
+        catalog.setPadding(dp(12), dp(6), dp(12), 0);
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.solo_guides)
+                .setNegativeButton(R.string.dialog_cancel, null).create();
+        for (SoloContent.Category category : categories) {
+            LinearLayout card = EduNoorCard.gateway(this, category.artwork, category.title, category.desc);
+            card.setOnClickListener(v -> {
+                dialog.dismiss();
+                showCategory(category);
+            });
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+            params.bottomMargin = dp(6);
+            catalog.addView(card, params);
+        }
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.addView(catalog);
+        dialog.setView(scroll);
+        dialog.show();
+    }
+
+    private void showCategory(SoloContent.Category category) {
         if (category.lessons.size() == 1) {
             openLesson(category, category.lessons.get(0));
             return;
         }
-
         String[] titles = new String[category.lessons.size()];
         for (int i = 0; i < titles.length; i++) {
-            titles[i] = category.lessons.get(i).title;
+            SoloContent.Lesson lesson = category.lessons.get(i);
+            titles[i] = getString(R.string.solo_lesson_summary, lesson.title, lesson.steps.size());
         }
-
-        new android.app.AlertDialog.Builder(this)
-                .setTitle(category.symbol + "  " + category.title)
-                .setItems(
-                        titles,
-                        (dialog, which) ->
-                                openLesson(
-                                        category,
-                                        category.lessons.get(which)
-                                )
-                )
-                .setNegativeButton(
-                        getString(R.string.registration_cancel),
-                        null
-                )
-                .show();
+        new AlertDialog.Builder(this).setTitle(category.title)
+                .setItems(titles, (dialog, which) -> openLesson(category, category.lessons.get(which)))
+                .setNegativeButton(R.string.dialog_cancel, null).show();
     }
 
-    private void openLesson(
-            SoloContent.Category category,
-            SoloContent.Lesson lesson
-    ) {
-        Intent intent = new Intent(this, LessonActivity.class);
-        intent.putExtra(LessonActivity.EXTRA_CATEGORY_ID, category.id);
-        intent.putExtra(LessonActivity.EXTRA_LESSON_ID, lesson.id);
-        startActivity(intent);
+    private void openLesson(SoloContent.Category category, SoloContent.Lesson lesson) {
+        startActivity(new Intent(this, LessonActivity.class)
+                .putExtra(LessonActivity.EXTRA_CATEGORY_ID, category.id)
+                .putExtra(LessonActivity.EXTRA_LESSON_ID, lesson.id));
     }
 
-    private void showMessage(
-            String title,
-            String message
-    ) {
+    private void showNames() {
+        String[] names = getResources().getStringArray(R.array.names_arabic);
+        String[] meanings = getResources().getStringArray(R.array.names_meanings);
+        String[] references = getResources().getStringArray(R.array.names_references);
+        new AlertDialog.Builder(this).setTitle("أسماء الله الحسنى")
+                .setItems(names, (dialog, which) -> new AlertDialog.Builder(this)
+                        .setTitle(names[which]).setMessage(meanings[which] + "\n\n" + references[which])
+                        .setPositiveButton(R.string.solo_names_back, (detail, button) -> showNames())
+                        .setNeutralButton(R.string.solo_read_reference, (detail, button) -> {
+                            String[] citation = references[which].split(":", 2);
+                            startActivity(new Intent(this, QuranReaderActivity.class)
+                                    .putExtra(QuranReaderActivity.EXTRA_SURAH, Integer.parseInt(citation[0]))
+                                    .putExtra(QuranReaderActivity.EXTRA_AYAH, Integer.parseInt(citation[1])));
+                        })
+                        .setNegativeButton(R.string.dialog_ok, null).show())
+                .setNegativeButton(R.string.dialog_cancel, null).show();
+    }
 
-        new android.app.AlertDialog.Builder(this)
-                .setTitle(title)
-                .setMessage(message)
-                .setPositiveButton(
-                        getString(R.string.dialog_ok),
-                        null
-                )
-                .show();
+    private void showBooks() {
+        Map<String, ?> saved = new LinkedHashMap<>(getSharedPreferences("books", MODE_PRIVATE).getAll());
+        String[] paths = saved.keySet().toArray(new String[0]);
+        String[] titles = new String[paths.length];
+        for (int i = 0; i < paths.length; i++) titles[i] = String.valueOf(saved.get(paths[i]));
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle(R.string.solo_books_title)
+                .setNeutralButton(R.string.books_published, (d, which) -> startActivity(new Intent(this,
+                        com.zamcan.madrassa.sources.PublishedBooksActivity.class)))
+                .setPositiveButton(R.string.solo_import_book, (d, which) -> startActivityForResult(
+                        new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("application/pdf")
+                                .addCategory(Intent.CATEGORY_OPENABLE), ADD_BOOK))
+                .setNegativeButton(R.string.dialog_cancel, null);
+        if (paths.length == 0) dialog.setMessage(R.string.solo_local_books);
+        else dialog.setItems(titles, (d, which) -> {
+            Uri uri = Uri.parse(paths[which]);
+            new AlertDialog.Builder(this).setTitle(titles[which])
+                    .setPositiveButton(R.string.solo_open_book, (detail, choice) -> openBook(uri))
+                    .setNeutralButton(R.string.solo_remove_book, (detail, choice) -> {
+                        getSharedPreferences("books", MODE_PRIVATE).edit().remove(paths[which]).apply();
+                        try {
+                            getContentResolver().releasePersistableUriPermission(uri,
+                                    Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        } catch (SecurityException ignored) { }
+                        showBooks();
+                    })
+                    .setNegativeButton(R.string.dialog_cancel, null).show();
+        });
+        dialog.show();
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != ADD_BOOK || result != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        String name = getString(R.string.solo_books_title);
+        try {
+            getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            try (android.database.Cursor cursor = getContentResolver().query(uri,
+                    new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                if (cursor != null && cursor.moveToFirst() && !cursor.isNull(0)) name = cursor.getString(0);
+            }
+            getSharedPreferences("books", MODE_PRIVATE).edit().putString(uri.toString(), name).apply();
+            showBooks();
+        } catch (RuntimeException unavailable) {
+            Toast.makeText(this, R.string.solo_book_unavailable, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void openBook(Uri uri) {
+        try {
+            startActivity(new Intent(this, com.zamcan.madrassa.solo.LocalBookActivity.class)
+                    .setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            Toast.makeText(this, R.string.solo_book_unavailable, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        return com.zamcan.madrassa.salah.AdhanPlaybackService.handleVolumeKey(this, event)
+                || super.dispatchKeyEvent(event);
     }
 }

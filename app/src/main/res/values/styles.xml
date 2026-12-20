@@ -19,4 +19,10 @@
 
     </style>
 
+    <style name="EduNoorLaunchTheme" parent="@style/AppTheme">
+        <item name="android:windowBackground">@color/edunoor_soil_deep</item>
+        <item name="android:statusBarColor">@color/edunoor_soil_deep</item>
+        <item name="android:navigationBarColor">@color/edunoor_soil_deep</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 </resources>

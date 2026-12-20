@@ -21,19 +21,13 @@ public final class RegistrationTransactionRepository
     private final DatabaseTransactionRunner transactions;
 
     public RegistrationTransactionRepository(Context context) {
-        if (context == null) {
-            throw new IllegalArgumentException(
-                    "context must not be null"
-            );
-        }
+        this(new EduNoorDatabase(context));
+    }
 
-        database = new EduNoorDatabase(
-                context.getApplicationContext()
-        );
-
-        transactions = new DatabaseTransactionRunner(
-                database
-        );
+    public RegistrationTransactionRepository(EduNoorDatabase database) {
+        if (database == null) throw new IllegalArgumentException("database is required");
+        this.database = database;
+        this.transactions = new DatabaseTransactionRunner(database);
     }
 
     @Override

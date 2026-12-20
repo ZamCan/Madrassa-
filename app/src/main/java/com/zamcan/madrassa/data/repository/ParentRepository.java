@@ -22,6 +22,17 @@ public final class ParentRepository implements ParentStore {
         this.database = database;
     }
 
+    public java.util.List<Parent> findByMadrassa(String madrassaId) {
+        java.util.List<Parent> result = new java.util.ArrayList<>();
+        if (isBlank(madrassaId)) return result;
+        SQLiteDatabase db = database.getReadableDatabase();
+        try (Cursor cursor = db.query("parents", null, "madrassa_id = ?",
+                new String[]{madrassaId.trim()}, null, null, "full_name ASC")) {
+            while (cursor.moveToNext()) result.add(map(cursor, db));
+        }
+        return result;
+    }
+
     @Override
     public Parent findById(String id) {
         if (isBlank(id)) {

@@ -19,6 +19,10 @@ import java.util.Arrays;
 public final class QuranAudioLibraryActivity extends Activity {
     private final SoloAudioPlayer player = new SoloAudioPlayer();
     private TextView active;
+    private String l(String en,String sw,String ar) {
+        String code=LanguageManager.getLanguage(this);
+        return "ar".equals(code)?ar:"sw".equals(code)?sw:en;
+    }
     private int dp(int n) { return (int)(n*getResources().getDisplayMetrics().density+0.5f); }
     @Override protected void attachBaseContext(android.content.Context base) {
         super.attachBaseContext(LanguageManager.wrap(base));
@@ -32,12 +36,22 @@ public final class QuranAudioLibraryActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(20),dp(24),dp(20),dp(24));
         TextView title = new TextView(this);
-        title.setText("Qur'an • MP3");
+        title.setText(l("Audio library","Maktaba ya sauti","مكتبة الصوت"));
         title.setTextSize(25); title.setTypeface(null,Typeface.BOLD);
         title.setTextColor(getColor(R.color.edunoor_walnut));
         root.addView(title);
+        android.widget.Button full = new android.widget.Button(this);
+        full.setText(l("Open Quran recitation reader","Fungua kisomaji cha Qur’ani","افتح قارئ القرآن"));
+        full.setOnClickListener(v -> {
+            player.stop();
+            startActivity(new android.content.Intent(this, com.zamcan.madrassa.quran.QuranReaderActivity.class)
+                    .putExtra(com.zamcan.madrassa.quran.QuranReaderActivity.EXTRA_AUDIO,true));
+        });
+        root.addView(full);
         TextView note = new TextView(this);
-        note.setText("Offline educational audio samples. Verified full recitation and tafsir libraries are not installed yet.");
+        note.setText(l("Bundled educational samples — reciter identity not independently verified.",
+                "Sampuli za masomo zilizomo — utambulisho wa msomaji haujathibitishwa kwa kujitegemea.",
+                "عينات تعليمية مرفقة — لم يتم التحقق مستقلاً من هوية القارئ."));
         note.setTextSize(12); note.setPadding(0,dp(8),0,dp(18));
         root.addView(note);
         try {
@@ -65,13 +79,13 @@ public final class QuranAudioLibraryActivity extends Activity {
                             active=row; row.setSelected(true);
                             row.setText(row.getText().toString().replace("▶","■"));
                         } else {
-                            android.widget.Toast.makeText(this,"Audio unavailable",android.widget.Toast.LENGTH_SHORT).show();
+                            android.widget.Toast.makeText(this,l("Audio unavailable","Sauti haipatikani","الصوت غير متاح"),android.widget.Toast.LENGTH_SHORT).show();
                         }
                     });
                 }
             }
         } catch (IOException e) {
-            note.setText("Audio library cannot be opened.");
+            note.setText(l("Audio library cannot be opened.","Maktaba ya sauti haifunguki.","تعذر فتح مكتبة الصوت."));
         }
         scroll.addView(root);
         setContentView(scroll);

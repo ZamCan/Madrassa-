@@ -1,0 +1,497 @@
+{
+  "editions": {
+    "ar": {
+      "title": "Tanzil Project · Uthmani",
+      "version": "1.1",
+      "source": "https://tanzil.net",
+      "download": "https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=txt-2&agree=true",
+      "license": "https://tanzil.net/docs/Text_License",
+      "notice": "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK\n#====================================================================\n#\n#  Tanzil Quran Text (Uthmani, Version 1.1)\n#  Copyright (C) 2007-2026 Tanzil Project\n#  License: Creative Commons Attribution 3.0\n#\n#  This copy of the Quran text is carefully produced, highly \n#  verified and continuously monitored by a group of specialists \n#  at Tanzil Project.\n#\n#  TERMS OF USE:\n#\n#  - Permission is granted to copy and distribute verbatim copies \n#    of this text, but CHANGING IT IS NOT ALLOWED.\n#\n#  - This Quran text can be used in any website or application, \n#    provided that its source (Tanzil Project) is clearly indicated, \n#    and a link is made to tanzil.net to enable users to keep\n#    track of changes.\n#\n#  - This copyright notice shall be included in all verbatim copies \n#    of the text, and shall be reproduced appropriately in all files \n#    derived from or containing substantial portion of this text.\n#\n#  Please check updates at: http://tanzil.net/updates/\n#\n#====================================================================",
+      "sourceSha256": "bf4f57b968d03f4131c070b1e285da9be0e0a108a21c910e872801ca273312c8"
+    },
+    "sw": {
+      "title": "Swahili Translation - Ali Mohsin Al-Barwani",
+      "version": "1.0.1",
+      "description": "Translated by Ali Mohsen Al-Barwani",
+      "publisher": "QuranEnc.com",
+      "source": "https://quranenc.com/en/browse/swahili_barawani",
+      "download": "https://quranenc.com/downloads/sqlite/swahili_barawani.zip",
+      "license": "https://quranenc.com/en/home",
+      "sourceSha256": "1ffc5921e04bc9f8ce95dfc12eaddb4d762fef8d02a256361fc5fe101d80ed3e"
+    },
+    "en": {
+      "title": "English Translation - Rowwad Translation Center",
+      "version": "1.0.21",
+      "description": "Translated by the team of the Rowwad Translation Center, in cooperation with the Rabwah Dawah Association, the Islamic Content Service Association in Languages, and the IslamHouse.com website.",
+      "publisher": "QuranEnc.com",
+      "source": "https://quranenc.com/en/browse/english_rwwad",
+      "download": "https://quranenc.com/downloads/sqlite/english_rwwad.zip",
+      "license": "https://quranenc.com/en/home",
+      "sourceSha256": "9ec339776c3a2bdab7dbd922d99ffd14a9e0699d62fca98741207ae73916524a"
+    }
+  },
+  "verses": {
+    "2:168": {
+      "ar": "يَٰٓأَيُّهَا ٱلنَّاسُ كُلُوا۟ مِمَّا فِى ٱلْأَرْضِ حَلَٰلًا طَيِّبًا وَلَا تَتَّبِعُوا۟ خُطُوَٰتِ ٱلشَّيْطَٰنِ إِنَّهُۥ لَكُمْ عَدُوٌّ مُّبِينٌ",
+      "sw": {
+        "text": "Enyi watu! Kuleni vilivyomo katika ardhi, halali na vizuri, wala msifuate nyayo za Shet'ani. Hakika yeye ni adui yenu aliye dhaahiri.",
+        "notes": "Enyi watu! Kuleni vyakula alivyo kuumbieni Mwenyezi Mungu katika ardhi vilivyo halali, visivyo harimishwa, vilivyo vizuri, vinavyo pendwa na nafsi. Wala msimfuate Shetani anaye kupendezeni kula chakula cha haramu, au kuharimisha kilicho halali. Nyinyi mmeujua uadui wa Shetani kwenu, na umebainika ubaya wa anayo kuamrisheni."
+      },
+      "en": {
+        "text": "O people, eat from what is lawful and good[73] on earth, and do not follow the footsteps of Satan, for he is your sworn enemy.",
+        "notes": "[73] Two conditions for consuming food: lawful, and beneficial; not harmful."
+      }
+    },
+    "2:196": {
+      "ar": "وَأَتِمُّوا۟ ٱلْحَجَّ وَٱلْعُمْرَةَ لِلَّهِ فَإِنْ أُحْصِرْتُمْ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ وَلَا تَحْلِقُوا۟ رُءُوسَكُمْ حَتَّىٰ يَبْلُغَ ٱلْهَدْىُ مَحِلَّهُۥ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ بِهِۦٓ أَذًى مِّن رَّأْسِهِۦ فَفِدْيَةٌ مِّن صِيَامٍ أَوْ صَدَقَةٍ أَوْ نُسُكٍ فَإِذَآ أَمِنتُمْ فَمَن تَمَتَّعَ بِٱلْعُمْرَةِ إِلَى ٱلْحَجِّ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ فَمَن لَّمْ يَجِدْ فَصِيَامُ ثَلَٰثَةِ أَيَّامٍ فِى ٱلْحَجِّ وَسَبْعَةٍ إِذَا رَجَعْتُمْ تِلْكَ عَشَرَةٌ كَامِلَةٌ ذَٰلِكَ لِمَن لَّمْ يَكُنْ أَهْلُهُۥ حَاضِرِى ٱلْمَسْجِدِ ٱلْحَرَامِ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ",
+      "sw": {
+        "text": "Na timizeni Hija na Umra kwa ajili ya Mwenyezi Mungu. Na ikiwa mkizuiwa,basi (chinjeni) wanyama walio wepesi kupatikana. Wala msinyoe vichwa vyenu mpaka wanyama hao wafike machinjoni mwao. Na atakaye kuwa mgonjwa au ana vya kumuudhi kichwani mwake basi atoe fidiya kwa kufunga au kwa kutoa sadaka au kuchinja wanyama. Na mtakapo kuwa salama, basi mwenye kujistarehesha kwa kufanya Umra kisha ndio akahiji, basi achinje mnyama aliye mwepesi kumpata. Na asiye pata, afunge siku tatu katika Hija na siku saba mtakapo rudi; hizi ni kumi kaamili. Hayo ni kwa ajili ya yule ambaye watu wake hawako karibu na Msikiti Mtakatifu. Na mcheni Mwenyezi Mungu, na jueni Mwenyezi Mungu ni Mkali wa kuadhibu.",
+        "notes": "Timizeni Hija na Umra kwa ajili ya Mwenyezi Mungu kwa ukamilifu, wala yasiwe makusudio yenu ya kidunia kama kutaka umaarufu na kadhaalika. Mkiharimia Hija na Umra akakuzuieni adui njiani basi mtatoka katika Ihram yenu kwa kunyoa nywele. Lakini kabla ya hayo mchinje mnyama aliye mwepesi kumpata, kama mbuzi au ngamia au ng'ombe, na kumtoa sadaka kwa masikini. Wala msinyoe mpaka mtimize haya. Mwenye kuharimia akapata maudhi katika nywele zake kwa maradhi au wadudu hapana ubaya kunyoa. Juu yake hapo atoe fidiya kwa kufunga siku tatu, au kutoa sadaka kuwalisha masikini sita chakula cha kutwa, au kuchinja mbuzi na kumtoa sadaka kwa masikini. Na ikiwa mpo katika amani na salama na hakukutokeleeni adui njiani, na mkakusudia Hija na Umra, na mkajistarehesha kwa kufanya Umra kwanza mpaka ufike wakati wa Hija ndio mharimie, basi inakupaseni kuchinja mbuzi kwa ajili ya masikini na mafakiri wa Makka. Asiye pata mbuzi au hamiliki bei yake afunge siku tatu hapo Makka, na siku saba akisha rejea kwao. Haya ni kwa aliye kuwa hana watu wake Makka. Kwa mwenye watu wake Makka hapana kitu akijistarehesha."
+      },
+      "en": {
+        "text": "And Complete Hajj and ‘Umrah for Allah. But if you are prevented, then [offer] whatever sacrificial animal is available, and do not shave your heads until the sacrificial animal reaches its place of sacrifice. But if anyone among you is sick or has an ailment of the scalp [and had his head shaved], then he must compensate by fasting, charity, or a sacrificial offering[96]. And when you are safe, then if anyone takes a break between ‘Umrah and Hajj, he must offer a sacrifice of whatever animal is available. However, if he cannot afford an offering, he should fast for three days during Hajj and seven days upon his return [home], making ten days in all. This is for those who are not residents of the Sacred Mosque. And fear Allah, and know that Allah is severe in retribution.",
+        "notes": "[96] Fasting three days, feeding six poor of Haram (sanctified area of Makkah), or slaughtering a sheep or goat and distributing it among the poor of Haram."
+      }
+    },
+    "2:275": {
+      "ar": "ٱلَّذِينَ يَأْكُلُونَ ٱلرِّبَوٰا۟ لَا يَقُومُونَ إِلَّا كَمَا يَقُومُ ٱلَّذِى يَتَخَبَّطُهُ ٱلشَّيْطَٰنُ مِنَ ٱلْمَسِّ ذَٰلِكَ بِأَنَّهُمْ قَالُوٓا۟ إِنَّمَا ٱلْبَيْعُ مِثْلُ ٱلرِّبَوٰا۟ وَأَحَلَّ ٱللَّهُ ٱلْبَيْعَ وَحَرَّمَ ٱلرِّبَوٰا۟ فَمَن جَآءَهُۥ مَوْعِظَةٌ مِّن رَّبِّهِۦ فَٱنتَهَىٰ فَلَهُۥ مَا سَلَفَ وَأَمْرُهُۥٓ إِلَى ٱللَّهِ وَمَنْ عَادَ فَأُو۟لَٰٓئِكَ أَصْحَٰبُ ٱلنَّارِ هُمْ فِيهَا خَٰلِدُونَ",
+      "sw": {
+        "text": "Wale walao riba hawasimami ila kama anavyo simama aliye zugwa na Shet'ani kwa kumgusa. Hayo ni kwa kuwa wamesema: Biashara ni kama riba. Lakini Mwenyezi Mungu ameihalalisha biashara na ameiharimisha riba. Basi aliye fikiwa na mawaidha kutoka kwa Mola wake Mlezi, kisha akajizuia, basi yake ni yaliyo kwisha pita, na mambo yake yako kwa Mwenyezi Mungu. Na wenye kurudia basi hao ndio watu wa Motoni, humo watadumu.",
+        "notes": "Wale kazi yao ni kula riba hawawi katika juhudi yao na mambo yao yote ila ni kuhangaika tu na kushughulika ovyo, kama aliye haribiwa akili yake na Shetani, akawa anateseka na wazimu ulio msibu. Kwani wao hudai kuwa biashara ni kama riba, kwa kuwa zote mbili hizi ni kutoa na kuchuma. Basi yapasa, kwa madai yao, njia zote hizo ziwe ni halali. Mwenyezi Mungu amewarudi hayo madai yao, kwa kubainishia kuwa kuhalalisha na kuharimisha si katika madaraka yao, na huko kufananisha kwao si kweli kabisa. Mwenyezi Mungu amehalalisha biashara, na ameharimisha riba. Basi mwenye kufikiliwa na amri ya Mola wake Mlezi ya kuharimishwa riba na akaifuata, basi imthibitikie ile riba aliyo ichukua kabla ya kuja amri ya kuharimishwa. Na hukumu yake iko mikononi mwa Mwenyezi Mungu akitaka kumsamehe. Lakini wenye kurejea kula riba wakaifanya ni halali, baada ya kwisha harimishwa, hao watalazimika kudumu Motoni. Riba iliyo tajwa katika Aya hii ni riba ya kijahiliya, nayo ni ziada juu ya deni kwa sababu ya kuakhirisha kulipa. Hii ni haramu, ikiwa kidogo au nyingi. Amesema Imam Ahmad: Haimfalii Muislamu kukanya haya. Kinyume cha hayo ni faida ya biashara, na hii inathibitishwa na hadithi ya Mtume s.a.w.: Ngano kwa ngano, kama ile ile, mkono kwa mkono. Shairi kwa shairi, kama ile ile, mkono kwa mkono. Dhahabu kwa dhahabu, kama ile ile, mkono kwa mkono. Fedha kwa fedha, kama ile ile, mkono kwa mkono. Na tende kwa tende, kama ile ile, mkono kwa mkono. Mwenye kuzidisha au kutaka kuzidisha basi amekula riba. Wanazuoni wamewafikiana kuwa ni haramu kuzidisha katika kubadilishana kitu cha jinsi moja, na wameruhusu kuzidisha ikiwa vitu vya jinsi mbali mbali. Lakini wameharimisha kuakhirisha katika vitu vya namna hii. Na wamekhitalifiana katika kukisia vitu vingine khitilafu kubwa. Katika rai iliyo karibu mno ni kukisia kama haya kila kinacho liwa kinacho weza kuwekwa kisiharibike. Ama riba ya kijahiliya hapana khitilafu yoyote -- mwenye kukanya basi ni kaafiri. Riba ya kijahiliya humtia dhiki na kiwewe mwenye kula na mwenye kuliwa, kwa wasiwasi na kumshughulisha akili kwa mali aliyo kopesha au aliyo kopa. Mwenye kukopa ana dhiki na kushughulika akili yake hata hawezi kushughulikia kazi yake, na mwenye kukopesha anakuwa na hamu na khofu kuwa hatolipwa. Na baadhi ya madaktari wanaona kuzidi kwa maradhi ya \"presha\" na moyo ni kwa sababu ya kuzidi riba. Na kuharimishwa riba na Qur'ani kunawafikiana na mafailasufi wa zamani, kama Aristotle alivyo sema kuwa uchumi wa riba si uchumi wa tabia, kwani pesa hazizai pesa. Wataalamu wa uchumi wamethibitisha kwamba njia za uchumi ni nne: Tatu katika hizo ni zenye kuzaa matunda, ama ya nne haizai kitu. Zenye kuzaa ni kibarua, tena inafuatia ufundi na ukulima na kujasirisha katika biashara, kwani katika hiyo ni kuhamisha bidhaa kutoka pahala zilipo undwa kuzipeleka pa kuzitumia, na hiyo kwa hakika imekuwa ni kuzalisha matunda. Ama njia ya nne ndiyo hiyo faida ya riba. Katika kukopesha hajitii mtu khasarani bali ni faida tu, na hapana kuzalisha matunda ila kwa kazi ya yule aliye kopeshwa. Faida yake ni kwa kiasi ya mkopo. Ikiwa sababu yenyewe ni mkopo mwenye kukopesha haingii khatarini kwa kuwa anayo dhamana."
+      },
+      "en": {
+        "text": "Those who consume usury will not stand [on the Day of Resurrection] except like those driven to madness by Satan’s touch. That is because they say, “Trade is just like usury[169].” But Allah has permitted trade and forbidden usury. Whoever desists because of receiving admonition from his Lord may keep his past gains, and his case is left to Allah. But whoever returns to it, they are the people of the Fire; they will abide therein forever.",
+        "notes": "[169] The image here is of a person possessed by the devil, staggering and unable to stand or walk steadily when resurrected on the Day of Judgment. It is a just requital, for it mirrors their insatiable lust for money in this life and their twisting of the laws ordained by Allah, declaring lawful what He has forbidden."
+      }
+    },
+    "2:280": {
+      "ar": "وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ وَأَن تَصَدَّقُوا۟ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ",
+      "sw": {
+        "text": "Na akiwa (mdaiwa) ana shida, basi (mdai) angoje mpaka afarijike. Na mkiifanya deni kuwa ni sadaka, basi ni bora kwenu, ikiwa mnajua.",
+        "notes": "Ikiwa mwenye kukopeshwa ana shida na uzito basi mpeni muhula wa kulipa deni lake mpaka wakati wa kufarijika. Na mkitoa sadaka kwa kusamehe deni au baadhi yake ni kheri yenu kama nyinyi ni watu wenye ujuzi na fahamu kuelewa maneno ya Mwenyezi Mungu anaye kufundisheni murwa na utu."
+      },
+      "en": {
+        "text": "If the debtor is in hardship, give him respite until it is easy for him to pay back. But if you waive it as charity[171], that is better for you, if only you knew.",
+        "notes": "[171] Allah’s Messenger (ﷺ) said: \"A man used to give loans to the people, and used to say to his servant, ‘If the debtor is poor, forgive him, so that Allah may forgive us.’ When he met Allah (after his death), Allah forgave him.\" [Sahih al-Bukhāri: 687]"
+      }
+    },
+    "2:282": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا تَدَايَنتُم بِدَيْنٍ إِلَىٰٓ أَجَلٍ مُّسَمًّى فَٱكْتُبُوهُ وَلْيَكْتُب بَّيْنَكُمْ كَاتِبٌۢ بِٱلْعَدْلِ وَلَا يَأْبَ كَاتِبٌ أَن يَكْتُبَ كَمَا عَلَّمَهُ ٱللَّهُ فَلْيَكْتُبْ وَلْيُمْلِلِ ٱلَّذِى عَلَيْهِ ٱلْحَقُّ وَلْيَتَّقِ ٱللَّهَ رَبَّهُۥ وَلَا يَبْخَسْ مِنْهُ شَيْـًٔا فَإِن كَانَ ٱلَّذِى عَلَيْهِ ٱلْحَقُّ سَفِيهًا أَوْ ضَعِيفًا أَوْ لَا يَسْتَطِيعُ أَن يُمِلَّ هُوَ فَلْيُمْلِلْ وَلِيُّهُۥ بِٱلْعَدْلِ وَٱسْتَشْهِدُوا۟ شَهِيدَيْنِ مِن رِّجَالِكُمْ فَإِن لَّمْ يَكُونَا رَجُلَيْنِ فَرَجُلٌ وَٱمْرَأَتَانِ مِمَّن تَرْضَوْنَ مِنَ ٱلشُّهَدَآءِ أَن تَضِلَّ إِحْدَىٰهُمَا فَتُذَكِّرَ إِحْدَىٰهُمَا ٱلْأُخْرَىٰ وَلَا يَأْبَ ٱلشُّهَدَآءُ إِذَا مَا دُعُوا۟ وَلَا تَسْـَٔمُوٓا۟ أَن تَكْتُبُوهُ صَغِيرًا أَوْ كَبِيرًا إِلَىٰٓ أَجَلِهِۦ ذَٰلِكُمْ أَقْسَطُ عِندَ ٱللَّهِ وَأَقْوَمُ لِلشَّهَٰدَةِ وَأَدْنَىٰٓ أَلَّا تَرْتَابُوٓا۟ إِلَّآ أَن تَكُونَ تِجَٰرَةً حَاضِرَةً تُدِيرُونَهَا بَيْنَكُمْ فَلَيْسَ عَلَيْكُمْ جُنَاحٌ أَلَّا تَكْتُبُوهَا وَأَشْهِدُوٓا۟ إِذَا تَبَايَعْتُمْ وَلَا يُضَآرَّ كَاتِبٌ وَلَا شَهِيدٌ وَإِن تَفْعَلُوا۟ فَإِنَّهُۥ فُسُوقٌۢ بِكُمْ وَٱتَّقُوا۟ ٱللَّهَ وَيُعَلِّمُكُمُ ٱللَّهُ وَٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمٌ",
+      "sw": {
+        "text": "Enyi mlio amini! Mnapo kopeshana deni kwa muda ulio wekwa, basi andikeni. Na mwandishi aandike baina yenu kwa uadilifu, wala mwandishi asikatae kuandika. Aandike kama alivyo mfunza Mwenyezi Mungu. Na mwenye deni juu yake aandikishe; naye amche Mwenyezi Mungu, Mola wake Mlezi. Wala asipunguze chochote ndani yake. Na akiwa mwenye kudaiwa ni mtu aliye pumbaa au mnyonge au hawezi kuandikisha mwenyewe, basi aandikishe mlinzi wake kwa uadilifu. Na mshuhudishe mashahidi wawili katika wanaume wenu. Ikiwa hapana wanaume wawili, basi mwanamume mmoja na wanawake wawili katika mnao waridhia kuwa mashahidi. Ili ikiwa mmoja wao akipotea, mmoja wao amkumbushe mwengine. Na mashahidi wasikatae waitwapo. Wala msipuuze kuliandika deni likiwa dogo au kubwa mpaka muda wake. Hayo ndiyo haki zaidi mbele ya Mwenyezi Mungu, na ndiyo sawa zaidi kwa ushahidi, na vyema zaidi ili msiwe na shaka. Ila ikiwa ni biashara ya mkono-kwa-mkono baina yenu, basi hapo si vibaya kwenu msipo iandika. Lakini mnapo uziana wekeni mashahidi. Wala asitiwe matatani mwandishi wala shahidi. Na mkifanya hivyo basi hakika hilo ni kosa kwenu. Na mcheni Mwenyezi Mungu. Na Mwenyezi Mungu ni Mjuzi wa kila kitu.",
+        "notes": "Enyi mlio amini! Mkikopeshana deni kwa muda, inatakikana huo muda ujuulikane. Nanyi muandikiane ili kuhifadhi haki na usitokee mzozo. Na lazima mwenye kuandika awe mtu muadilifu katika uandishi wake. Wala muandishi asikatae kuandika, kwani hivyo ni kumshukuru Mwenyezi Mungu kwa neema ya ilimu aliyo mfunza naye alikuwa haijui. Basi aandike lile deni kwa mujibu anavyo kubali yule mwenye kukopa. Naye huyo mwenye kukopa amwogope Mola wake Mlezi, asipunguze hata chembe katika deni lilio juu yake. Pindi akiwa mwenye kukopa hawezi kujiendesha, wala hayawezi mambo vilivyo, au ni mnyonge kwa udogo au ugonjwa au ukongwe, au akawa hawezi kuandikisha kwa ajili ya ububu au uzito wa ulimi au kutojua lugha inayo andikiwa huo waraka, basi mlinzi wake wa kisharia au hakimu au aliye mkhiari yeye, awe ndiye naibu wake wa kutoa imla ya kuliandika hilo deni kwa uadilifu ulio timia. Na washuhudisheni deni hilo wanaume wawili miongoni mwenu. Ikiwa hawakupatikana wanaume wawili, basi mwanamume mmoja na wanawake wawili, washuhudie ili pindi mtu akirusha waweze kutoa ushahidi wao, na akisahau mmoja mwengine aweze kumkumbusha. Wala haijuzu kujizuia kutoa ushahidi pindi unapo takikana. Wala msipuuze kuandika kidogo na kikubwa maadamu ni deni la kulipwa baadae. Hivyo ndio uadilifu wa sharia ya Mwenyezi Mungu, na ndio kuwa na nguvu zaidi kuwa ni dalili ya ukweli wa ushahidi, na ndio vyema zaidi kuondoa shaka shaka baina yenu. Ila ikiwa jambo lenyewe ni biashara ya mkono-kwa-mkono mnayo uzuiana baina yenu, hapo si lazima kuandikiana, kwani hapana dharura ya hayo. Na inatakikana lakini katika kuuziana pawepo mashahidi ili kuepusha ugomvi. Na tahadharini asipate madhara yoyote mwenye kuandika au mwenye kushuhudia. Hayo itakuwa ni kutokana na ut'iifu wa Mwenyezi Mungu. Na mkhofuni Mwenyezi Mungu, na ogopeni heba yake katika anayo amrisha na anayo yakataza. Hivyo ndio nyoyo zenu zitalazimika kufuata insafu na uadilifu. Na Mwenyezi Mungu anakubainishieni haki zenu na waajibu ulio juu yenu. Naye ni Mjuzi wa kila kitu - vitendo vyenu na vinginevyo. Aya hii inahakikisha misingi ya kuthibitisha. Inahakikisha msingi wa kuandikiana. Hukumu haiwi kwa chini kuliko mashahidi wawili walio wanaume waadilifu, au mwanamume mmoja na wanawake wawili. Na imelazimika mwandishi awe muadilifu, na wawepo mashahidi panapo kuwapo mafungamano. Lakini hapana lazima ya mashahidi ikiwa mua'mala wenyewe wa papo kwa papo, nipe nikupe, mkono kwa mkono. Pia aya inahakikisha kuwa mtu aliye pumbaa, au hawezi kujiendeshea mambo yake mtu mwenyewe, au mnyonge dhaifu, basi lazima awe na mtu kuwa ni wakili wake wa kumtendea badala yake. Na pindi ikiwa ni safarini na hapana mtu wa kuandika, basi yatosha kutoa kitu kiwe rahani akamate mwenye kukopesha"
+      },
+      "en": {
+        "text": "O you who believe, when you contract a debt among yourselves for a fixed period of time, write it down, and let the scribe write it between you with fairness. The scribe whom Allah has taught should not refuse to write, so let him write, and let the debtor dictate, but he should fear Allah his Lord, and not diminish anything out of it. If the debtor is feeble-minded, weak, or unable to dictate, then let his guardian dictate fairly, and bring two witnesses from among your men; if two men are not available, then one man and two women from those whom you accept as witnesses – so that if one of them forgets, the other can remind her. The witnesses should not refuse when they are summoned. Do not be reluctant to write down your debts, whether the amount is small or large, for a fixed period of time; that is more equitable in the sight of Allah, and more supportive as evidence, and more likely to prevent doubts among yourselves. However, if you are conducting a transaction on the spot between yourselves, there is no blame upon you not to write it, but take witnesses whenever you trade with one another. Neither a scribe nor a witness should suffer harm, for if you do cause them harm, it is indeed a sin on your part. So fear Allah, for it is Allah Who teaches you, and Allah is All-Knowing of everything[172].",
+        "notes": "[172] This is known as Āyat ad-Dayn, the verse of debt, and it is the longest verse in the Qur’an."
+      }
+    },
+    "4:11": {
+      "ar": "يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَٰدِكُمْ لِلذَّكَرِ مِثْلُ حَظِّ ٱلْأُنثَيَيْنِ فَإِن كُنَّ نِسَآءً فَوْقَ ٱثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ وَإِن كَانَتْ وَٰحِدَةً فَلَهَا ٱلنِّصْفُ وَلِأَبَوَيْهِ لِكُلِّ وَٰحِدٍ مِّنْهُمَا ٱلسُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُۥ وَلَدٌ فَإِن لَّمْ يَكُن لَّهُۥ وَلَدٌ وَوَرِثَهُۥٓ أَبَوَاهُ فَلِأُمِّهِ ٱلثُّلُثُ فَإِن كَانَ لَهُۥٓ إِخْوَةٌ فَلِأُمِّهِ ٱلسُّدُسُ مِنۢ بَعْدِ وَصِيَّةٍ يُوصِى بِهَآ أَوْ دَيْنٍ ءَابَآؤُكُمْ وَأَبْنَآؤُكُمْ لَا تَدْرُونَ أَيُّهُمْ أَقْرَبُ لَكُمْ نَفْعًا فَرِيضَةً مِّنَ ٱللَّهِ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمًا",
+      "sw": {
+        "text": "Mwenyezi Mungu anakuusieni juu ya watoto wenu: Fungu la mwanamume ni kama fungu la wanawake wawili. Na ikiwa wanawake zaidi ya wawili, basi watapata thuluthi mbili za alicho kiacha maiti. Lakini akiwa mtoto mwanamke ni mmoja, basi fungu lake ni nusu. Na wazazi wake wawili, kila mmoja wao apate sudusi ya alicho kiacha, ikiwa anaye mtoto. Akiwa hana mtoto, na wazazi wake wawili wamekuwa ndio warithi wake, basi mama yake atapata thuluthi moja. Na akiwa anao ndugu, basi mama yake atapata sudusi. Haya ni baada ya kutolewa alicho usia au kulipa deni. Baba zenu na watoto wenu, nyinyi hamjui ni nani baina yao aliye karibia zaidi kwenu kwa manufaa. Hiyo ni Sharia iliyo toka kwa Mwenyezi Mungu. Bila ya shaka Mwenyezi Mungu ni Mjuzi na Mwenye hikima.",
+        "notes": "Mwenyezi Mungu anakuamrisheni katika mambo ya kuwarithisha watoto wenu na wazazi wenu, pindi mtakapo kufa, kwa njia inayo leta uadilifu na maslaha. Nayo ni kuwa sehemu ya mwanamume ni sawa na sehemu ya wanawake wawili, ikiwa watoto wanao rithi ni wanaume na wanawake. Ikiwa watoto wote ni wanawake watupu, na idadi yao imezidi wawili, basi sehemu yao ni thuluthi mbili za tirka, yaani mali yaliyo achwa na maiti. Inafahamika katika madhumuni ya Aya kuwa fungu la binti wawili ni kama fungu la walio zidi hapo. Na akiwa mtu amemuacha binti mmoja tu, basi fungu lake ni nusu ya alicho kiacha. Na akiwa mtu amemuacha baba na mama, basi kila mmojapo kati ya hao atapata sudusi, yaani sehemu moja katika sita, ikiwa huyo maiti alikuwa na mtoto mmoja - mwanamume au mwanamke - pamoja na hao wazazi wake. Akiwa hana mtoto na wakamrithi wazazi wake tu, basi mama sehemu yake ni thuluthi, na kilicho baki ni cha baba. Na ikiwa huyo maiti alikuwa na ndugu, basi mama yake atapata sudusi na kilicho baki ni cha baba, na wale ndugu hawapati chochote. Mafungu hayo hupewa wanao stahiki baada ya kwisha lipwa deni lilio kuwa juu ya maiti, na kutimiza yale aliyo yausia katika mipaka aliyo ruhusu Mwenyezi Mungu. Hii ni hukumu ya Mwenyezi Mungu. Na huu ndio uadilifu na ndio hikima. Na nyinyi hamjui ni nani kwenu mwenye manufaa zaidi kwenu, baina ya wazazi na wana. Na kheri khasa ni aliyo yaamrisha Mwenyezi Mungu, kwani Yeye ndiye Mwenye kuyajua maslaha yenu, na ndiye Mwenye hikima katika yale aliyo kulazimisheni."
+      },
+      "en": {
+        "text": "Allah instructs you concerning [the inheritance of] your children: the share of a male is equal to that of two females. If there are only daughters, two or more, they get two-thirds of the estate, but if there is only one daughter, she gets half. Each parent is entitled to one-sixth if he left offspring, but if he left no offspring and the parents are the only heirs, the mother gets one-third, but if he has siblings, the mother gets one-sixth, after settling any bequests or debts[9]. Your parents and your children, you do not know which of them will benefit you more. [These shares are] ordained by Allah; and Allah is All-Knowing, All-Wise.",
+        "notes": "[9] Based upon prophetic Hadīths, scholars have ruled that debt takes precedence over a bequest, that a bequest should not include anyone who inherit by law, and that the total bequest should not be more than one third of the estate. After the fulfillment of debts and bequests (if any), the remainder of the estate is to be divided."
+      }
+    },
+    "4:29": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوٓا۟ أَمْوَٰلَكُم بَيْنَكُم بِٱلْبَٰطِلِ إِلَّآ أَن تَكُونَ تِجَٰرَةً عَن تَرَاضٍ مِّنكُمْ وَلَا تَقْتُلُوٓا۟ أَنفُسَكُمْ إِنَّ ٱللَّهَ كَانَ بِكُمْ رَحِيمًا",
+      "sw": {
+        "text": "Enyi mlio amini! Msiliane mali yenu kwa dhulma, isipo kuwa iwe biashara kwa kuridhiana wenyewe. Wala msijiuwe. Hakika Mwenyezi Mungu ni Mwenye kuwarehemuni.",
+        "notes": "Enyi mlio amini! Msinyang'anyane mali nyinyi kwa nyinyi. Lakini ipo ruhusa kufanya biashara kwa kuridhiana. Wala msijiteketeze kwa kuacha amri za Mola wenu Mlezi. Wala mmoja wenu asimtende uwovu mwenziwe, kwani nyote ni nafsi moja. Hakika Mwenyezi Mungu ni Mwenye rehema daima kwenu."
+      },
+      "en": {
+        "text": "O you who believe, do not consume one another’s property unlawfully, unless it is trade conducted with your mutual consent. And do not kill yourselves[19] [or one another]. Indeed, Allah is Most Merciful to you.",
+        "notes": "[19] The Prophet (ﷺ) said: \"He who commits suicide by choking shall keep on choking himself in the Hellfire, and he who commits suicide by stabbing himself shall keep on stabbing himself in the Hellfire.\" [Sahih al-Bukhāri: 446]"
+      }
+    },
+    "4:58": {
+      "ar": "إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا۟ ٱلْأَمَٰنَٰتِ إِلَىٰٓ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ ٱلنَّاسِ أَن تَحْكُمُوا۟ بِٱلْعَدْلِ إِنَّ ٱللَّهَ نِعِمَّا يَعِظُكُم بِهِۦٓ إِنَّ ٱللَّهَ كَانَ سَمِيعًۢا بَصِيرًا",
+      "sw": {
+        "text": "Hakika Mwenyezi Mungu anakuamrisheni mzirudishe amana kwa wenyewe. Na mnapo hukumu baina ya watu mhukumu kwa uadilifu. Hakika haya anayo kuwaidhini Mwenyezi Mungu ni mazuri sana. Hakika Mwenyezi Mungu ndiye Mwenye kusikia, Mwenye kuona.",
+        "notes": "Hakika Mwenyezi Mungu anakuamrisheni nyinyi Waumini mrejeshe vyote mlio pewa amana, kutokana na Mwenyezi Mungu au kutokana na watu, kwa wenyewe kwa uadilifu. Basi msifanye jeuri katika kuhukumu. Haya ni mawaidha yanayo toka kwa Mola wenu Mlezi. Basi yafanyieni pupa kuyafuata. Bora ya mawaidha ni yanayo tokana naye Yeye. Hakika Mwenyezi Mungu daima ni Mwenye kusikia yasemwayo, ni Mwenye kuyaona yatendwayo. Basi anamjua anaye rejesha amana, na anaye fanya khiana, na anaye hukumu kwa uadilifu, na anaye fanya jeuri. Na kila mmoja atamlipa kwa atendalo."
+      },
+      "en": {
+        "text": "Indeed, Allah commands you to return trusts to their owners, and when you judge between people, judge with justice. What an excellent exhortation from Allah to you! Indeed, Allah is All-Hearing, All-Seeing.",
+        "notes": ""
+      }
+    },
+    "5:3": {
+      "ar": "حُرِّمَتْ عَلَيْكُمُ ٱلْمَيْتَةُ وَٱلدَّمُ وَلَحْمُ ٱلْخِنزِيرِ وَمَآ أُهِلَّ لِغَيْرِ ٱللَّهِ بِهِۦ وَٱلْمُنْخَنِقَةُ وَٱلْمَوْقُوذَةُ وَٱلْمُتَرَدِّيَةُ وَٱلنَّطِيحَةُ وَمَآ أَكَلَ ٱلسَّبُعُ إِلَّا مَا ذَكَّيْتُمْ وَمَا ذُبِحَ عَلَى ٱلنُّصُبِ وَأَن تَسْتَقْسِمُوا۟ بِٱلْأَزْلَٰمِ ذَٰلِكُمْ فِسْقٌ ٱلْيَوْمَ يَئِسَ ٱلَّذِينَ كَفَرُوا۟ مِن دِينِكُمْ فَلَا تَخْشَوْهُمْ وَٱخْشَوْنِ ٱلْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِى وَرَضِيتُ لَكُمُ ٱلْإِسْلَٰمَ دِينًا فَمَنِ ٱضْطُرَّ فِى مَخْمَصَةٍ غَيْرَ مُتَجَانِفٍ لِّإِثْمٍ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ",
+      "sw": {
+        "text": "Mmeharimishiwa nyamafu, na damu, na nyama ya nguruwe, na mnyama aliye chinjwa si kwa ajili ya Mwenyezi Mungu, na aliye kufa kwa kunyongeka koo, na aliye kufa kwa kupigwa, na aliye kufa kwa kuanguka, na aliye kufa kwa kupigwa pembe, aliye liwa na mnyama, ila mkimdiriki kumchinja. Na pia ni haramu kula nyama aliye chinjiwa masanamu. Na ni haramu kupiga ramli. Hayo yote ni upotovu. Leo walio kufuru wamekata tamaa na Dini yenu; basi msiwaogope, bali niogopeni Mimi. Leo nimekukamiliishieni Dini yenu, na nimekutimizieni neema yangu, na nimekupendeleeni UISLAMU uwe ndiyo Dini. Na mwenye kushurutishwa na njaa, bila ya kupendelea dhambi, basi hakika Mwenyezi Mungu ni Msamehevu na Mwenye kurehemu.",
+        "notes": "Enyi Waumini! Mwenyezi Mungu amekuharimisheni kula nyamafu, yaani aliye kufa bila ya kuchinjwa kisharia. Na damu inayo tiririka, na nyama ya nguruwe, na yule ambaye wakati wa kuchinjwa ametajiwa jina lisilo kuwa la Mwenyezi Mungu, na aliye kufa kwa kunyongwa, au aliye pigwa mpaka akafa, au aliye kufa kwa kuanguka, au kwa kupigwa pembe, au kwa kuliwa na mnyama mwingine. Ama yule mnaye mdiriki angali yu hai naye ni mnyama wa halali kuliwa, mkamchinja, basi huyo ni halali kwenu. Mwenyezi Mungu ameharimisha kula wanyama walio tolewa sadaka au mhanga kwa masanamu. Na pia ameharimisha kuagua yaliyo ghaibu kwa uganga wa kupiga ramli, na mfano wa hayo. Kula chochote katika vilivyo tajwa kuwa ni haramu ni dhambi kubwa, na ni kutoka kwenye ut'iifu wa Mwenyezi Mungu. Tangu sasa tamaa ya makafiri kuiviza Dini yenu imekwisha potea. Basi msiwaogope kuwa watakushindeni, bali ogopeni kutofuata amri zangu. Leo nimekukamilishieni hukumu za Dini yenu, na nimekutimizieni neema yangu kwa kukupeni nguvu na kukuimarisheni, na nimekukhitarieni UISLAMU uwe ndiyo Dini. Lakini mwenye kulazimika kwa njaa akala kidogo katika hivyo vilivyo harimishwa, akala ili asife, bila ya kukusudia uasi, basi Mwenyezi Mungu humsamehe mtu huyo kwa kulazimika kula cha haramu asije akafa. Mwenyezi Mungu ni Mwenye huruma na rehema kwa alivyo halalisha. Hafi mnyama wenyewe ila kwa maradhi, na hayo maradhi humdhuru mwanaadamu akila nyama yake, na huenda maradhi mengine yakawa ya kuambukiza. Katika damu vimo vijidudu vya maradhi. Ama katika nyama ya nguruwe mna vitu kadhaa wa kadhaa vya kumdhuru mtu. Na vilivyo chinjwa kwa jina la asiye kuwa Mwenyezi Mungu, na walio chinjiwa masanamu au mashetani, hayo ni mambo ya ibada potovu. Na vilivyo nyongeka, na vilivyo anguka, na kupigwa pembe ni sawa na mfu, au mzoga, kwa kuwa vimekufa kwa vifo vibaya, na khasa kwa kuwa damu yake haikutoka imevilia humo humo."
+      },
+      "en": {
+        "text": "Forbidden[5] to you are carrion, blood[6], the flesh of swine, and that which is sacrificed to other than Allah; and that which is killed by strangling, or by a violent blow, or by a headlong fall, or by being gored; and that which is partly eaten by a predator unless you slaughter it [before it dies]; and that which is sacrificed to idols. Also it is forbidden to use arrows [of chance][7] to determine your decisions. This is all evil practice. Today the disbelievers have lost all hope in [eliminating] your religion, so do not fear them but fear Me. Today I have perfected your religion for you, completed My favor upon you, and have chosen Islam as your religion. But if anyone is compelled by severe hunger, not intending to sin, then Allah is All-Forgiving, Most Merciful.",
+        "notes": "[5] See 2:173, 5:90.\n [6] What is unlawful is flowing blood (see 6:145), not the blood that remains in the flesh and veins after slaughter.\n [7] Al-istiqsām bi al-azlām (lit. divining by casting lots): This was an Arab practice before Islam, whereby they had three lots (flat marked pieces of wood) dedicated to divinations. On each there was written either: “My Lord commanded me”, “My Lord forbade me”, or nothing at all. A person would abide by what the lot told him, but if he drew the empty one, he would recast again until he drew either one of the other two. [cf. al-Tabarī, Ibn Kathīr, al-Sa‘dī]"
+      }
+    },
+    "6:97": {
+      "ar": "وَهُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلنُّجُومَ لِتَهْتَدُوا۟ بِهَا فِى ظُلُمَٰتِ ٱلْبَرِّ وَٱلْبَحْرِ قَدْ فَصَّلْنَا ٱلْـَٔايَٰتِ لِقَوْمٍ يَعْلَمُونَ",
+      "sw": {
+        "text": "Na Yeye ndiye aliye kuwekeeni nyota ili mwongoke kwazo katika kiza cha bara na bahari. Hakika tumezichambua Ishara hizi kwa watu wanao jua.",
+        "notes": "Yeye ndiye aliye kufanyieni nyota zikuongozeni kwa zilivyo pangwa mfike mwendako, nanyi mnakwenda kizani usiku, bara au baharini. Hakika Sisi tumezibainisha dalili za rehema yetu, na uwezo wetu, kwa ajili ya watu ambao wanao nufaika kwa ilimu."
+      },
+      "en": {
+        "text": "And He made the stars as your guide through the darkness of the land and sea. We have made the signs clear for people who know.",
+        "notes": ""
+      }
+    },
+    "6:99": {
+      "ar": "وَهُوَ ٱلَّذِىٓ أَنزَلَ مِنَ ٱلسَّمَآءِ مَآءً فَأَخْرَجْنَا بِهِۦ نَبَاتَ كُلِّ شَىْءٍ فَأَخْرَجْنَا مِنْهُ خَضِرًا نُّخْرِجُ مِنْهُ حَبًّا مُّتَرَاكِبًا وَمِنَ ٱلنَّخْلِ مِن طَلْعِهَا قِنْوَانٌ دَانِيَةٌ وَجَنَّٰتٍ مِّنْ أَعْنَابٍ وَٱلزَّيْتُونَ وَٱلرُّمَّانَ مُشْتَبِهًا وَغَيْرَ مُتَشَٰبِهٍ ٱنظُرُوٓا۟ إِلَىٰ ثَمَرِهِۦٓ إِذَآ أَثْمَرَ وَيَنْعِهِۦٓ إِنَّ فِى ذَٰلِكُمْ لَـَٔايَٰتٍ لِّقَوْمٍ يُؤْمِنُونَ",
+      "sw": {
+        "text": "Na Yeye ndiye anaye teremsha maji kutoka mbinguni; na kwayo tunatoa mimea ya kila kitu. Kutokana na baadhi yao tukatoa mimea ya majani, tukatoa ndani yake punje zilizo pandana; na kutokana na mitende yakatoka kwenye makole yake mashada yaliyo inama; na bustani za mizabibu na mizaituni, na makomamanga, yaliyo fanana na yasiyo fanana. Angalieni matunda yake yanapo zaa na yakawiva. Hakika katika hayo pana Ishara kwa watu wanao amini.",
+        "notes": "Naye ndiye anaye teremsha kutoka mawinguni maji, ambayo kwayo akatoa kila namna ya mimea. Kuna mimea inayo toa majani laini kuwa ni mboga, na tunatoa pia mimea ya kuzaa punje nyingi zimepandana wenyewe kwa wenyewe. Na kutokana na makole ya mitende mna mashada yamebeba tende, wepesi kuzipata. Na pia tumetoa kutokana na maji mizabibu, na zaituni, na makomamanga. Katika hiyo yapo matunda yalio fanana kwa sura, na yasiyo fanana kwa utamu, na harufu, na namna ya faida yake. Hebu yaangalieni kwa kupima na kuzingatia matunda yake inapo zaa hiyo miti, na matunda yanapo wiva, vipi yanapo komaa baada ya kupitia hali mbali mbali! Hakika katika haya zipo ishara kwa wanao itafuta Haki na wanaamini na kunyenyekea. Aya hii inafahamisha maana kwa ilimu ya sayansi, nayo ni kuwa maji husaidia mimea kuchipua. Mbegu iliyo kaa tu haitaharaki husisimka kwa kupata maji ikaanza kumea, ikafanya kazi yake ya uhai. Mimea tena hukua na kutoa majani yenye rangi ya kijani, nayo ni madda inayo itwa \"Chlorophyl\". Hiyo Klorofil ni lazima kuwepo kwa ajili ya kujenga chakula kwa msaada wa mwangaza wa jua, na kuweza kuukuza mmea na kutoa matunda na mbegu nyengine."
+      },
+      "en": {
+        "text": "It is He Who sends down water from the sky and We produce thereby vegetation of all kinds. We produce from it greenery from which We bring forth clustered grains. From the spathes of palm trees emerge clusters of dates hanging within reach and gardens of grapevines, olives, and pomegranates – similar [in shape] yet different [in taste]. Look at their fruit when they bear fruit and ripen. Indeed, there are signs in these for people who believe.",
+        "notes": ""
+      }
+    },
+    "6:141": {
+      "ar": "وَهُوَ ٱلَّذِىٓ أَنشَأَ جَنَّٰتٍ مَّعْرُوشَٰتٍ وَغَيْرَ مَعْرُوشَٰتٍ وَٱلنَّخْلَ وَٱلزَّرْعَ مُخْتَلِفًا أُكُلُهُۥ وَٱلزَّيْتُونَ وَٱلرُّمَّانَ مُتَشَٰبِهًا وَغَيْرَ مُتَشَٰبِهٍ كُلُوا۟ مِن ثَمَرِهِۦٓ إِذَآ أَثْمَرَ وَءَاتُوا۟ حَقَّهُۥ يَوْمَ حَصَادِهِۦ وَلَا تُسْرِفُوٓا۟ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ",
+      "sw": {
+        "text": "Na Yeye ndiye aliye ziumba bustani zenye kutambaa juu ya chanja, na zisio tambaa, na mitende, na mimea yenye matunda mbali mbali, na mizaituni na mikomamanga inayo fanana na isiyo fanana. Kuleni matunda yake inapo zaa, na toeni haki yake siku ya kuvunwa kwake. Wala msitumie kwa fujo. Hakika Yeye hawapendi watumiayo kwa fujo.",
+        "notes": "Mwenyezi Mungu peke yake ndiye aliye umba bustani za matunda. Ipo miti inayo pandwa na kuegemezwa juu ya chanja, na ipo isiyo hitajia chanja. Na ameumba mitende, na mimea mingine inayo toa matunda yanayo khitalifiana kwa rangi, na utamu, na sura, na harufu na mengineyo. Na ameumba mizaituni, na makomamanga (makudhumani), yenye kushabihiana katika baadhi ya sifa zake, na isiyo shabihiana, ijapo kuwa udongo huenda ukawa ule ule, na yote ikawa inanyweshwa na maji yale yale. Basi kuleni matunda yake mkipenda, na toeni sadaka yake yanapo wiva na kuyachuma. Wala msifanye fujo katika kula, mkajidhuru wenyewe, na mkawadhuru mafakiri katika kuwanyima haki yao. Hakika Mwenyezi Mungu hawapendi watumiao kwa fujo, katika mwendo wao na vitendo vyao."
+      },
+      "en": {
+        "text": "It is He Who brings into being gardens – trellised and untrellised – and palm trees and crops of different flavors, and olives and pomegranates – similar [in shape] yet different [in taste]. Eat of their fruit when they bear fruit and give out its due on the day of harvest. But do not be wasteful, for He does not like those who are wasteful.",
+        "notes": ""
+      }
+    },
+    "10:5": {
+      "ar": "هُوَ ٱلَّذِى جَعَلَ ٱلشَّمْسَ ضِيَآءً وَٱلْقَمَرَ نُورًا وَقَدَّرَهُۥ مَنَازِلَ لِتَعْلَمُوا۟ عَدَدَ ٱلسِّنِينَ وَٱلْحِسَابَ مَا خَلَقَ ٱللَّهُ ذَٰلِكَ إِلَّا بِٱلْحَقِّ يُفَصِّلُ ٱلْـَٔايَٰتِ لِقَوْمٍ يَعْلَمُونَ",
+      "sw": {
+        "text": "Yeye ndiye aliye lijaalia jua kuwa na mwangaza, na mwezi ukawa na nuru, na akaupimia vituo ili mjue idadi ya miaka na hisabu. Mwenyezi Mungu hakuviumba hivyo ila kwa Haki. Anazipambanua Ishara kwa watu wanao jua.",
+        "notes": "Na Mola wenu Mlezi ndiye aliye ziumba mbingu na ardhi, na akalifanya jua litoe mwanga, na mwezi utoe nuru. Na akajaalia mwezi uwe na vituo ili vikusaidieni kuweza kupima nyakati zenu, na mjue idadi ya miaka na hisabu. Na wala Mwenyezi Mungu hakuumba hayo ila kwa hikima. Na Yeye Subhanahu katika Kitabu chake anazikunjua Ishara zenye kuonyesha Ungu wake na ukamilifu wa uwezo wake, ili mpate kuzingatia kwa akili zenu, na mkubali kwa yanayo hitajia ujuzi. Aya hii ya 5 inahakikisha ukweli wa kisayansi ambao haukujuulikana na hiyo sayansi ila hivi mwishoni. Hapo kwanza haukujuulikana, nao ni kuwa jua ni umbo lenye kuwaka moto, na ndio chanzo cha nguvu za kufanyia kazi zote, kwa Kiarabu huitwa T'aaqa, na kwa Kiingereza Energy, na kwa Kiswahili cha sasa Nishati. Katika nguvu hizo ni huo Mwangaza na Joto. Ama mwezi hauwaki moto, bali unarudisha mwangaza wa jua, kama kioo, kwa hivyo huonekana una nuru. Kwa hivyo Subhanahu ameeleza kuwa jua lina mwangaza wa asli, na mwezi unatoa nuru tu. Na Aya hii imeashiria hakika ya nyendo za falaki, nayo ni kuwa mwezi unaizunguka ardhi, na kila siku unakuwa katika mahala fulani kwa mintarafu ya dunia. Ukimaliza mzunguko wake ndio unatimia mwezi, huu wa siku 30 au 29. Kwa hivyo tunaweza kujua kiasi cha mwaka, na kwa hivyo twaweza kujua hisabu za miaka, miezi na siku."
+      },
+      "en": {
+        "text": "It is He Who made the sun a radiant light[7] and the moon a reflected light[8], and precisely determined its phases, so that you may know the number of years and account [of time][9]. Allah has not created all of this except for a true purpose[10]. He makes the signs clear for people who know.",
+        "notes": "[7] Diyā’ is glowing with glaring light.\n [8] Nūr is reflected light. [9] It provides concrete signs of Allah’s Lordship.\n [10] The wisdom is to lead people to realize the Oneness of Allah."
+      }
+    },
+    "12:47": {
+      "ar": "قَالَ تَزْرَعُونَ سَبْعَ سِنِينَ دَأَبًا فَمَا حَصَدتُّمْ فَذَرُوهُ فِى سُنۢبُلِهِۦٓ إِلَّا قَلِيلًا مِّمَّا تَأْكُلُونَ",
+      "sw": {
+        "text": "Akasema: Mtalima miaka saba kwa juhudi. Mtacho vuna kiwacheni katika mashuke yake, isipo kuwa kidogo mtacho kula.",
+        "notes": "Yusuf akasema: Tafsiri ya ndoto hizo ni kuwa mtalima katika ardhi ngano, na shairi kwa muda wa miaka saba mfululizo kwa ukulima wa juhudi. Mtacho vuna kihifadhini, mkiache katika mashuke yake, isipokuwa kidogo mtacho kila katika miaka hiyo, kwa uangalizi mzuri. Aya hii inawafikiana na ilimu za kisasa kuwa kuweka punje katika mashuke yake inakuwa ni hifadhi zisiharibike kwa hali ya hewa na mengineyo, na juu ya hivyo faida yake ya chakula inabaki kwa ukamilifu zaidi."
+      },
+      "en": {
+        "text": "Joseph said, “You will grow crops for seven consecutive years. But whatever you harvest, leave it in its ear, except for a little that you may eat.",
+        "notes": ""
+      }
+    },
+    "12:48": {
+      "ar": "ثُمَّ يَأْتِى مِنۢ بَعْدِ ذَٰلِكَ سَبْعٌ شِدَادٌ يَأْكُلْنَ مَا قَدَّمْتُمْ لَهُنَّ إِلَّا قَلِيلًا مِّمَّا تُحْصِنُونَ",
+      "sw": {
+        "text": "Kisha itakuja baadaye miaka saba ya shida itakayo kula kile mlicho iwekea isipo kuwa kidogo mtacho kihifadhi.",
+        "notes": "Kisha baada ya miaka hii ya neema itakuja saba ya ukame. Mtakula kile mlicho weka akiba, isipo kuwa kidogo mtacho kificha na kukihifadhi, ili kiwe mbegu ya kupandia baadae"
+      },
+      "en": {
+        "text": "Then after that will come seven years of hardship which will devour all what you had stored, except for a little that you may set aside[17].",
+        "notes": "[17] In their granaries."
+      }
+    },
+    "12:49": {
+      "ar": "ثُمَّ يَأْتِى مِنۢ بَعْدِ ذَٰلِكَ عَامٌ فِيهِ يُغَاثُ ٱلنَّاسُ وَفِيهِ يَعْصِرُونَ",
+      "sw": {
+        "text": "Kisha baada ya haya utakuja mwaka ambao katika mwaka huo watu watasaidiwa, na watakamua.",
+        "notes": "Kisha baada ya miaka hiyo ya ukame utakuja mwaka watu watasaidiwa kwa mvua, na watakamua zabibu na zaituni, na kila cha kukamuliwa."
+      },
+      "en": {
+        "text": "Then after that will come a year in which people will have abundant rain, and in which they will press [grapes and olives].”",
+        "notes": ""
+      }
+    },
+    "12:99": {
+      "ar": "فَلَمَّا دَخَلُوا۟ عَلَىٰ يُوسُفَ ءَاوَىٰٓ إِلَيْهِ أَبَوَيْهِ وَقَالَ ٱدْخُلُوا۟ مِصْرَ إِن شَآءَ ٱللَّهُ ءَامِنِينَ",
+      "sw": {
+        "text": "Na walipo ingia kwa Yusuf aliwakumbatia wazazi wake na akasema: Ingieni Misri, Inshallah, mmo katika amani.",
+        "notes": "Yaa'qub akasafiri kwenda Misri pamoja na ahali zake mpaka akafika huko. Walipo ingia kwa Yusuf, naye alikuwa kawapokea kwenye milango ya Misr, huruma na shauku ilimpeleka kwa haraka kwa baba na mama yake! Akawakaribisha na akawataka wao na ahali zake wakae Misri kwa amani na salama kwa idhini ya Mwenyezi Mungu."
+      },
+      "en": {
+        "text": "When they came into Joseph’s presence, he embraced his parents and said, “Enter Egypt, if Allah wills, safe and secure.",
+        "notes": ""
+      }
+    },
+    "16:10": {
+      "ar": "هُوَ ٱلَّذِىٓ أَنزَلَ مِنَ ٱلسَّمَآءِ مَآءً لَّكُم مِّنْهُ شَرَابٌ وَمِنْهُ شَجَرٌ فِيهِ تُسِيمُونَ",
+      "sw": {
+        "text": "Yeye ndiye anaye kuteremshieni maji kutoka mbinguni. Katika hayo nyinyi mnapata ya kunywa, na miti ya kulishia.",
+        "notes": "Yeye ndiye anaye teremsha maji kutoka jiha ya mbinguni. Katika hayo mnapata kunywa, na mengine ndio inapelekea miti kumea. Nanyi hupeleka wanyama wenu wakale kwenye miti hiyo, nao wakupeni maziwa, na nyama, na sufi, na manyoa, na nywele."
+      },
+      "en": {
+        "text": "It is He Who sends down rain from the sky, from it you drink, and by it plants thrive on which you pasture your livestock.",
+        "notes": ""
+      }
+    },
+    "16:11": {
+      "ar": "يُنۢبِتُ لَكُم بِهِ ٱلزَّرْعَ وَٱلزَّيْتُونَ وَٱلنَّخِيلَ وَٱلْأَعْنَٰبَ وَمِن كُلِّ ٱلثَّمَرَٰتِ إِنَّ فِى ذَٰلِكَ لَـَٔايَةً لِّقَوْمٍ يَتَفَكَّرُونَ",
+      "sw": {
+        "text": "Kwa hayo Yeye anaizalisha kwa ajili yenu mimea, na mizaituni,na mitende, na mizabibu, na kila namna ya matunda. Hakika katika haya zipo ishara kwa watu wanao fikiri.",
+        "notes": "Kwa maji yateremkayo mbinguni humea makulima ambayo tunakutoleeni nafaka na mizaituni, na mitende, na mizabibu na mengineyo, katika kila namna ya matunda mlayo mbali yaliyo tajwa. Hakika kuwepo vitu hivi ni alama ya kuwaongoa watu wanao nufaika kwa akili zao, wakazingatia uwezo uliyo patisha hayo."
+      },
+      "en": {
+        "text": "He causes to grow therewith crops, olives, palm trees, grapevines and all kinds of fruits[6] for you. Indeed, there is a sign in this for people who reflect.",
+        "notes": "[6] It highlight the great wonder that although all these are irrigated with the same water, yet they come in different kinds, tastes, colors and shapes."
+      }
+    },
+    "16:14": {
+      "ar": "وَهُوَ ٱلَّذِى سَخَّرَ ٱلْبَحْرَ لِتَأْكُلُوا۟ مِنْهُ لَحْمًا طَرِيًّا وَتَسْتَخْرِجُوا۟ مِنْهُ حِلْيَةً تَلْبَسُونَهَا وَتَرَى ٱلْفُلْكَ مَوَاخِرَ فِيهِ وَلِتَبْتَغُوا۟ مِن فَضْلِهِۦ وَلَعَلَّكُمْ تَشْكُرُونَ",
+      "sw": {
+        "text": "Yeye ndiye aliye ifanya bahari ikutumikieni, ili kutokana na humo mpate kula nyama laini, na mtoe humo mapambo mnayo yavaa. Na unaona marikebu zikikata maji humo, ili mtafute fadhila yake, na mpate kushukuru.",
+        "notes": "Ni Yeye aliye idhalilisha bahari, na akaifanya ikutumikieni, mpate kuvua na mle nyama za samaki, laini na mpya mpya. Na mtoe humo baharini mapambo kama lulu na marijani. Na ewe mwenye kuangalia ukazingatia, unaona marikebu zinavyo pita baharini zikikata maji nazo zimesheheni bidhaa na vyakula. Mwenyezi Mungu ameyadhalilisha hayo ili mnafuike nyinyi, na mtafute riziki kwa fadhila ya Mwenyezi Mungu kwa njia ya biashara na nyenginezo, na mpate kumshukuru kwa aliyo kutengenezeeni, na hayo ni kwa kukutumikieni nyinyi."
+      },
+      "en": {
+        "text": "It is He Who has subjected the sea, so that you may eat from it tender meat and extract ornaments to wear. And you see the ships cleaving their way through its waves[9], so that you may seek His bounty and so that you may give thanks.",
+        "notes": "[9] Another great sign of Allah, that heavy ships and vessels run smoothly on the surface of water without sinking."
+      }
+    },
+    "16:66": {
+      "ar": "وَإِنَّ لَكُمْ فِى ٱلْأَنْعَٰمِ لَعِبْرَةً نُّسْقِيكُم مِّمَّا فِى بُطُونِهِۦ مِنۢ بَيْنِ فَرْثٍ وَدَمٍ لَّبَنًا خَالِصًا سَآئِغًا لِّلشَّٰرِبِينَ",
+      "sw": {
+        "text": "Na hakika katika nyama hoa nyinyi mna mazingatio. Tunakunywesheni katika vile viliomo matumboni mwao, vikatoka baina ya mavi na damu, maziwa safi mazuri kwa wanywao.",
+        "notes": "Na enyi watu! Hakika katika nyama hoa, yaani mifugo, ngamia, ng'ombe, na kondoo na mbuzi, mna mawaidha yanayo faa kuzingatiwa na kufuatwa uwongofu wake wa kumtoa mtu ujingani akaingia kumjua Mwenye kuumba, Aliye anzisha kila kitu, Mwenye hikima. Na Sisi tunakunywesheni kutokana na baadhi ya viliomo matumboni mwa hao wanyama vilio zidi katika chakula na damu maziwa safi, matamu, mepesi kuyapata kwa wanao kunywa. Katika viwele vya wanyama wa mifugo imo namna ya mitoki (glands) ambayo inachuja maziwa. Mitoki hiyo inanyweshwa na mishipa inayo leta madda maalumu kutokana na damu, na (chyle); hicho ni chakula kilicho tayarishwa. Viwili hivyo huwa vimekwisha lainishwa kwa kumezwa kama ni chakula. Kisha hapo hizo glands za maziwa huteuwa sehemu yenye kuhitajiwa kwa kufanya maziwa kutokana na vitu viwili hivyo, damu na chyle, na humiminiwa maji maalumu kugeuza hivyo vikawa maziwa yenye kukhitalifiana na asili yake kwa rangi na utamu kabisa."
+      },
+      "en": {
+        "text": "And there is surely a lesson for you in livestock. We give you drink from what is in their bellies – produced between excretion and blood – pure and pleasant milk for those who drink[41].",
+        "notes": "[41] This pure, palatable and enjoyable milk, comes from between the smelly excretion and colored blood."
+      }
+    },
+    "16:80": {
+      "ar": "وَٱللَّهُ جَعَلَ لَكُم مِّنۢ بُيُوتِكُمْ سَكَنًا وَجَعَلَ لَكُم مِّن جُلُودِ ٱلْأَنْعَٰمِ بُيُوتًا تَسْتَخِفُّونَهَا يَوْمَ ظَعْنِكُمْ وَيَوْمَ إِقَامَتِكُمْ وَمِنْ أَصْوَافِهَا وَأَوْبَارِهَا وَأَشْعَارِهَآ أَثَٰثًا وَمَتَٰعًا إِلَىٰ حِينٍ",
+      "sw": {
+        "text": "Na Mwenyezi Mungu amekujaalieni majumba yenu yawe ni maskani yenu, na amekujaalieni kutokana na ngozi za wanyama nyumba mnazo ziona nyepesi wakati wa safari zenu na wakati wa kutua kwenu. Na kutokana na sufi zao na manyoya yao na nywele zao mnafanya matandiko na mapambo ya kutumia kwa muda.",
+        "notes": "Na Mwenyezi Mungu Subhanahu wa Taa'la ndiye aliye kujaalieni mkaweza kusimamisha nyumba zenu ili ziwe maskani yenu. Na akakujaalieni kutokana na ngozi za ngamia, na ng'ombe, na kondoo na wanyama wengineo mkafanya mahema ambayo ni kama nyumba za kukalia, na mkihama nayo mnapo safiri na mnapo tua. Na kutokana na sufi zao, na nywele zao, na manyoya yao, mkafanya matandiko ya kutumia hapa duniani mpaka itakapo fika ajali yenu ya kuondoka."
+      },
+      "en": {
+        "text": "Allah has made your houses a place of rest for you, and He has given you tents made from the hides of livestock which you find light to handle when you travel and when you camp. And out of their wool, fur and hair [He has given you] furnishings and enjoyment for a while.",
+        "notes": ""
+      }
+    },
+    "16:81": {
+      "ar": "وَٱللَّهُ جَعَلَ لَكُم مِّمَّا خَلَقَ ظِلَٰلًا وَجَعَلَ لَكُم مِّنَ ٱلْجِبَالِ أَكْنَٰنًا وَجَعَلَ لَكُمْ سَرَٰبِيلَ تَقِيكُمُ ٱلْحَرَّ وَسَرَٰبِيلَ تَقِيكُم بَأْسَكُمْ كَذَٰلِكَ يُتِمُّ نِعْمَتَهُۥ عَلَيْكُمْ لَعَلَّكُمْ تُسْلِمُونَ",
+      "sw": {
+        "text": "Na Mwenyezi Mungu amekufanyieni vivuli katika vitu alivyo viumba,na amekufanyieni maskani milimani, na amekufanyieni nguo za kukingeni na joto, na nguo za kukingeni katika vita vyenu. Ndio hivyo anakutimizieni neema zake ili mpate kut'ii.",
+        "notes": "Na Mwenyezi Mungu amekuumbieni miti na vitu vyenginevyo vya kukupeni vivuli kukulindeni na taabu ya joto, na amekufanyieni mapango milimani, nanyi mkafanya humo maskani kama nyumba. Pia amekuumbieni nguo za sufi na pamba na kitani na vyenginevyo, ili kukuhifadhini na joto la jua, na nguo za chuma za kukulindeni katika vita na adui zenu. Kama alivyo kujaalieni hayo, basi kadhaalika amekutimizieni neema zake kwa kukupeni Dini iliyo simama sawa, ili mpate kuifuata amri yake, na mumsafie ibada Yeye tu si na mwenginewe."
+      },
+      "en": {
+        "text": "Allah has made for you shade out of what He has created and has made for you shelter in the mountains. He has also made for you garments protecting you from heat [and cold], and garments [of armor] protecting you in battle. This is how He perfects His favors upon you, so that you may submit to Him.",
+        "notes": ""
+      }
+    },
+    "17:35": {
+      "ar": "وَأَوْفُوا۟ ٱلْكَيْلَ إِذَا كِلْتُمْ وَزِنُوا۟ بِٱلْقِسْطَاسِ ٱلْمُسْتَقِيمِ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا",
+      "sw": {
+        "text": "Na timizeni kipimo mpimapo. Na pimeni kwa mizani zilizo sawa. Hayo ni wema kwenu na khatimaye ndio bora.",
+        "notes": "Na mnapo mpimia mushtiri mpimieni vilivyo, na pimeni mizani kwa uadilifu. Kwani kuweka sawa vipimo na mizani ni bora kwenu kwa hapa duniani, kwa sababu huwaraghibisha watu kufanya nanyi biashara. Na malipo mazuri zaidi ni ya Akhera."
+      },
+      "en": {
+        "text": "Give full measure when you measure, and weigh with accurate scales; that is fair and best in the end[33].",
+        "notes": "[33] Fair dealing is best, for it brings blessing, psychological calm, and reward in the Hereafter."
+      }
+    },
+    "22:5": {
+      "ar": "يَٰٓأَيُّهَا ٱلنَّاسُ إِن كُنتُمْ فِى رَيْبٍ مِّنَ ٱلْبَعْثِ فَإِنَّا خَلَقْنَٰكُم مِّن تُرَابٍ ثُمَّ مِن نُّطْفَةٍ ثُمَّ مِنْ عَلَقَةٍ ثُمَّ مِن مُّضْغَةٍ مُّخَلَّقَةٍ وَغَيْرِ مُخَلَّقَةٍ لِّنُبَيِّنَ لَكُمْ وَنُقِرُّ فِى ٱلْأَرْحَامِ مَا نَشَآءُ إِلَىٰٓ أَجَلٍ مُّسَمًّى ثُمَّ نُخْرِجُكُمْ طِفْلًا ثُمَّ لِتَبْلُغُوٓا۟ أَشُدَّكُمْ وَمِنكُم مَّن يُتَوَفَّىٰ وَمِنكُم مَّن يُرَدُّ إِلَىٰٓ أَرْذَلِ ٱلْعُمُرِ لِكَيْلَا يَعْلَمَ مِنۢ بَعْدِ عِلْمٍ شَيْـًٔا وَتَرَى ٱلْأَرْضَ هَامِدَةً فَإِذَآ أَنزَلْنَا عَلَيْهَا ٱلْمَآءَ ٱهْتَزَّتْ وَرَبَتْ وَأَنۢبَتَتْ مِن كُلِّ زَوْجٍۭ بَهِيجٍ",
+      "sw": {
+        "text": "Enyi watu! Ikiwa nyinyi mna shaka ya kufufuliwa basi kwa hakika Sisi tulikuumbeni kutokana na udongo, kisha kutokana na manii, kisha kutokana na kipande cha damu ilio gandana, kisha kutokana na kipande cha nyama chenye umbo na kisicho kuwa na umbo, ili tukubainishieni. Nasi tunakiweka katika matumbo ya uzazi tunacho kitaka mpaka muda ulio wekwa. Kisha tunakutoeni kwa hali ya mtoto mchanga, kisha mfikie kutimia akili. Na wapo katika nyinyi wanao kufa, na wapo katika nyinyi wanao rudishwa kwenye umri wa unyonge kabisa, hata mtu awe hajui kitu baada ya kuwa anakijua. Na unaiona ardhi imetulia kimya, lakini tunapo yateremsha maji juu yake husisimka na kututumka, na kumea kila namna ya mimea mizuri.",
+        "notes": "Enyi watu! Ikiwa nyinyi mna shaka ya kukufufueni baada ya kufa, basi katika kuumbwa kwenu ipo dalili ya kuweza kwetu kufufua. Tulikuumbeni asili yenu kutokana na udongo, kisha tukaufanya tone ya manii, kisha baada ya muda tukaigeuza ikawa kipande cha damu iliyo gandana. Kisha tukaifanya kipande cha nyama yenye sura ya kibinaadamu, au isiyo kuwa na sura, ili tukubainishieni uweza wetu wa kuanza uumbaji na kuendeleza kukuza kwa viwango na madaraja, na kugeuza kutoka hali hii na kuingia nyengine. Na katika viliomo katika matumbo ya mzazi vipo tunavyo viharibu tuvitakavyo na tunaviweka imara na madhubuti tuvitakavyo, mpaka utimie muda wa kuzaliwa. Kisha tunakutoeni kwenye matumbo ya mama zenu muwe watoto wachanga. Kisha tunakuleeni mpaka mkamilike akili na nguvu. Na baada ya hayo wapo katika nyinyi ambao Mwenyezi Mungu huwafisha, na wapo ambao umri wao hurefushwa mpaka wakafikia ukongwe wa kupiswa, ujuzi wao na kufahamu kwao mambo kukasita. Na aliye kuumbeni kwa sura hii tangu mwanzo hashindwi kukurudisheni tena. Na jambo jengine la kukuonyesha kudra ya Mwenezi Mungu kufufua ni kuwa wewe unaiona ardhi kavu yabisi; tukiiteremshia maji uhai unaitambalia, na hiyo ardhi hugutuka, na huzidi na hututumka kwa maji na hewa iliyo ingia ndani yake, na hapo tena hutokeza namna mbali mbali za mimea inayo furahisha kuiona, na uzuri wake ukazagaa, na mwenye kuiona roho yake ikakunjuka. (Maurice Bucaille, mtaalamu wa Kifaransa maarufu aliye silimu, amelifasiri neno A'laqa kwa maana ya \"kitu kilicho tundikwa\". Na hivyo ndivyo inavyo thibitisha Sayansi ya hivi sasa, kuwa mbegu ya uzazi ikisha pandikizwa huja ikaning'inia kama iliyo tundikwa kwenye tumbo la uzazi. Tazama pia 23.14, 40.67, 75.37-38 na kadhaalika Sura ya 5 ya Annisaa Aya 129, inayo eleza kuwa msimwache mke \"kama aliye tundikwa\")"
+      },
+      "en": {
+        "text": "O people, if you are in doubt concerning the Resurrection, then We surely created you[1] from dust, then from a drop of sperm[2], then from a clot[3], then from a lump of flesh[4] – formed or unformed[5] – so that We may make it clear to you [Our power]. We settle in the wombs whatever We will for an appointed term. Then We bring you out as infants, then [We nurture you] so that you may reach your maturity. Then some of you die, while others are left to reach decrepit old age so that they may know nothing after having knowledge. You see the land lifeless, then as soon as We send down rain on it, it stirs and swells to life and brings forth every type of pleasant plant.",
+        "notes": "[1] i.e., Your father, Adam. [2] Nutfah: zygote, which is resulted from the union of male and female gametes (sperm and egg).\n [3] ‘Alaqah: a clinging clot, which resembles a leech. [4] Mudghah: a chewed piece of meat.\n [5] i.e., formed ending into a healthy embryo, or defective ending in miscarriage."
+      }
+    },
+    "23:18": {
+      "ar": "وَأَنزَلْنَا مِنَ ٱلسَّمَآءِ مَآءًۢ بِقَدَرٍ فَأَسْكَنَّٰهُ فِى ٱلْأَرْضِ وَإِنَّا عَلَىٰ ذَهَابٍۭ بِهِۦ لَقَٰدِرُونَ",
+      "sw": {
+        "text": "Na tumeteremsha kutoka mbinguni maji kwa kiasi na tukayatuliza katika ardhi. Na hakika Sisi tunaweza kuyaondoa.",
+        "notes": "Na Sisi tumeteremsha kutoka mbinguni mvua kwa hikima na kipimo katika umbo lake na kuteremka kwake. Na kusahilisha kwa ajili ya manufaa tumeijaalia ikae juu ya uso wa ardhi na ndani yake chini. Na Sisi hakika ni wenye kuweza kuiondoa wasipate kunafiika nayo. Lakini hatukufanya hayo kwa kukuoneeni huruma. Basi muaminini Mwenye kuiumba na mumshukuru. \"Na tumeteremsha kutoka mbinguni maji kwa kiasi na tukayatuliza katika ardhi. Na hakika Sisi tunaweza kuyaondoa.\" Aya hii tukufu inaashiria maana ya kisayansi yenye kukhusu mzunguko wa maji katika ardhi. Yajuulikana kuwa mvuke unao paa kutoka baharini hupelekea kufanyika mawingu ambayo ndiyo huteremsha mvua. Na hivyo ndio chanzo cha maji matamu juu ya uso wa ardhi, na ndio chombo cha msingi cha uhai wa ardhini. Kutokana na mvua ndio huzuka mito inayo zua uhai katika sehemu kamwe zisio pitikiwa na mvua. Kisha hiyo mito inamiminika baharini, na khulka inarejea tena kutoka baharini kwenda angani na kwendea nchi kavu, na kisha kuingia baharini mara ya pili. Isipo kuwa baadhi ya hayo maji ya mvua yanatulia na yanazama kuhifadhika katika mahodhi ya chini ya ardhi, yakawekeka kwa muda mrefu. Mfano wa hayo ni hayo maji yanayo patikana chini ya Jangwa la Magharibi katika Libya, ambayo yamegunduliwa na watafiti hivi karibuni kutokana na asli yake ya kale. Na huenda maji kama haya yalio hifadhika chini yakapatwa na mabadiliko ya joto wanayo yaita wataalamu wa ilimu ya t'abaka za ardhi (Geology) kuwa ni Mikondo ya Jiolojia, ikenda hiyo na maji mpaka pahala pengine pakavu, ikaleta uhai baada ya kuwa ni maiti. Na Aya hii inaonyesha hikima kubwa ya uenezaji wa maji kwa kipimo, yaani kipimo cha haki na hikima, kwa ajili ya kuleta manufaa na kupinga madhara. Na tena maana nyengine ya Aya tukufu ni kufahamisha apendavyo Mwenye Kuumba, Aliye tukuka, navyo ni kujaalia yawepo maji ya kiasi maalumu katika bahari za ulimwengu kutosha kuwepo mizani ya joto la kufaa katika sayari hii, na ili isiwepo khitilafu kubwa mno baina ya joto la siku za joto, na baridi ya siku za baridi, hata ikawa ni muhali kubakia uhai, kama ilivyo katika sayari nyengine na katika mwezi. Kadhaalika maji ya ardhi yanateremka kwa kiasi maalumu, hayazidi yakafunika ardhi yote, wala hayatindikii sana hata yasipatikane hata kidogo kunyweshea baadhi ya nchi kavu."
+      },
+      "en": {
+        "text": "We send down water from the sky in due measure and cause it to stay in the earth, and We are surely able to take it away.",
+        "notes": ""
+      }
+    },
+    "25:45": {
+      "ar": "أَلَمْ تَرَ إِلَىٰ رَبِّكَ كَيْفَ مَدَّ ٱلظِّلَّ وَلَوْ شَآءَ لَجَعَلَهُۥ سَاكِنًا ثُمَّ جَعَلْنَا ٱلشَّمْسَ عَلَيْهِ دَلِيلًا",
+      "sw": {
+        "text": "Je! Huoni jinsi Mola wako Mlezi anavyo kitandaza kivuli. Na angeli taka angeli kifanya kikatulia tu. Kisha tumelifanya jua kuwa ni kiongozi wake.",
+        "notes": "Tumesimamisha dalili za Tawhidi, Upweke wa Mwenyezi Mungu, za kuwaongoa wenye akili. Hebu kiangalie kivuli. Mwenyezi Mungu amekitandaza na akakifanya kimetulia mwanzo wa mchana. Kisha tukalipeleka jua likaondoa pahala pake kwa mwako wake. Likawa jua ni kama ndio linaongoza kivuli. Bila ya jua, kivuli kisingeli juulikana. Na lau kuwa Mwenyezi Mungu ange penda angeli kifanya kivuli kitulie vile vile kimewang'ang'ania watu, na yakawaharibikia maslaha yao na mambo yao. \" Je! Huoni jinsi Mola wako Mlezi anavyo kitandaza kivuli. Na angeli taka angeli kifanya kikatulia tu. Kisha tumelifanya jua kuwa ni kiongozi wake.\" Aya hii inadhihirisha hima ya Muumba na uwezo wake. Kwani kutandaza kivuli kunaonyesha mzunguko wa dunia na kuinama kwa msumari-kati (axis) wake. Na lau kuwa ardhi, yaani dunia, ingeli tulia tu, haitaharaki kulizunguka jua, na pia ikawa haizunguki wenyewe kwa wenyewe juu ya msumari-kati wake, basi kivuli kingeli tulia, na mwako wa jua ungeli piga juu ya nusu ya dunia, na nusu ya pili ikabaki ni usiku, moja kwa moja. Hayo yangeli leta khitilafu kubwa za baridi na joto, na ingeli pelekea kutoweka uhai kabisa katika dunia. Na kadhaalika ingeli kuwa hii ni hali ya dunia basi kivuli kingeli tulia. Na haya pia yange tokea ikiwa muda wa kuzunguka ardhi juu ya msumari-kati wake ndio muda ule ule muda wa kuzunguka kwake kulizunguka jua, yaani siku moja ikawa sawa na mwaka mzima. Lakini hapana awezaye kufanya hayo isipo kuwa Mwenyezi Mungu. Haya licha ya kuwa kivuli nafsi yake ni neema miongoni mwa neema za Mwenyezi Mungu. Na lau kuwa Mwenyezi Mungu aliviumba vitu vyote vyapenyeza mwangaza (transparent) kisingeli kuwapo kivuli, na vitu visingeli pata fursa ya kuwepo ambavyo vinahitajia vivuli."
+      },
+      "en": {
+        "text": "Do you not see how your Lord extends the shade? If He had willed, He could have made it still. Then We made the sun an indication of it[24].",
+        "notes": "[24] i.e., indication for its existence or making it apparent."
+      }
+    },
+    "25:46": {
+      "ar": "ثُمَّ قَبَضْنَٰهُ إِلَيْنَا قَبْضًا يَسِيرًا",
+      "sw": {
+        "text": "Kisha tunakivutia kwetu kidogo kidogo.",
+        "notes": "Na kukiondoa kwetu kivuli ni kwa utaratibu, kwa kipimo. Hakukuwa kwa mara moja. Na katika hayo yapo manufaa kwa watu."
+      },
+      "en": {
+        "text": "Then We gradually draw it towards Us [i.e., Then the sun climbs up]?",
+        "notes": ""
+      }
+    },
+    "25:67": {
+      "ar": "وَٱلَّذِينَ إِذَآ أَنفَقُوا۟ لَمْ يُسْرِفُوا۟ وَلَمْ يَقْتُرُوا۟ وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا",
+      "sw": {
+        "text": "Na wale ambao wanapo tumia hawatumii kwa fujo wala hawafanyi ubakhili, bali wanakuwa katikati baina ya hayo.",
+        "notes": "Na katika alama za waja wa Mwenyezi Mungu ni kuwa wana kiasi katika kutumia kwao mali, kwa ajili ya nafsi zao na jamaa zao. Wao hawafanyi ubadhirifu, wala hawabanii matumizi bila ya kiasi. Bali kutoa kwao ni kati kati baina ya hayo."
+      },
+      "en": {
+        "text": "And those who neither spend wastefully nor stingily, but are moderate between them;",
+        "notes": ""
+      }
+    },
+    "30:2": {
+      "ar": "غُلِبَتِ ٱلرُّومُ",
+      "sw": {
+        "text": "Warumi wameshindwa!",
+        "notes": ""
+      },
+      "en": {
+        "text": "The Romans have been defeated[2]",
+        "notes": "[2] By the Persians."
+      }
+    },
+    "30:3": {
+      "ar": "فِىٓ أَدْنَى ٱلْأَرْضِ وَهُم مِّنۢ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ",
+      "sw": {
+        "text": "Katika nchi iliyo karibu. Nao baada ya kushindwa kwao watashinda .",
+        "notes": ""
+      },
+      "en": {
+        "text": "in a nearby land[3], but they will gain victory after their defeat",
+        "notes": "[3] Or in the lowest part of the earth."
+      }
+    },
+    "30:4": {
+      "ar": "فِى بِضْعِ سِنِينَ لِلَّهِ ٱلْأَمْرُ مِن قَبْلُ وَمِنۢ بَعْدُ وَيَوْمَئِذٍ يَفْرَحُ ٱلْمُؤْمِنُونَ",
+      "sw": {
+        "text": "Katika miaka michache. Amri ni ya Mwenyezi Mungu kabla yake na baada yake. Na siku hiyo Waumini watafurahi.",
+        "notes": ""
+      },
+      "en": {
+        "text": "within a few years. To Allah belongs the whole matter before and after [the victory]. On that day the believers will rejoice",
+        "notes": ""
+      }
+    },
+    "30:22": {
+      "ar": "وَمِنْ ءَايَٰتِهِۦ خَلْقُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفُ أَلْسِنَتِكُمْ وَأَلْوَٰنِكُمْ إِنَّ فِى ذَٰلِكَ لَـَٔايَٰتٍ لِّلْعَٰلِمِينَ",
+      "sw": {
+        "text": "Na katika Ishara zake ni kuumba mbingu na ardhi, na kutafautiana ndimi zenu na rangi zenu. Hakika katika hayo zipo Ishara kwa wajuzi.",
+        "notes": ""
+      },
+      "en": {
+        "text": "And among His signs is the creation of the heavens and earth, and the diversity of your tongues and colors. Indeed, there are signs in this for those who have knowledge.",
+        "notes": ""
+      }
+    },
+    "30:48": {
+      "ar": "ٱللَّهُ ٱلَّذِى يُرْسِلُ ٱلرِّيَٰحَ فَتُثِيرُ سَحَابًا فَيَبْسُطُهُۥ فِى ٱلسَّمَآءِ كَيْفَ يَشَآءُ وَيَجْعَلُهُۥ كِسَفًا فَتَرَى ٱلْوَدْقَ يَخْرُجُ مِنْ خِلَٰلِهِۦ فَإِذَآ أَصَابَ بِهِۦ مَن يَشَآءُ مِنْ عِبَادِهِۦٓ إِذَا هُمْ يَسْتَبْشِرُونَ",
+      "sw": {
+        "text": "Mwenyezi Mungu ndiye anaye zituma pepo zikayatimua mawingu, kisha akayatandaza mbinguni kama apendavyo. Na akayafanya mapande mapande, basi ukaiona mvua inatoka ndani yake. Anapo wafikishia awatakao katika waja wake, mara hao huwa na furaha.",
+        "notes": ""
+      },
+      "en": {
+        "text": "It is Allah Who sends the winds that stir up clouds, then He spreads them in the sky as He wills, and He splits them into different fragments, and then you see the rain pouring down from their midst. Then as soon as He makes it fall upon whoever He wills of His slaves, they rejoice,",
+        "notes": ""
+      }
+    },
+    "42:38": {
+      "ar": "وَٱلَّذِينَ ٱسْتَجَابُوا۟ لِرَبِّهِمْ وَأَقَامُوا۟ ٱلصَّلَوٰةَ وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ",
+      "sw": {
+        "text": "Na wanao mwitikia Mola wao Mlezi, na wakashika Swala, na mambo yao yakawa ni kwa kushauriana baina yao, na kutokana na tulicho waruzuku wakawa wanatoa,",
+        "notes": "Na wanao uitikia wito wa Muumba wao na Mlezi wao, na wakamuamini, na wakazihifadhi Swala zao, na ukawa mwendo wao ni kushauriana katika mambo yao ili upatikane uadilifu katika jamii zao, bila ya mtu mmojapo au kikundi cha wachache kutaka kuwatumilia mabavu wenginewe, na wakawa wanatoa kwa njia za kheri kutokana na neema alizo mneemesha Mwenyezi Mungu;"
+      },
+      "en": {
+        "text": "and those who respond to their Lord and establish prayer, and conduct their affairs by mutual consultation, and spend out of what We have provided for them;",
+        "notes": ""
+      }
+    },
+    "49:6": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن جَآءَكُمْ فَاسِقٌۢ بِنَبَإٍ فَتَبَيَّنُوٓا۟ أَن تُصِيبُوا۟ قَوْمًۢا بِجَهَٰلَةٍ فَتُصْبِحُوا۟ عَلَىٰ مَا فَعَلْتُمْ نَٰدِمِينَ",
+      "sw": {
+        "text": "Enyi mlio amini! Akikujieni mpotovu na khabari yoyote, ichunguzeni, msije mkawasibu watu kwa kuto jua, na mkawa tena wenye kujuta kwa mliyo yatenda.",
+        "notes": "Enyi mlio amini! Akikujieni mtu ambaye yuko nje ya sharia ya Mwenyezi Mungu akakupeni khabari yoyote, basi chungueni mjue ukweli wake, kwa kuchelea msije mkawaletea watu madhara, kwa kutojua hali yao. Hapo tena baada ya kwisha dhihiri kuwa hawana makosa mkaingia katika majuto ya daima, mkatamani yasingeli kuwa."
+      },
+      "en": {
+        "text": "O you who believe, if an evildoer brings you some news, verify it, lest you harm a people unknowingly, then you become regretful for what you did[4].",
+        "notes": "[4] The Prophet (ﷺ) sent Al-Walīd ibn ‘Uqbah ibn Abi Mu‘ait to collect zakah (alms-tax) from the tribe of Bani Al-Mustaliq. They went out to receive Al-Walīd but he thought that they wanted to harm him. So, he quickly came back to the Prophet (ﷺ) with the bad news, so he wanted to punish them. After a while, a delegation from Bani Al-Mustaliq came to clear the misunderstanding."
+      }
+    },
+    "49:12": {
+      "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱجْتَنِبُوا۟ كَثِيرًا مِّنَ ٱلظَّنِّ إِنَّ بَعْضَ ٱلظَّنِّ إِثْمٌ وَلَا تَجَسَّسُوا۟ وَلَا يَغْتَب بَّعْضُكُم بَعْضًا أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ وَٱتَّقُوا۟ ٱللَّهَ إِنَّ ٱللَّهَ تَوَّابٌ رَّحِيمٌ",
+      "sw": {
+        "text": "Enyi mlio amini! Jiepusheni na dhana nyingi, kwani baadhi ya dhana ni dhambi. Wala msipelelezane, wala msisengenyane nyinyi kwa nyinyi. Je! Yupo katika nyinyi anaye penda kuila nyama ya nduguye aliye kufa? Mnalichukia hilo! Na mcheni Mwenyezi Mungu. Hakika Mwenyezi Mungu ni Mwenye kupokea toba, Mwenye kurehemu.",
+        "notes": "Enyi mlio amini, jitengeni mbali na wingi wa kudhania dhana mbovu kwa watu wa kheri. Kwani hakika baadhi ya dhana ni dhambi zinazo stahiki adhabu. Wala msiwe mkitafuta aibu za Waislamu. Wala msisengenyane, yaani kumsema mtu nyuma yake kwa jambo linalo muudhi. Hebu yupo yeyote kati yenu anaye penda kula nyama ya nduguye aliye kufa? Bila ya shaka hayo yanakuchukizeni! Basi ichukieni pia tabia ya kusengenyana na kusemana, kwani haya nayo ni mfano wa hayo. Na zikingeni nafsi zenu na adhabu ya Mwenyezi Mungu kwa kufuata amri zake, na kuyaepuka ayakatazayo. Hakika Mwenyezi Mungu ni Mkubwa wa kukubali toba ya wenye kutubia, Mwenye rehema kunjufu kwa walimwengu wote."
+      },
+      "en": {
+        "text": "O you who believe, avoid much of the suspicion, for some suspicions are sin. Do not spy on one another, nor backbite one another. Would any of you like to eat the flesh of his dead brother[6]? You would surely abhor it. So fear Allah. Indeed, Allah is Accepting of Repentance, Most Merciful.",
+        "notes": "[6] Backbiting people is likened to eating their dead bodies, for the dead do not feel the pain if their flesh is eaten; likewise, the one who is absent does not feel the pain of backbiting. So, backbiting someone is like eating his flesh while he is dead."
+      }
+    },
+    "49:13": {
+      "ar": "يَٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَٰكُمْ شُعُوبًا وَقَبَآئِلَ لِتَعَارَفُوٓا۟ إِنَّ أَكْرَمَكُمْ عِندَ ٱللَّهِ أَتْقَىٰكُمْ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٌ",
+      "sw": {
+        "text": "Enyi watu! Hakika Sisi tumekuumbeni kutokana na mwanamume na mwanamke. Na tumekujaalieni kuwa ni mataifa na makabila ili mjuane. Hakika aliye mtukufu zaidi kati yenu kwa Mwenyezi Mungu ni huyo aliye mchamngu zaidi katika nyinyi. Hakika Mwenyezi Mungu ni Mwenye kujua, Mwenye khabari.",
+        "notes": "Enyi watu! Hakika Sisi tumekuumbeni nyinyi sawa sawa kutokana na asli moja, ya Adamu na Hawa. Na tukakufanyeni mkawa wengi kwa mataifa makubwa na makabila mengi, ili kutimie kujuana na kuawiniana baina yenu, sio kubaguana. Na hakika mwenye cheo cha juu miongoni mwenu kwa Mwenyezi Mungu duniani na Akhera ni yule anaye mcha Yeye zaidi. Hakika Mwenyezi Mungu amevizunguka vitu vyote kwa kuvijua, ni Mwenye khabari za dogo na kubwa la kila jambo."
+      },
+      "en": {
+        "text": "O people, We have created you from a male and a female and made you into nations and tribes so that you may recognize one another. Indeed, the most noble of you before Allah is the most righteous[7] among you. Indeed, Allah is All-Knowing, All-Aware.",
+        "notes": "[7] Lit., \"the one who has the most taqwā among you,\" i.e., consciousness, piety, and fear of Allah."
+      }
+    },
+    "57:25": {
+      "ar": "لَقَدْ أَرْسَلْنَا رُسُلَنَا بِٱلْبَيِّنَٰتِ وَأَنزَلْنَا مَعَهُمُ ٱلْكِتَٰبَ وَٱلْمِيزَانَ لِيَقُومَ ٱلنَّاسُ بِٱلْقِسْطِ وَأَنزَلْنَا ٱلْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَٰفِعُ لِلنَّاسِ وَلِيَعْلَمَ ٱللَّهُ مَن يَنصُرُهُۥ وَرُسُلَهُۥ بِٱلْغَيْبِ إِنَّ ٱللَّهَ قَوِىٌّ عَزِيزٌ",
+      "sw": {
+        "text": "Kwa hakika tuliwatuma Mitume wetu kwa dalili waziwazi, na tukateremsha Kitabu pamoja nao na Mizani, ili watu wasimamie uadilifu, na tumeteremsha chuma chenye nguvu nyingi na manufaa kwa watu, na ili Mwenyezi Mungu amjue anaye mnusuru Yeye na Mitume wake kwa ghaibu. Hakika Mwenyezi Mungu ni Mwenye nguvu Mwenye kushinda.",
+        "notes": ""
+      },
+      "en": {
+        "text": "We have sent Our messengers with clear proofs, and sent down with them the Scripture and the criteria of justice, so that the people may uphold justice. And We sent down iron, in which there is great might and benefits for people, so that Allah may make known those who help His cause and His messengers without seeing Him. Indeed, Allah is All-Powerful, All-Mighty.",
+        "notes": ""
+      }
+    },
+    "83:1": {
+      "ar": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَيْلٌ لِّلْمُطَفِّفِينَ",
+      "sw": {
+        "text": "Ole wao hao wapunjao!",
+        "notes": "Wataangamia wanao punja,"
+      },
+      "en": {
+        "text": "Woe to the defrauders[1],",
+        "notes": "[1] i.e., those who cheat people by giving them less in sale transactions, an amount so little as to hardly be noticed."
+      }
+    },
+    "83:2": {
+      "ar": "ٱلَّذِينَ إِذَا ٱكْتَالُوا۟ عَلَى ٱلنَّاسِ يَسْتَوْفُونَ",
+      "sw": {
+        "text": "Ambao wanapo jipimia kwa watu hudai watimiziwe.",
+        "notes": "Ambao wakijipimia wenyewe kwa watu hujitwalia ya kutosha na kuzidi,"
+      },
+      "en": {
+        "text": "those who take full measure when they take from others,",
+        "notes": ""
+      }
+    },
+    "83:3": {
+      "ar": "وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ",
+      "sw": {
+        "text": "Na wao wanapo wapimia watu kwa kipimo au mizani hupunguza.",
+        "notes": "Na wakiwapimia watu kwa vipimo au mizani huwapunguzia haki yao wanayo stahiki, kwa dhulma!"
+      },
+      "en": {
+        "text": "but they give less when they measure or weigh for them.",
+        "notes": ""
+      }
+    }
+  }
+}

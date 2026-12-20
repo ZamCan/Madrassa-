@@ -1,0 +1,25 @@
+{
+  "checked_on": "2026-11-21",
+  "files": [
+    {
+      "asset": "quran/quran-uthmani.txt",
+      "sha256": "f64fe7657dbe2e185e9995e14f7a67ee6cf1a30773f39184883d7a763d70fb19",
+      "bytes": 1396677
+    },
+    {
+      "asset": "quran/quran-data.xml",
+      "sha256": "423afa57b81ccee79a4f15a2df1b8aa6a6c06498cfe8ce12e627adc41512c4a9",
+      "bytes": 77211
+    },
+    {
+      "asset": "quran/translations/sw.csv",
+      "sha256": "7e31e3f0892aa19885d086bd6857b49935d8a3731f65d67f2972c61816b19abc",
+      "bytes": 2602397
+    },
+    {
+      "asset": "quran/translations/en.csv",
+      "sha256": "409cd64f58e0ad66c2bc2173293485af9181148280bae8209c1f57bd95011ee7",
+      "bytes": 1191500
+    }
+  ]
+}

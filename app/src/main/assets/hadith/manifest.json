@@ -1,0 +1,23 @@
+{
+  "sw": {
+    "notice": "#---------------------------\r\n# Translated Prophetic Hadiths\r\n# Language: Kiswahili\r\n# Source: https://hadeethenc.com/sw\r\n# Last update: 2026-05-10 17:57:38 (v1.18.0)\r\n# Check for updates: https://hadeethenc.com/en/check/sw/v1.18.0\r\n# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!\r\n#---------------------------",
+    "count": 919,
+    "sha256": "43760523df38a4d558ca4d6a9ccdbf7718a8277afaa08dcce665efe35db8eb91",
+    "original_sha256": "986aa0faff361263d8b92b067a987de384aaa34f439b3db77fc95b5c8fcfca4e",
+    "source": "https://hadeethenc.com/en/browse/download/sw/csv"
+  },
+  "en": {
+    "notice": "#---------------------------\r\n# Translated Prophetic Hadiths\r\n# Language: English\r\n# Source: https://hadeethenc.com/en\r\n# Last update: 2026-05-10 17:43:35 (v1.25.0)\r\n# Check for updates: https://hadeethenc.com/en/check/en/v1.25.0\r\n# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!\r\n#---------------------------",
+    "count": 2328,
+    "sha256": "362b6073b3c826c3a086e486d429c21a5f1173722156aae2d474b40bde88ca93",
+    "original_sha256": "a65e73317685f69cee26e56d2376516e375557b2e48a1d109a7eff5a6f07f48a",
+    "source": "https://hadeethenc.com/en/browse/download/en/csv"
+  },
+  "ar": {
+    "notice": "#---------------------------\r\n# Translated Prophetic Hadiths\r\n# Language: العربية\r\n# Source: https://hadeethenc.com/ar\r\n# Last update: 2026-10-14 00:00:55 (v1.8.0)\r\n# Check for updates: https://hadeethenc.com/en/check/ar/v1.8.0\r\n# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!\r\n#---------------------------",
+    "count": 3582,
+    "sha256": "b66f29245b91b63d0211de530cc60de0489b8b5e63bf0d97994be03277a83a3f",
+    "original_sha256": "81d58b15f67efe56a8e12dd274953019ad643e13b28500978c33bd6ecdcfed74",
+    "source": "https://hadeethenc.com/en/browse/download/ar/csv"
+  }
+}

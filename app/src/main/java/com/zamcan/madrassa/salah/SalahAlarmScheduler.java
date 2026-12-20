@@ -8,7 +8,6 @@ import android.os.Build;
 
 import com.zamcan.madrassa.domain.geography.LocationProfile;
 import com.zamcan.madrassa.domain.salah.PrayerTime;
-import com.zamcan.madrassa.domain.salah.PrayerTimesCalculator;
 
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -51,7 +50,7 @@ public final class SalahAlarmScheduler {
         cancelDay(context, date);
 
         List<PrayerTime> schedule =
-                PrayerTimesCalculator.calculate(date, location,
+                new RegionalPrayerTimes(context).calculate(date, location,
                         new AdhanSettingsStore(context).load().calculationSettings);
 
         int offsetSeconds = (int) Math.round(

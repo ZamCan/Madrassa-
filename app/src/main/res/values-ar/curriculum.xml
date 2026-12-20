@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="curriculum_title">المواد الدراسية والقرآن</string>
+    <string name="curriculum_intro">اختر مادة لدراسة موضوع وقراءة آياته وحل تمرين.</string>
+    <string name="curriculum_connection">الآيات وصلتها بالموضوع</string>
+    <string name="curriculum_practice">اختبر فهمك</string>
+    <string name="curriculum_show_answer">إظهار الإجابة وتعليلها</string>
+    <string name="curriculum_hide_answer">إخفاء الإجابة</string>
+    <string name="curriculum_sources">مصادر الدرس</string>
+    <string name="curriculum_passage_error">تعذّر عرض هذه الآيات من حزمة الدروس المتحقق منها.</string>
+    <string name="curriculum_error">تعذّر عرض هذا الدرس.</string>
+    <string name="curriculum_notes">هوامش المترجم</string>
+    <string name="curriculum_editions">مصدر النص وطبعات الترجمة</string>
+    <string name="curriculum_defaults">الترجمات المعروضة دائماً</string>
+    <string name="curriculum_lesson_count">الدروس · %1$d</string>
+    <string name="curriculum_website_error">يتعذر فتح الرابط على هذا الجهاز.</string>
+    <string name="curriculum_notice">إشعار حقوق النشر</string>
+    <string name="curriculum_licence">شروط الاستخدام</string>
+    <string name="curriculum_next">الدرس التالي · %1$s</string>
+    <string name="curriculum_search">ابحث عن موضوع أو مرجع آية</string>
+    <string name="curriculum_no_matches">لا توجد دروس مطابقة.</string>
+</resources>

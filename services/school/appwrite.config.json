@@ -1,0 +1,115 @@
+{
+  "projectId": "REPLACE_WITH_DEDICATED_MADRASSA_PROJECT",
+  "projectName": "Madrassa EduNoor",
+  "endpoint": "https://fra.cloud.appwrite.io/v1",
+  "tablesDB": [
+    {
+      "$id": "madrassa",
+      "name": "Madrassa private service",
+      "enabled": true
+    }
+  ],
+  "tables": [
+    {
+      "$id": "school-service",
+      "databaseId": "madrassa",
+      "name": "Private school service",
+      "enabled": true,
+      "$permissions": [],
+      "rowSecurity": true,
+      "columns": [
+        {
+          "key": "kind",
+          "type": "varchar",
+          "required": true,
+          "size": 32
+        },
+        {
+          "key": "tenant",
+          "type": "varchar",
+          "required": true,
+          "size": 128
+        },
+        {
+          "key": "owner",
+          "type": "varchar",
+          "required": true,
+          "size": 128
+        },
+        {
+          "key": "payload",
+          "type": "longtext",
+          "required": true
+        },
+        {
+          "key": "revision",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991
+        },
+        {
+          "key": "expires",
+          "type": "integer",
+          "required": true,
+          "min": 0,
+          "max": 9007199254740991
+        }
+      ],
+      "indexes": [
+        {
+          "key": "kind_owner",
+          "type": "key",
+          "columns": [
+            "kind",
+            "owner"
+          ],
+          "orders": [
+            "ASC",
+            "ASC"
+          ]
+        },
+        {
+          "key": "kind_tenant_owner",
+          "type": "key",
+          "columns": [
+            "kind",
+            "tenant",
+            "owner"
+          ],
+          "orders": [
+            "ASC",
+            "ASC",
+            "ASC"
+          ]
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "$id": "school-service",
+      "name": "Madrassa school service",
+      "runtime": "node-22",
+      "enabled": true,
+      "logging": true,
+      "execute": [
+        "users"
+      ],
+      "events": [],
+      "schedule": "* * * * *",
+      "timeout": 30,
+      "entrypoint": "main.mjs",
+      "commands": "",
+      "path": ".",
+      "scopes": [
+        "rows.read",
+        "rows.write",
+        "users.read",
+        "executions.read",
+        "execution.read"
+      ],
+      "ignore": "test\nREADME.md\n.env\n.dev.vars\nnode_modules\n*.log"
+    }
+  ]
+}

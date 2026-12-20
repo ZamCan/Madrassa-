@@ -42,6 +42,8 @@ public final class AttendanceService {
         if (group == null) return missing("class_missing");
         if (!student.active) return forbidden("student_inactive");
         if (!group.active) return forbidden("class_inactive");
+        if (!group.id.equals(student.classId)) return forbidden("student_class_mismatch");
+        if (!validDate(value.date)) return invalid("attendance_date_invalid");
 
         if (!TenantPolicy.sameMadrassa(madrassaId, student.madrassaId)
                 || !TenantPolicy.sameMadrassa(madrassaId, group.madrassaId)) {
@@ -75,6 +77,10 @@ public final class AttendanceService {
 
         Attendance existing = attendance.findById(value.id.trim());
         if (existing == null) return missing("attendance_missing");
+        if (!existing.studentId.equals(value.studentId.trim())
+                || !existing.classId.equals(value.classId.trim())
+                || !existing.date.equals(value.date.trim())
+                || !validDate(value.date)) return invalid("attendance_identity_changed");
 
         Student originalStudent = students.findById(existing.studentId);
         ClassGroup originalGroup = classes.findById(existing.classId);
@@ -101,6 +107,14 @@ public final class AttendanceService {
         return attendance.update(value)
                 ? OperationResult.success(value)
                 : failed("attendance_update_failed");
+    }
+
+    private static boolean validDate(String value) {
+        try {
+            return java.time.LocalDate.parse(value.trim()).toString().equals(value.trim());
+        } catch (java.time.format.DateTimeParseException invalid) {
+            return false;
+        }
     }
 
     private static <T> OperationResult<T> invalid(String code) {

@@ -2,12 +2,14 @@ package com.zamcan.madrassa.solo;
 
 import android.content.Context;
 
+import com.zamcan.madrassa.R;
 import com.zamcan.madrassa.core.LanguageManager;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +36,9 @@ public final class SoloContent {
         public final String audio;
         public final String title;
         public final String body;
+        public final String guide;
+        public final String source;
+        public final String sourceUrl;
 
         Step(JSONObject o, String lang) {
             image = o.optString("image", null);
@@ -41,7 +46,13 @@ public final class SoloContent {
             translit = o.optString("translit", "");
             audio = o.optString("audio", null);
             title = text(o.optJSONObject("title"), lang);
-            body = text(o.optJSONObject("body"), lang);
+            JSONObject meanings = o.optJSONObject("body");
+            boolean arabicOriginal = "ar".equals(lang) && !arabic.isEmpty()
+                    && o.optString("source_url").startsWith("https://quran.com/");
+            body = arabicOriginal && meanings != null ? meanings.optString("ar") : text(meanings, lang);
+            guide = text(o.optJSONObject("guide"), lang);
+            source = o.optString("source", "");
+            sourceUrl = o.optString("source_url", "");
         }
     }
 
@@ -69,14 +80,14 @@ public final class SoloContent {
     public static final class Category {
 
         public final String id;
-        public final String symbol;
+        public final int artwork;
         public final String title;
         public final String desc;
         public final List<Lesson> lessons;
 
         Category(JSONObject o, String lang) {
             id = o.optString("id");
-            symbol = o.optString("symbol", "✦");
+            artwork = categoryArtwork(id);
             title = text(o.optJSONObject("title"), lang);
             desc = text(o.optJSONObject("desc"), lang);
             lessons = new ArrayList<>();
@@ -84,6 +95,18 @@ public final class SoloContent {
             for (int i = 0; arr != null && i < arr.length(); i++) {
                 lessons.add(new Lesson(arr.optJSONObject(i), lang));
             }
+        }
+    }
+
+    private static int categoryArtwork(String id) {
+        switch (id) {
+            case "wudu": return R.drawable.solo_wudu_hands;
+            case "salah": return R.drawable.solo_salah_qiyam;
+            case "hadith": return R.drawable.solo_hadith_book;
+            case "tawheed": return R.drawable.solo_tawheed_book;
+            case "fiqh": return R.drawable.solo_fiqh_book;
+            case "barazanj": return R.drawable.solo_barazanj_book;
+            default: return R.drawable.gateway_study;
         }
     }
 
@@ -95,10 +118,11 @@ public final class SoloContent {
                      context.getAssets().open("solo/content.json")) {
 
             StringBuilder sb = new StringBuilder();
-            byte[] buffer = new byte[8192];
+            InputStreamReader reader = new InputStreamReader(in, StandardCharsets.UTF_8);
+            char[] buffer = new char[4096];
             int read;
-            while ((read = in.read(buffer)) != -1) {
-                sb.append(new String(buffer, 0, read, StandardCharsets.UTF_8));
+            while ((read = reader.read(buffer)) != -1) {
+                sb.append(buffer, 0, read);
             }
 
             JSONObject root = new JSONObject(sb.toString());

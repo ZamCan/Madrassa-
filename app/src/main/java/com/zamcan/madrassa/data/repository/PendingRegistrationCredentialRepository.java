@@ -15,19 +15,13 @@ public final class PendingRegistrationCredentialRepository
 
     private final EduNoorDatabase database;
 
-    public PendingRegistrationCredentialRepository(
-            Context context
-    ) {
-        if (context == null) {
-            throw new IllegalArgumentException(
-                    "context must not be null"
-            );
-        }
+    public PendingRegistrationCredentialRepository(Context context) {
+        this(new EduNoorDatabase(context));
+    }
 
-        database =
-                new EduNoorDatabase(
-                        context.getApplicationContext()
-                );
+    public PendingRegistrationCredentialRepository(EduNoorDatabase database) {
+        if (database==null) throw new IllegalArgumentException("database is required");
+        this.database=database;
     }
 
     @Override

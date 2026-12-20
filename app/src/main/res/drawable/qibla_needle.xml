@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="216dp"
+    android:height="216dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path android:fillColor="@color/edunoor_emerald_primary"
+        android:pathData="M256,106 L277,258 L256,278 L235,258 Z" />
+    <path android:fillColor="@color/edunoor_gold_deep"
+        android:pathData="M235,258 L256,244 L277,258 L256,335 Z" />
+    <path android:fillColor="@color/edunoor_surface"
+        android:pathData="M256,246 A10,10 0,1 1,256,266 A10,10 0,1 1,256,246 Z" />
+</vector>

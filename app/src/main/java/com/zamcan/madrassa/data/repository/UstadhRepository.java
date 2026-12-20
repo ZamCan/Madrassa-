@@ -17,7 +17,11 @@ public class UstadhRepository implements UstadhStore {
     private final EduNoorDatabase database;
 
     public UstadhRepository(Context context) {
-        database = new EduNoorDatabase(context);
+        this(new EduNoorDatabase(context));
+    }
+
+    public UstadhRepository(EduNoorDatabase database) {
+        this.database = database;
     }
 
     @Override

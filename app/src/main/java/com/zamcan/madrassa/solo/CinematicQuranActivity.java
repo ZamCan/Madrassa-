@@ -53,49 +53,20 @@ public final class CinematicQuranActivity extends Activity {
     private Button button(String label){Button b=new Button(this);b.setText(label);b.setAllCaps(false);b.setMinHeight(dp(48));return b;}
     private String key(int s,int a){return s+":"+a;}
     private String current(){return key(surah,ayah);}
-    private byte[] read(String path)throws Exception{try(InputStream in=getAssets().open(path);ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[8192];int n;while((n=in.read(b))!=-1)out.write(b,0,n);return out.toByteArray();}}
-    private JSONObject json(String path)throws Exception{return new JSONObject(new String(read(path),java.nio.charset.StandardCharsets.UTF_8));}
-    private String required(JSONObject o,String k)throws Exception{String v=o.getString(k).trim();if(v.isEmpty())throw new IOException("Missing "+k);return v;}
-    private JSONArray checkedRows(String path,JSONObject manifest)throws Exception{
-        if(!path.equals(manifest.getString("asset")))throw new IOException("Asset mismatch");
-        required(manifest,"source");required(manifest,"license");
-        byte[] bytes=read(path);
-        QuranAssetIntegrity.verify(new ByteArrayInputStream(bytes),manifest.getString("sha256"));
-        return new JSONArray(new String(bytes,java.nio.charset.StandardCharsets.UTF_8));
-    }
     private void load() throws Exception {
-        JSONObject manifest=json("quran/manifest.json");
-        if(manifest.getInt("verseCount")!=6236||manifest.getInt("surahCount")!=114)throw new IOException("Corpus coverage");
-        JSONArray rows=checkedRows("quran/corpus.json",manifest);
-        List<QuranCorpusValidator.Verse> all=new ArrayList<>();
-        for(int i=0;i<rows.length();i++){JSONObject v=rows.getJSONObject(i);all.add(new QuranCorpusValidator.Verse(v.getInt("surah"),v.getInt("ayah"),v.getString("arabic")));}
-        QuranCorpusValidator.validate(all);
-        for(QuranCorpusValidator.Verse v:all)arabic.put(key(v.surah,v.ayah),v.arabic);
-        for(String lang:new String[]{"sw","en"})try{
-            JSONObject m=json("quran/translation-"+lang+"-manifest.json");
-            if(!lang.equals(m.getString("language")))throw new IOException("Language mismatch");
-            String translator=required(m,"translator");
-            JSONArray ts=checkedRows("quran/translation-"+lang+".json",m);
-            Map<String,String> verified=new HashMap<>();
-            for(int i=0;i<ts.length();i++){JSONObject v=ts.getJSONObject(i);String k=key(v.getInt("surah"),v.getInt("ayah"));if(!arabic.containsKey(k)||verified.put(lang+":"+k,required(v,"text"))!=null)throw new IOException("Translation coverage");}
-            if(verified.size()==6236){translations.putAll(verified);editions.put(lang,translator);}
-        }catch(Exception unavailable){/* Explicit missing translation in render. */}
-        try {
-            JSONObject pack=json("quran/cinematic/manifest.json");
-            required(pack,"source");required(pack,"license");required(pack,"riwayah");
-            String namedReciter=required(pack,"reciter");
-            if(!"human-recitation".equals(pack.getString("kind")))throw new IOException("Not recitation");
-            JSONArray items=pack.getJSONArray("tracks");
-            Map<String,Track> checked=new HashMap<>();
-            for(int i=0;i<items.length();i++){JSONObject t=items.getJSONObject(i);String k=key(t.getInt("surah"),t.getInt("ayah"));String asset=t.getString("asset"), hash=t.getString("sha256");
-                if(!arabic.containsKey(k)||!asset.matches("quran/cinematic/audio/[0-9]{6}\\.mp3")||!hash.matches("[a-fA-F0-9]{64}")||!asset.endsWith(String.format(Locale.ROOT,"%03d%03d.mp3",t.getInt("surah"),t.getInt("ayah")))||checked.put(k,new Track(asset,hash))!=null)throw new IOException("Invalid track");}
-            tracks.putAll(checked);reciter=namedReciter;
-        }catch(Exception unavailable){/* No lesson-audio fallback. */}
+        Map<String,String> files=new HashMap<>();
+        reciter=com.zamcan.madrassa.quran.StudyCorpus.load(this,arabic,translations,editions,files);
+        for(Map.Entry<String,String> entry:files.entrySet()){
+            String[] ref=entry.getKey().split(":");
+            String name=RecitationProvenance.cinematicAsset(Integer.parseInt(ref[0]),Integer.parseInt(ref[1]));
+            tracks.put(entry.getKey(),new Track(name,entry.getValue()));
+        }
     }
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
+        com.zamcan.madrassa.quran.QuranPlaybackService.stop(this);
         focus=new VoiceAudioFocus(this);
-        language=getPreferences(MODE_PRIVATE).getString("language","sw");
+        language=getPreferences(MODE_PRIVATE).getString("language",LanguageManager.getLanguage(this));
         dark=getPreferences(MODE_PRIVATE).getBoolean("dark",false);
         if(state!=null){surah=state.getInt("surah",1);ayah=state.getInt("ayah",1);}
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(16),dp(12),dp(16),dp(12));root.setBackgroundColor(0xffeee4d3);
@@ -104,6 +75,7 @@ public final class CinematicQuranActivity extends Activity {
         scene=new LinearLayout(this);scene.setOrientation(LinearLayout.VERTICAL);scene.setGravity(Gravity.CENTER);scene.setPadding(dp(20),dp(20),dp(20),dp(20));
         ScrollView viewport=new ScrollView(this);viewport.setFillViewport(true);viewport.addView(scene);root.addView(viewport,new LinearLayout.LayoutParams(-1,0,1));
         verse=text(30);verse.setTextDirection(View.TEXT_DIRECTION_RTL);verse.setLineSpacing(dp(5),1.15f);scene.addView(verse);
+        verse.setOnClickListener(v->{if(!loading){stop();ScriptureLink.open(this,surah,ayah);}});
         meaning=text(19);meaning.setPadding(0,dp(18),0,dp(12));scene.addView(meaning);
         attribution=text(12);scene.addView(attribution);
         status=text(13);status.setPadding(0,dp(8),0,dp(8));root.addView(status);
@@ -132,7 +104,7 @@ public final class CinematicQuranActivity extends Activity {
         for(String c:new String[]{"sw","en"})if(language.equals(c)||language.equals("both")){if(m.length()>0)m.append("\n\n");String t=translations.get(c+":"+current());m.append(t==null?(c.equals("sw")?"Tafsiri haipatikani":"Translation unavailable"):t);if(editions.containsKey(c)){if(credit.length()>0)credit.append(" · ");credit.append(editions.get(c));}}
         verse.setText(a);meaning.setText(m.toString());attribution.setText(credit.toString());
         if(fade&&android.animation.ValueAnimator.areAnimatorsEnabled()){scene.animate().cancel();scene.setAlpha(.35f);scene.animate().alpha(1f).setDuration(280).start();}else{scene.animate().cancel();scene.setAlpha(1f);}
-        status.setText(tracks.containsKey(current())?reciter:l("Verified recitation not installed for this ayah.","Kisomo kilichothibitishwa hakipo kwa aya hii.","لا توجد تلاوة موثقة لهذه الآية."));
+        status.setText(tracks.containsKey(current())?reciter:l("For this ayah, use the full audio reader.","Tumia kisomaji cha sauti kwa aya hii.","استخدم قارئ الصوت لهذه الآية."));
     }
     private void move(int by){if(loading)return;int dest=ayah+by;int s=surah;if(dest<1){if(s<=1)return;s--;dest=1;while(arabic.containsKey(key(s,dest+1)))dest++;}else if(!arabic.containsKey(key(s,dest))){if(s>=114)return;s++;dest=1;}if(!arabic.containsKey(key(s,dest)))return;boolean was=ready&&player!=null&&player.isPlaying();stop();surah=s;ayah=dest;render(true);if(was)start();}
     private void toggle(){

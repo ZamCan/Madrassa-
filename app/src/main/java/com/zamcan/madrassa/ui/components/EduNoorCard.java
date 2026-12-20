@@ -1,12 +1,12 @@
 package com.zamcan.madrassa.ui.components;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -87,186 +87,42 @@ public final class EduNoorCard {
         );
     }
 
-    /*
-     * Gateway card used by the landing page for the three primary
-     * pathways: Solo Learning, Parent and Ustadh.
-     *
-     * One geometry for all three (padding system, symbol column,
-     * type scale, arrow column, press behaviour); identity comes
-     * from the background drawable plus the accent colours, so
-     * the cards stay one family while remaining recognisable.
-     *
-     * Title and subtitle wrap instead of using fixed row heights,
-     * and the card itself only declares a minimum height from
-     * R.dimen.role_card_height — longer translations and larger
-     * system font scaling therefore grow the card instead of
-     * clipping text. Text is start-aligned, so Arabic RTL mirrors
-     * correctly.
-     */
-    public static LinearLayout gateway(
-            Context context,
-            String symbol,
-            int symbolColor,
-            int backgroundRes,
-            String title,
-            int titleColor,
-            String subtitle,
-            int subtitleColor,
-            int arrowColor
-    ) {
+    public static LinearLayout gateway(Context context, int artwork, String title, String subtitle) {
+        LinearLayout card = new LinearLayout(context);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPaddingRelative(dp(context, 10), dp(context, 9), dp(context, 12), dp(context, 9));
 
-        LinearLayout card =
-                new LinearLayout(context);
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(context.getColor(R.color.edunoor_surface));
+        background.setCornerRadius(dp(context, 16));
+        background.setStroke(dp(context, 1), context.getColor(R.color.edunoor_border));
+        card.setBackground(background);
 
-        card.setOrientation(
-                LinearLayout.HORIZONTAL
-        );
+        ImageView image = new ImageView(context);
+        image.setImageResource(artwork);
+        image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        GradientDrawable imageShape = new GradientDrawable();
+        imageShape.setColor(context.getColor(R.color.edunoor_surface_warm));
+        imageShape.setCornerRadius(dp(context, 10));
+        image.setBackground(imageShape);
+        image.setClipToOutline(true);
+        image.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        card.addView(image, new LinearLayout.LayoutParams(dp(context, 74), dp(context, 60)));
 
-        card.setGravity(
-                Gravity.CENTER_VERTICAL
-        );
+        LinearLayout words = new LinearLayout(context);
+        words.setOrientation(LinearLayout.VERTICAL);
+        words.setPaddingRelative(dp(context, 12), 0, dp(context, 7), 0);
+        words.addView(text(context, title, 16, context.getColor(R.color.edunoor_walnut), true),
+                wrapContent());
+        words.addView(text(context, subtitle, 13, context.getColor(R.color.edunoor_muted), false),
+                wrapContent());
+        card.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
 
-        card.setPadding(
-                dp(context, 15),
-                0,
-                dp(context, 9),
-                0
-        );
-
-        card.setMinimumHeight(
-                context.getResources()
-                        .getDimensionPixelSize(
-                                R.dimen.role_card_height
-                        )
-        );
-
-        card.setBackgroundResource(
-                backgroundRes
-        );
-
-        TextView symbolView =
-                text(
-                        context,
-                        symbol,
-                        19,
-                        symbolColor,
-                        true
-                );
-
-        symbolView.setGravity(Gravity.CENTER);
-
-        /*
-         * Decorative glyph: the card title carries the meaning,
-         * so the symbol is silent to accessibility services and
-         * grows with font scaling instead of clipping inside a
-         * fixed-height cell.
-         */
-        symbolView.setImportantForAccessibility(
-                View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        );
-
-        symbolView.setMinimumHeight(
-                dp(context, 52)
-        );
-
-        card.addView(
-                symbolView,
-                new LinearLayout.LayoutParams(
-                        dp(context, 40),
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
-        LinearLayout words =
-                new LinearLayout(context);
-
-        words.setOrientation(
-                LinearLayout.VERTICAL
-        );
-
-        words.setGravity(
-                Gravity.CENTER_VERTICAL
-        );
-
-        words.setPadding(
-                dp(context, 7),
-                0,
-                dp(context, 4),
-                0
-        );
-
-        TextView titleView =
-                text(
-                        context,
-                        title,
-                        15,
-                        titleColor,
-                        true
-                );
-
-        TextView subtitleView =
-                text(
-                        context,
-                        subtitle,
-                        11.5f,
-                        subtitleColor,
-                        false
-                );
-
-        LinearLayout.LayoutParams titleParams =
-                wrapContent();
-
-        LinearLayout.LayoutParams subtitleParams =
-                wrapContent();
-
-        titleParams.topMargin = dp(context, 2);
-        subtitleParams.bottomMargin = dp(context, 2);
-
-        words.addView(titleView, titleParams);
-        words.addView(subtitleView, subtitleParams);
-
-        card.addView(
-                words,
-                new LinearLayout.LayoutParams(
-                        0,
-                        -1,
-                        1
-                )
-        );
-
-        TextView arrow =
-                text(
-                        context,
-                        "›",
-                        27,
-                        arrowColor,
-                        false
-                );
-
-        arrow.setGravity(Gravity.CENTER);
-
-        /*
-         * Decorative chevron — silent to accessibility services
-         * and free to grow with the user's font scale.
-         */
-        arrow.setImportantForAccessibility(
-                View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        );
-
-        arrow.setMinimumHeight(
-                dp(context, 52)
-        );
-
-        card.addView(
-                arrow,
-                new LinearLayout.LayoutParams(
-                        dp(context, 32),
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-        );
-
+        ImageView arrow = new ImageView(context);
+        arrow.setImageResource(R.drawable.ic_chevron_end);
+        arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        card.addView(arrow, new LinearLayout.LayoutParams(dp(context, 18), dp(context, 18)));
         pressEffect(card);
-
         return card;
     }
 
@@ -441,30 +297,16 @@ public final class EduNoorCard {
                 )
         );
 
-        TextView action =
-                text(
-                        context,
-                        trailing == null
-                                ? "›"
-                                : trailing,
-                        trailing == null
-                                ? 26
-                                : 11,
-                        gold,
-                        true
-                );
-
-        action.setGravity(
-                Gravity.CENTER
-        );
-
-        card.addView(
-                action,
-                new LinearLayout.LayoutParams(
-                        dp(context, 38),
-                        -1
-                )
-        );
+        if (trailing == null || "›".equals(trailing)) {
+            ImageView arrow = new ImageView(context);
+            arrow.setImageResource(R.drawable.ic_chevron_end);
+            arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            card.addView(arrow, new LinearLayout.LayoutParams(dp(context, 18), dp(context, 18)));
+        } else {
+            TextView action = text(context, trailing, 11, gold, true);
+            action.setGravity(Gravity.CENTER);
+            card.addView(action, new LinearLayout.LayoutParams(dp(context, 38), -1));
+        }
 
         pressEffect(card);
 

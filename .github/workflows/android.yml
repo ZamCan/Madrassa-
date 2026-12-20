@@ -39,6 +39,8 @@ jobs:
           test -s gradle/wrapper/gradle-wrapper.jar
           java -version
           bash ./gradlew --version
+      - name: Verify offline academic curriculum
+        run: python3 tools/check_curriculum.py
       - name: Unit tests and debug build
         run: bash ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug
       - name: Verify APK and write checksums
