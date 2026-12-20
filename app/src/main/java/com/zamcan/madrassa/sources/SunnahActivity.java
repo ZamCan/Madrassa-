@@ -106,7 +106,7 @@ public final class SunnahActivity extends Activity {
         int token=request;
         worker.execute(()->{
             try{
-                String path="hadith/"+language+".jsonl.gz";
+                String path="hadith/"+language+".jsonl.gzip";
                 Pack.verify(this,path);
                 ArrayList<Entry> data=new ArrayList<>();
                 try(BufferedReader r=new BufferedReader(new InputStreamReader(

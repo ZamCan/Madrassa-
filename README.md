@@ -101,3 +101,23 @@ and 87 warnings across the app. The signed preview was installed on an Android
 See [VoiceBox compatibility](docs/engineering/VOICEBOX_0.16_COMPATIBILITY.md)
 for the separately gated voice paths and the independent Neuro research
 boundary. Build success alone is not production or rights approval.
+
+## 0.17 Android preview
+
+The home screen opens reading, Qur’an audio and Qibla directly. The learning directory
+searches across sections. School actions still use the existing parent and Ustadh gates.
+The reader accepts chapter and verse entries such as 2:255 or ٢:٢٥٥. The experimental
+related-verse ranking files are retained outside Android assets pending source-use review.
+
+The audio panel and Android media session share one service. Choose a reciter or a local
+folder. Verse filenames follow 001001.mp3, recorded meanings follow en-001.mp3 or
+sw-001.mp3. Streaming needs permission. Learning clips remain a separate source.
+Live Qibla uses the device sensors with a low-accuracy warning. Dragging the dial switches
+to manual orientation, which requires a known true-north reference. The city selects
+the location used to calculate the bearing. Tap the phone compass action to retry.
+
+Run bash ./gradlew :app:testDebugUnitTest :app:assembleDebug. The new CompassHeadingTest
+and ReaderTransportTest cover angle wrap, manual rotation, repeat, skip, chapter boundaries
+and verse lookup. See Android validation for actual results. A debug build does not
+establish magnetic accuracy, real speaker output, online provider availability, or release
+readiness. Verify on physical hardware before distribution.

@@ -1,0 +1,32 @@
+<resources>
+    <string name="nav_brand">EduNoor</string>
+    <string name="nav_audio">Sauti za Qur’ani</string>
+    <string name="nav_read">Soma Qur’ani</string>
+    <string name="nav_study">Jifunze</string>
+    <string name="nav_adhan">Adhana</string>
+    <string name="nav_compass">Sala na Qibla</string>
+    <string name="nav_practice">Mazoezi</string>
+    <string name="nav_library">Maktaba</string>
+    <string name="nav_listen">Sikiliza</string>
+    <string name="nav_find">Tafuta masomo na zana</string>
+    <string name="nav_names">Majina ya Mwenyezi Mungu</string>
+    <string name="nav_clips">Sauti za mafunzo</string>
+    <string name="nav_accounts">Akaunti</string>
+    <string name="nav_records">Taarifa za shule</string>
+    <string name="nav_tools">Zana</string>
+    <string name="nav_students">Wanafunzi</string>
+    <string name="compass_manual_action">Zungusha mwenyewe</string>
+    <string name="compass_live_action">Jaribu dira ya simu</string>
+    <string name="compass_wait">Weka simu sawa ikitazama juu.</string>
+    <string name="compass_low">Takriban %1$d° · Weka simu sawa mbali na sumaku.</string>
+    <string name="compass_manual">Kwa mkono %1$d° · Zungusha dira kulinganisha na kaskazini halisi.</string>
+    <string name="compass_missing_manual">Hakuna ishara ya dira. Kwa mkono %1$d° · Linganisha na kaskazini halisi.</string>
+    <string name="player_repeat_off">Rudia sauti hii</string>
+    <string name="player_repeat_on">Acha kurudia</string>
+    <string name="player_back">Iliyopita</string>
+    <string name="player_forward">Inayofuata</string>
+    <string name="player_play">Cheza</string>
+    <string name="player_index">Jina, namba au 2:255</string>
+    <string name="player_jump">Nenda kwenye aya</string>
+    <string name="player_recording">Tafsiri iliyorekodiwa</string>
+</resources>

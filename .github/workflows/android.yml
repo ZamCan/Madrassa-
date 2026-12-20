@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "ANDROID_HOME=$ANDROID_HOME"
-          if ! test -f "$ANDROID_HOME/platforms/android-35/android.jar"; then
+          if ! test -f "$ANDROID_HOME/platforms/android-35/android.jar" || ! test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"; then
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
           fi
@@ -47,6 +47,8 @@ jobs:
         run: |
           set -eu
           test -s app/build/outputs/apk/debug/app-debug.apk
+          python3 tools/check_apk.py app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
           mkdir -p preview
           cp app/build/outputs/apk/debug/app-debug.apk preview/EduNoor-preview-debug.apk
           (cd preview && sha256sum EduNoor-preview-debug.apk > SHA256SUMS.txt)
@@ -66,3 +68,49 @@ jobs:
           name: EduNoor-test-reports
           path: app/build/reports/tests/
           if-no-files-found: ignore
+
+  preview-navigation:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: EduNoor-Android-preview
+          path: preview/
+      - name: Boot disposable Android emulator
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          image='system-images;android-30;google_apis;x86_64'
+          sdkmanager --install "emulator" "$image" > /tmp/edunoor-sdk.log
+          echo no | avdmanager create avd --force --name preview --package "$image" --device pixel
+          emulator -avd preview -no-window -no-audio -gpu swiftshader_indirect -no-boot-anim -no-snapshot -no-metrics > /tmp/edunoor-avd.log 2>&1 &
+          timeout 220 adb wait-for-device || { tail /tmp/edunoor-avd.log; exit 1; }
+          for attempt in $(seq 1 120); do
+            if adb shell getprop sys.boot_completed | grep -q 1; then break; fi
+            sleep 2
+          done
+          adb shell getprop sys.boot_completed | grep -q 1
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          (cd preview && sha256sum -c SHA256SUMS.txt)
+          adb install -r preview/EduNoor-preview-debug.apk
+      - name: Tap real controls and test offline transport
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          python3 tools/android_preview_smoke.py
+      - name: Preserve emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: EduNoor-UI-evidence
+          path: ui-evidence/
+          if-no-files-found: ignore
+          retention-days: 14

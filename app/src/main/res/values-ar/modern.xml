@@ -1,0 +1,32 @@
+<resources>
+    <string name="nav_brand">إديو نور</string>
+    <string name="nav_audio">صوت القرآن</string>
+    <string name="nav_read">قراءة القرآن</string>
+    <string name="nav_study">التعلّم</string>
+    <string name="nav_adhan">الأذان</string>
+    <string name="nav_compass">الصلاة والقبلة</string>
+    <string name="nav_practice">تدريب</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_listen">استماع</string>
+    <string name="nav_find">ابحث في الدروس والأدوات</string>
+    <string name="nav_names">أسماء الله الحسنى</string>
+    <string name="nav_clips">مقاطع تعليمية</string>
+    <string name="nav_accounts">الحسابات</string>
+    <string name="nav_records">سجلات المدرسة</string>
+    <string name="nav_tools">الأدوات</string>
+    <string name="nav_students">الطلاب</string>
+    <string name="compass_manual_action">تدوير يدوي</string>
+    <string name="compass_live_action">استخدام بوصلة الهاتف</string>
+    <string name="compass_wait">ضع الهاتف أفقيًا والشاشة للأعلى.</string>
+    <string name="compass_low">حوالي %1$d° · أبقِ الهاتف أفقيًا وبعيدًا عن المغناطيس.</string>
+    <string name="compass_manual">يدوي %1$d° · حرّك القرص لمحاذاة الشمال الحقيقي.</string>
+    <string name="compass_missing_manual">لا توجد إشارة للبوصلة. يدوي %1$d° · حاذِ الشمال الحقيقي.</string>
+    <string name="player_repeat_off">تكرار المقطع</string>
+    <string name="player_repeat_on">إيقاف التكرار</string>
+    <string name="player_back">المقطع السابق</string>
+    <string name="player_forward">المقطع التالي</string>
+    <string name="player_play">تشغيل</string>
+    <string name="player_index">اسم أو رقم أو 2:255</string>
+    <string name="player_jump">انتقل إلى آية</string>
+    <string name="player_recording">ترجمة مسجّلة</string>
+</resources>

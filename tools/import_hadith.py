@@ -20,7 +20,7 @@ for lang in ['sw', 'en', 'ar']:
     assert len(set(r[0] for r in data)) == len(data)
     assert all(len(r)==len(fields) and r[0].isdigit() and r[1] for r in data)
     assert all(row[fields.index('hadith_text')].strip() for row in data)
-    dst = root/(lang+'.jsonl.gz')
+    dst = root/(lang+'.jsonl.gzip')
     with dst.open('wb') as raw, gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0) as writer:
         for item in [[info,fields], *data]:
             writer.write((json.dumps(item,ensure_ascii=False,separators=(',',':'))+'\n').encode())
@@ -29,3 +29,12 @@ for lang in ['sw', 'en', 'ar']:
                         source='https://hadeethenc.com/en/browse/download/'+lang+'/csv')
     print(lang,len(data),dst.stat().st_size)
 (root/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
+
+# AAPT expands .gz files and strips the suffix. Keep the .gzip name, bytes and
+# runtime checksum contract in sync each time an edition is imported.
+pack_path = root.parent / 'pack.json'
+pack = json.loads(pack_path.read_text(encoding='utf-8'))
+for lang, edition in manifest.items():
+    pack.pop(f'hadith/{lang}.jsonl.gz', None)
+    pack[f'hadith/{lang}.jsonl.gzip'] = edition['sha256']
+pack_path.write_text(json.dumps(pack, indent=2, sort_keys=True) + '\n', encoding='utf-8')
